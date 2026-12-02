@@ -109,9 +109,19 @@ function openExperience(template){
  layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone");
  layer.classList.add("entrance-"+mode);
  const scene=layer.querySelector(".curtain-scene");
+ /* Set the palette on the parent overlay so all three reveal stages inherit it */
+ layer.style.setProperty("--theme-bg",t.bg);
+ layer.style.setProperty("--theme-ink",t.ink);
+ layer.style.setProperty("--theme-text",t.text);
  scene.style.setProperty("--theme-bg",t.bg);
  scene.style.setProperty("--theme-ink",t.ink);
  scene.style.setProperty("--theme-text",t.text);
+ layer.querySelector(".welcome-scene").style.setProperty("--theme-bg",t.bg);
+ layer.querySelector(".welcome-scene").style.setProperty("--theme-ink",t.ink);
+ layer.querySelector(".welcome-scene").style.setProperty("--theme-text",t.text);
+ layer.querySelector(".final-invite").style.setProperty("--theme-bg",t.bg);
+ layer.querySelector(".final-invite").style.setProperty("--theme-ink",t.ink);
+ layer.querySelector(".final-invite").style.setProperty("--theme-text",t.text);
  scene.style.setProperty("--curtain-color",t.text);
  scene.style.background=t.bg;
  layer.querySelector(".curtain-left").style.background="linear-gradient(90deg, "+t.text+", "+t.ink+")";

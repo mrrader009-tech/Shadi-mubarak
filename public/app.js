@@ -149,3 +149,46 @@ $("#print-invite")?.addEventListener("click",()=>{updatePreview();window.print()
 /* Launch the full curtain experience from the editor after the invitation is personalised */
 if(!$("#launch-invite")){const launch=document.createElement("button");launch.id="launch-invite";launch.className="btn btn-dark";launch.textContent="PREVIEW FULL INVITATION EXPERIENCE ↗";$(".editor-actions")?.appendChild(launch);launch.addEventListener("click",()=>{const d=currentData();editor.close();openExperience(d.template)})}
 
+
+
+/* Hybrid order request — customer submits details, owner verifies payment and approves */
+const orderDialog=$("#order-dialog");
+const orderForm=$("#order-form");
+const orderMessage=$("#order-message");
+function openOrder(packageId, template){
+  if(!orderDialog || !orderForm) return;
+  if(packageId) orderForm.elements.packageId.value=packageId;
+  if(template) orderForm.elements.templateId.value=template.name;
+  else if(!orderForm.elements.templateId.value) orderForm.elements.templateId.value=currentData().template.name;
+  const d=currentData();
+  if(!orderForm.elements.brideName.value) orderForm.elements.brideName.value=d.bride||"";
+  if(!orderForm.elements.groomName.value) orderForm.elements.groomName.value=d.groom||"";
+  if(!orderForm.elements.eventDate.value) orderForm.elements.eventDate.value=d.date||"";
+  if(!orderForm.elements.eventTime.value) orderForm.elements.eventTime.value=d.time||"";
+  if(!orderForm.elements.venue.value) orderForm.elements.venue.value=d.venue||"";
+  orderMessage.textContent="";
+  orderDialog.showModal();
+}
+$$("[data-package]").forEach(b=>b.addEventListener("click",()=>openOrder(b.dataset.package.toLowerCase())));
+$$("[data-order-open]").forEach(b=>b.addEventListener("click",()=>openOrder()));
+$("#order-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const submit=orderForm.querySelector('[type="submit"]');
+  submit.disabled=true;submit.textContent="SUBMITTING…";
+  orderMessage.textContent="Sending your order request securely…";
+  const fd=new FormData(orderForm),data=Object.fromEntries(fd.entries());
+  data.language=document.documentElement.lang||"en";
+  try{
+    const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||"Could not submit your order.");
+    orderMessage.textContent="Thank you! Your order number is "+result.orderNumber+". We will contact you after payment verification.";
+    orderForm.reset();
+    orderForm.elements.country.value="Pakistan";
+    orderForm.elements.currency.value="PKR";
+  }catch(err){
+    orderMessage.textContent=(err.message||"Order service is being configured.")+" You can contact us on WhatsApp for now.";
+  }finally{
+    submit.disabled=false;submit.textContent="SUBMIT ORDER REQUEST ↗";
+  }
+});

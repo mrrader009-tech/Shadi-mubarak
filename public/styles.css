@@ -168,3 +168,54 @@ body{
 .template-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px}
 @media(max-width:900px){.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 13px}.template-art{height:245px}.template-art strong{font-size:23px}.art-kicker,.art-date,.art-city{font-size:6px}}
+
+/* 100-card catalogue + immersive curtain invitation */
+.generated-art{position:relative;isolation:isolate;overflow:hidden;background:var(--art-bg)!important;color:var(--art-text)!important;border:1px solid color-mix(in srgb,var(--art-ink),white 40%);box-shadow:0 5px 10px #32132618,0 18px 30px #32132624,inset 0 1px #ffffffbb;transform-style:preserve-3d;transition:transform .5s,box-shadow .5s}
+.generated-art:before{content:"";position:absolute;inset:13px;border:1px solid var(--art-ink);opacity:.7;box-shadow:inset 0 0 20px #ffffff30;pointer-events:none}
+.generated-art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ffffff66,transparent 28%,transparent 70%,#00000012);pointer-events:none}
+.generated-art>*{position:relative;z-index:1;transform:translateZ(22px)}
+.generated-art .art-flower{font:52px "Cormorant Garamond";color:var(--art-ink);margin:15px 0;text-shadow:0 3px 8px #0002}
+.generated-art strong{font:clamp(20px,2.3vw,31px)/1.12 "Playfair Display";max-width:95%;overflow-wrap:anywhere;text-shadow:0 2px 7px #0002}
+.generated-art .art-kicker,.generated-art .art-date,.generated-art .art-city{font-size:7px;letter-spacing:.17em}
+.generated-art .art-number{position:absolute;bottom:17px;right:19px;font:italic 10px "Playfair Display";opacity:.55}
+.template-art.generated-art{height:320px;padding:24px 15px}
+.template-art.generated-art:hover{transform:translateY(-10px) rotateX(5deg) rotateY(-3deg);box-shadow:0 30px 45px #32132635}
+.preview-card.generated-art{background:var(--art-bg)!important;color:var(--art-text)!important}
+.preview-card.generated-art .preview-card-inner{border-color:var(--art-ink);outline-color:var(--art-ink)}
+.preview-card.generated-art .live-ornament,.preview-card.generated-art .live-rule{color:var(--art-ink)}
+.invite-experience{position:fixed;inset:0;z-index:9999;background:#160711;display:none;overflow:auto;color:#f8edda}
+.invite-experience.show{display:block;animation:experienceFade .5s ease both}
+@keyframes experienceFade{from{opacity:0}to{opacity:1}}
+.experience-close{position:fixed;z-index:10020;top:20px;right:20px;width:44px;height:44px;border:1px solid #d7bd8a;border-radius:50%;background:#21101de8;color:#f7e8ca;font-size:27px;cursor:pointer}
+.curtain-scene{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#5b344b,#170812 72%)}
+.curtain{position:absolute;z-index:2;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#250b1c 0,#4b1d36 12%,#2a0d20 22%,#54223c 34%,#260a1a 48%);box-shadow:inset -18px 0 30px #09020888,inset 12px 0 25px #d8b77b18;transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
+.curtain-left{left:0;border-right:3px solid #bd9a62}
+.curtain-right{right:0;border-left:3px solid #bd9a62}
+.curtain-centre{position:relative;z-index:1;text-align:center;padding:25px;max-width:600px}
+.curtain-emblem{font:76px "Cormorant Garamond";color:#e4c78d;text-shadow:0 0 30px #e2c18188}
+.curtain-centre p,.experience-kicker{font-size:10px;letter-spacing:.28em;color:#d6bd8c}
+.curtain-centre h2,.welcome-scene h2{font:clamp(38px,7vw,76px)/1.05 "Playfair Display";margin:24px 0;color:#fff4e5}
+.curtain-centre button,.welcome-scene button,.final-actions button{border:1px solid #d5b477;background:linear-gradient(135deg,#d7bd8b,#9e794b);color:#28111f;padding:16px 27px;font-size:10px;letter-spacing:.16em;cursor:pointer;box-shadow:0 8px 22px #08020866}
+.invite-experience.curtains-open .curtain-left{transform:translateX(-102%)}
+.invite-experience.curtains-open .curtain-right{transform:translateX(102%)}
+.welcome-scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px;background:radial-gradient(ellipse at center,#593248,#1b0914 70%)}
+.welcome-seal{width:100px;height:100px;border:1px solid #c7a56e;border-radius:50%;display:grid;place-items:center;font-size:52px;color:#e2c38a;margin:22px;box-shadow:0 0 40px #c5a16a33,inset 0 0 20px #c5a16a22}
+.welcome-scene>p:not(.experience-kicker){color:#d7c3c0;font:italic 18px "Playfair Display";margin:0 0 28px}
+.welcome-scene h2 em{color:#d9b77e}
+.final-invite{min-height:100svh;padding:75px 18px 40px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#6a4054,#1b0914 70%)}
+.final-card{width:min(100%,540px);min-height:690px;padding:38px 34px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;background:var(--art-bg);color:var(--art-text);border:12px solid #f8eddb;outline:1px solid #c6a36c;outline-offset:-22px;box-shadow:0 18px 40px #0008,0 40px 90px #0007;position:relative}
+.final-card:before{content:"";position:absolute;inset:22px;border:1px solid var(--art-ink);opacity:.7;pointer-events:none}
+.final-card>*{position:relative;z-index:1}
+.final-kicker,.final-sub,.final-card>p:not(#final-couple){font-size:10px;letter-spacing:.17em;line-height:1.8}
+.final-flower{font:70px "Cormorant Garamond";color:var(--art-ink)}
+.final-card h2{font:clamp(36px,7vw,58px)/1.05 "Playfair Display";margin:14px 0;overflow-wrap:anywhere}
+.final-divider{color:var(--art-ink);width:100px;border-top:1px solid var(--art-ink);line-height:0}
+#final-venue{font:600 15px "DM Sans";letter-spacing:.04em;max-width:90%}
+#final-map{color:var(--art-ink);font-size:11px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:5px;padding:9px}
+#final-message{max-width:330px;font:italic 16px/1.5 "Playfair Display";letter-spacing:0!important}
+#final-contact{font-size:11px!important;letter-spacing:.05em!important}
+.final-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px}
+.final-actions button{font-size:9px;padding:13px 17px}
+.final-card>small{font-size:8px;letter-spacing:.22em;color:var(--art-ink)}
+@media(max-width:650px){.template-art.generated-art{height:245px;padding:17px 9px}.generated-art .art-flower{font-size:39px;margin:8px 0}.generated-art strong{font-size:21px}.generated-art .art-kicker,.generated-art .art-date,.generated-art .art-city{font-size:6px}.final-card{min-height:620px;padding:30px 20px;border-width:8px}.curtain-centre h2{font-size:42px}}
+@media print{.invite-experience{position:static!important;display:block!important;background:white!important}.curtain-scene,.welcome-scene,.experience-close{display:none!important}.final-invite{display:block!important;background:white!important;padding:0!important}.final-card{box-shadow:none!important;margin:0 auto;min-height:95vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

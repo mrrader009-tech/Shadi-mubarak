@@ -23,4 +23,37 @@
 <footer class="footer"><a class="brand brand-footer" href="#home"><span class="brand-mark">✳</span><span>Shadi Mubarak<small>THE ART OF INVITING</small></span></a><p>For the days you'll remember forever.</p><small>© <span id="year"></span> SHADI MUBARAK · MADE WITH LOVE IN PAKISTAN</small></footer>
 <dialog id="editor" class="editor-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div class="editor-layout"><div class="editor-form"><p class="eyebrow">✦ YOUR CELEBRATION, YOUR WAY</p><h2>Create your<br><em>invitation.</em></h2><p class="form-intro">Add your details and watch your invitation preview come to life.</p><label>Invitation design<select id="design"><option>Royal Heirloom</option><option>Ivory Garden</option><option>The Nikkah Edit</option><option>Mehndi Raat</option><option>The Promise</option><option>Midnight Royal</option><option>Golden Hour</option><option>Blush Romance</option></select></label><label>Names / celebration title<input id="names" maxlength="70" placeholder="e.g. Ayesha & Ahmed" value="Ayesha & Ahmed"></label><label>Occasion<select id="occasion"><option>Wedding</option><option>Nikkah</option><option>Mehndi</option><option>Walima</option><option>Engagement</option><option>Birthday</option><option>Other celebration</option></select></label><div class="field-row"><label>Event date<input id="event-date" type="date"></label><label>Event time<input id="event-time" type="time"></label></div><label>Venue / city<input id="venue" maxlength="90" placeholder="e.g. Pearl Continental, Karachi"></label><label>Personal message<textarea id="message" maxlength="160" rows="2" placeholder="We would be honoured by your presence...">Together with our families, we invite you to celebrate.</textarea></label><div class="editor-actions"><button class="btn btn-dark" id="share-whatsapp">SHARE VIA WHATSAPP ↗</button><button class="btn btn-outline" id="print-invite">PRINT / SAVE PDF</button></div><small class="form-disclaimer">This preview runs in your browser. WhatsApp sharing and print/PDF are available; online ordering and payment are not active yet.</small></div><div class="live-preview"><div class="preview-label">LIVE INVITATION PREVIEW <span>✦</span></div><div class="preview-card art-royal" id="live-card"><div class="preview-card-inner"><span class="live-kicker">TOGETHER WITH THEIR FAMILIES</span><span class="live-ornament">❀</span><span class="live-sub">REQUEST THE PLEASURE OF YOUR COMPANY</span><h3 id="live-names">Ayesha <i>&</i> Ahmed</h3><div class="live-rule">✦</div><span id="live-date">DATE TO BE ANNOUNCED</span><span id="live-time">TIME TO BE ANNOUNCED</span><span id="live-venue">VENUE TO BE ANNOUNCED</span><p id="live-message">Together with our families, we invite you to celebrate.</p><span class="live-foot">WITH LOVE, THE FAMILIES</span></div></div><p class="preview-caption">A little preview of your special announcement.</p></div></div></dialog>
 <dialog id="design-preview" class="design-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><p class="eyebrow">✦ A CLOSER LOOK</p><div class="sample-card art-royal" id="sample-card"><div class="preview-card-inner"><span class="live-kicker">TOGETHER WITH THEIR FAMILIES</span><span class="live-ornament">❀</span><span class="live-sub">REQUEST THE PLEASURE OF YOUR COMPANY</span><h3 id="sample-title">Amara & Rayyan</h3><div class="live-rule">✦</div><span>SAVE THE DATE</span><span>KARACHI, PAKISTAN</span><span class="live-foot">WITH LOVE, THE FAMILIES</span></div></div><h2 id="sample-name">Royal Heirloom</h2><button class="btn btn-dark" id="use-design">PERSONALISE THIS DESIGN ↗</button></dialog>
+<dialog id="order-dialog" class="design-dialog order-dialog">
+<button class="dialog-close" data-close aria-label="Close">×</button>
+<p class="eyebrow">✦ YOUR CELEBRATION STARTS HERE</p>
+<h2>Place your order</h2>
+<p class="form-intro">Tell us how to reach you. We will confirm payment instructions and review your invitation before delivery.</p>
+<form id="order-form" class="order-form">
+<label>Your full name<input name="customerName" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+<label>Email address<input name="email" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com"></label>
+<label>WhatsApp number<input name="whatsapp" required maxlength="40" placeholder="+92... or your country code"></label>
+<div class="field-row">
+<label>Country<input name="country" required maxlength="80" value="Pakistan"></label>
+<label>Currency<select name="currency"><option value="PKR">PKR — Pakistan</option><option value="USD">USD — International</option></select></label>
+</div>
+<label>Package<select name="packageId" required><option value="essential">Essential — Rs. 999 / $9</option><option value="signature" selected>Signature — Rs. 1,999 / $19</option><option value="luxury">Luxury — Rs. 3,499 / $35</option></select></label>
+<label>Occasion<select name="occasion"><option>Wedding</option><option>Nikkah</option><option>Mehndi</option><option>Walima</option><option>Engagement</option><option>Birthday</option><option>Other celebration</option></select></label>
+<label>Invitation design<input name="templateId" required maxlength="100" placeholder="e.g. Royal Heirloom"></label>
+<div class="field-row">
+<label>Bride's name<input name="brideName" maxlength="100"></label>
+<label>Groom's name<input name="groomName" maxlength="100"></label>
+</div>
+<div class="field-row">
+<label>Event date<input name="eventDate" type="date"></label>
+<label>Event time<input name="eventTime" type="time"></label>
+</div>
+<label>Venue / address<input name="venue" maxlength="250" placeholder="Venue and city"></label>
+<label>Google Maps link<input name="mapUrl" type="url" placeholder="Optional venue pin"></label>
+<label>Payment method<select name="paymentMethod"><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option><option value="bank_transfer">Bank transfer</option><option value="international_card_enquiry">International card checkout enquiry</option></select></label>
+<label>Payment reference (if already paid)<input name="paymentReference" maxlength="120" placeholder="Transaction ID (optional)"></label>
+<label>Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Any special request?"></textarea></label>
+<button class="btn btn-dark" type="submit">SUBMIT ORDER REQUEST ↗</button>
+<p id="order-message" class="order-message" role="status" aria-live="polite"></p>
+<small class="form-disclaimer">Submitting an order does not charge your card. Payment is only confirmed after manual verification. Never enter card numbers or passwords here.</small>
+</form></dialog>
 <script src="app.js"></script></body></html>

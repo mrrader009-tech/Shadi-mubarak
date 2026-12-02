@@ -76,3 +76,20 @@ dialog{border:1px solid #c7a66e;background:var(--cream);color:var(--wine);box-sh
 .royal-entry[data-entrance="window"] .velvet-wing{background:linear-gradient(90deg,#3a211a,#9a6d45 15%,#d9bd91 24%,#735039 34%,#c2a77c 50%,#69442c 66%,#d8bb8c 82%,#3a211a);border:9px ridge #c8a46c}
 .royal-entry[data-entrance="window"] .velvet-wing:before{inset:8%;height:auto;border:5px double #ead5a5;background:linear-gradient(180deg,#9fc2d8,#314c6a 60%,#152d47)}
 .royal-entry[data-entrance="window"] .velvet-wing:after{inset:8%;border:3px solid #e6cb93;background:linear-gradient(90deg,transparent 48%,#e6cb93 49%,#e6cb93 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#e6cb93 49%,#e6cb93 51%,transparent 52%)}
+
+
+/* Shadi Mubarak luxury collection expansion */
+.template-art{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.template-art:hover{transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-7px);box-shadow:0 28px 48px #32152630}
+.template-art:after{content:"";position:absolute;inset:-40% -80%;background:linear-gradient(110deg,transparent 42%,#ffffff30 49%,transparent 56%);transform:translateX(-55%);transition:transform .9s;pointer-events:none}
+.template-art:hover:after{transform:translateX(55%)}
+.template-art .art-kicker,.template-art .art-date,.template-art .art-city,.template-art strong,.template-art .art-flower,.template-art .art-leaf,.template-art .art-star,.template-art .art-heart,.template-art .art-crown{position:relative;z-index:1}
+.template-count{font-size:10px;letter-spacing:.12em;color:var(--gold);margin:12px 0}
+.music-panel{border:1px solid var(--line);background:#fffaf2;padding:15px;margin:15px 0}
+.music-panel h3{font:20px "Playfair Display";margin:0 0 8px;color:var(--wine)}
+.music-panel p{font-size:11px;color:var(--muted);line-height:1.5}
+.music-panel input{width:100%;font-size:11px}
+.music-controls{display:flex;gap:8px;align-items:center;margin-top:10px}
+.music-controls button{background:var(--wine);color:white;border:0;padding:10px 14px;font-size:10px}
+.music-controls small{color:var(--muted);font-size:10px}
+@media(max-width:650px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.template-art{min-width:0}.template-info{gap:5px}}

@@ -54,3 +54,25 @@ dialog{border:1px solid #c7a66e;background:var(--cream);color:var(--wine);box-sh
 .custom-fields h3{font:19px "Playfair Display";margin:0 0 10px}
 #open-entrance{margin:0 auto 12px}
 @media(max-width:650px){.velvet-wing{width:62%}}
+
+/* Coordinated outer card + inner invitation colourways */
+.template-art.art-royal{background:radial-gradient(ellipse at 50% 35%,#fff7e5 0,#ead8b4 58%,#b99a69 100%);color:#573344;box-shadow:inset 0 0 0 1px #fff8,0 18px 35px #56351f20}
+.template-art.art-garden{background:linear-gradient(145deg,#f0f2e8,#b9c8b0);color:#355343}
+.template-art.art-nikkah{background:radial-gradient(ellipse,#f9f0df,#cbb28e);color:#503344}
+.template-art.art-mehndi{background:radial-gradient(ellipse at 50% 30%,#d7d8a9,#788a58);color:#294435}
+.template-art.art-promise{background:linear-gradient(145deg,#f3d9d1,#c58e87);color:#623b42}
+.template-art.art-midnight{background:radial-gradient(ellipse at 50% 35%,#59354e,#160914);color:#f0dfbf;box-shadow:inset 0 0 0 1px #c8a86c,0 18px 35px #18071135}
+.template-art.art-golden{background:linear-gradient(145deg,#f8e4b8,#bb874d);color:#59382e}
+.template-art.art-blush{background:linear-gradient(145deg,#fae9e5,#d4a9a4);color:#6a414c}
+.template-art{border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff80,0 12px 28px #3a1b2820;transform-style:preserve-3d}
+.template-art:before{inset:13px;border:1px solid currentColor;box-shadow:inset 0 0 0 3px #ffffff18,0 0 0 1px #ffffff60;transform:translateZ(12px)}
+.template-art strong,.template-art span{ text-shadow:0 1px 0 #ffffff45}
+#live-venue{display:block;max-width:100%;overflow-wrap:anywhere;font-size:7px;letter-spacing:.1em}
+.royal-entry[data-entrance="door"]{background:linear-gradient(90deg,#29100d,#a77b43 50%,#29100d)}
+.royal-entry[data-entrance="door"] .velvet-wing{background:linear-gradient(90deg,#32150c,#8e5529 15%,#d0a66a 24%,#66351c 34%,#b98448 50%,#512613 66%,#c79a5d 82%,#32150c);border:7px ridge #cba76b;box-shadow:inset 0 0 40px #180800,0 0 30px #160800}
+.royal-entry[data-entrance="door"] .velvet-wing:before{height:100%;background:repeating-linear-gradient(0deg,transparent 0 18%,#28100640 19%,transparent 20%),linear-gradient(90deg,transparent 20%,#e1bd7b55 21%,transparent 23%,transparent 76%,#e1bd7b55 77%,transparent 79%)}
+.royal-entry[data-entrance="door"] .velvet-wing:after{inset:15% 18%;border:5px double #d9b77c;background:radial-gradient(circle at 85% 50%,#e4c17c 0 5px,transparent 7px);opacity:1}
+.royal-entry[data-entrance="window"]{background:radial-gradient(ellipse,#c4d7df,#26374d 75%)}
+.royal-entry[data-entrance="window"] .velvet-wing{background:linear-gradient(90deg,#3a211a,#9a6d45 15%,#d9bd91 24%,#735039 34%,#c2a77c 50%,#69442c 66%,#d8bb8c 82%,#3a211a);border:9px ridge #c8a46c}
+.royal-entry[data-entrance="window"] .velvet-wing:before{inset:8%;height:auto;border:5px double #ead5a5;background:linear-gradient(180deg,#9fc2d8,#314c6a 60%,#152d47)}
+.royal-entry[data-entrance="window"] .velvet-wing:after{inset:8%;border:3px solid #e6cb93;background:linear-gradient(90deg,transparent 48%,#e6cb93 49%,#e6cb93 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#e6cb93 49%,#e6cb93 51%,transparent 52%)}

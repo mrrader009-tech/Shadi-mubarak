@@ -1,52 +1,15 @@
-const menu=document.querySelector(".menu");
-const nav=document.querySelector(".header nav");
-if(menu&&nav){
-  menu.addEventListener("click",()=>{
-    nav.classList.toggle("open");
-    menu.textContent=nav.classList.contains("open")?"×":"☰";
-  });
-  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-    nav.classList.remove("open");
-    menu.textContent="☰";
-  }));
-}
-const year=document.getElementById("year");
-if(year) year.textContent=new Date().getFullYear();
-
-// Make the collection cards open a real preview dialog.
-const previewData=[
-  {title:"Wedding invitation",eyebrow:"THE WEDDING OF",names:"Ayesha & Hamza",date:"SATURDAY · 18 APRIL 2027",venue:"THE GRAND PALACE · KARACHI"},
-  {title:"Birthday invitation",eyebrow:"LET'S CELEBRATE",names:"A special day",date:"DATE TO BE CONFIRMED",venue:"VENUE TO BE CONFIRMED"},
-  {title:"Engagement invitation",eyebrow:"SHE SAID YES",names:"A beautiful new chapter",date:"DATE TO BE CONFIRMED",venue:"VENUE TO BE CONFIRMED"}
-];
-const cards=[...document.querySelectorAll(".cards article")];
-const dialog=document.createElement("dialog");
-dialog.className="invite-dialog";
-dialog.innerHTML='<button class="dialog-close" aria-label="Close preview">×</button><div class="eyebrow">INVITATION PREVIEW</div><div class="dialog-card"><small class="dialog-eyebrow"></small><div class="flower">✿</div><h2 class="dialog-names"></h2><div class="rule"></div><small class="dialog-date"></small><small class="dialog-venue"></small></div><p class="dialog-note">This is a sample preview. Personalisation and ordering will be added in the next build.</p>';
-document.body.appendChild(dialog);
-const closeDialog=()=>dialog.close();
-dialog.querySelector(".dialog-close").addEventListener("click",closeDialog);
-dialog.addEventListener("click",e=>{if(e.target===dialog)closeDialog();});
-cards.forEach((card,i)=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="preview-button";
-  button.textContent="Preview invitation →";
-  card.appendChild(button);
-  const open=()=>{
-    const item=previewData[i];
-    dialog.querySelector(".dialog-eyebrow").textContent=item.eyebrow;
-    dialog.querySelector(".dialog-names").textContent=item.names;
-    dialog.querySelector(".dialog-date").textContent=item.date;
-    dialog.querySelector(".dialog-venue").textContent=item.venue;
-    dialog.showModal();
-  };
-  button.addEventListener("click",open);
-  card.querySelector(".card-art").addEventListener("click",open);
-});
-document.querySelectorAll('a[href^="#"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-    const target=document.querySelector(link.getAttribute("href"));
-    if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"});}
-  });
-});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$("#year").textContent=new Date().getFullYear();
+const nav=$(".nav"),menu=$(".menu-toggle");menu.addEventListener("click",()=>{nav.classList.toggle("open");menu.textContent=nav.classList.contains("open")?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+let activeFilter="all";function filterTemplates(){const q=$("#template-search").value.trim().toLowerCase();let count=0;$$(".template").forEach(card=>{const show=(activeFilter==="all"||card.dataset.type===activeFilter)&&card.dataset.name.toLowerCase().includes(q);card.hidden=!show;if(show)count++});$(".no-results").hidden=count>0}
+$$(".filter").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;$$(".filter").forEach(b=>b.classList.toggle("active",b===btn));filterTemplates()}));$("#template-search").addEventListener("input",filterTemplates);
+$$(".favorite").forEach((btn,i)=>{const key="sm-favorite-"+i;btn.classList.toggle("saved",localStorage.getItem(key)==="1");btn.textContent=btn.classList.contains("saved")?"♥":"♡";btn.addEventListener("click",()=>{const saved=btn.classList.toggle("saved");btn.textContent=saved?"♥":"♡";localStorage.setItem(key,saved?"1":"0")})});
+const editor=$("#editor"),designPreview=$("#design-preview");function openEditor(name){if(name)$("#design").value=name;updatePreview();editor.showModal()}$$("[data-open-editor]").forEach(b=>b.addEventListener("click",()=>openEditor()));$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));[editor,designPreview].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+const themeMap={"Royal Heirloom":"art-royal","Ivory Garden":"art-garden","The Nikkah Edit":"art-nikkah","Mehndi Raat":"art-mehndi","The Promise":"art-promise","Midnight Royal":"art-midnight","Golden Hour":"art-golden","Blush Romance":"art-blush"};
+const designNames=["Royal Heirloom","Ivory Garden","The Nikkah Edit","Mehndi Raat","The Promise","Midnight Royal","Golden Hour","Blush Romance"];
+function updatePreview(){const name=$("#design").value,card=$("#live-card");card.className="preview-card "+themeMap[name];$("#sample-card").className="sample-card "+themeMap[name];const names=$("#names").value.trim()||"Your names";$("#live-names").textContent=names;$("#live-names").innerHTML=escapeHTML(names).replace(/ &amp; /g,' <i>&</i> ');const date=$("#event-date").value;$("#live-date").textContent=date?new Date(date+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}).toUpperCase():"DATE TO BE ANNOUNCED";$("#live-time").textContent=$("#event-time").value?new Date("1970-01-01T"+$("#event-time").value).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toUpperCase():"TIME TO BE ANNOUNCED";$("#live-venue").textContent=$("#venue").value.trim().toUpperCase()||"VENUE TO BE ANNOUNCED";$("#live-message").textContent=$("#message").value.trim();$("#sample-title").textContent=names;$("#sample-name").textContent=name}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+["#design","#names","#occasion","#event-date","#event-time","#venue","#message"].forEach(s=>$(s).addEventListener("input",updatePreview));$$("[data-template]").forEach(btn=>btn.addEventListener("click",()=>{const name=btn.dataset.template;$("#design").value=name;$("#sample-name").textContent=name;$("#sample-card").className="sample-card "+themeMap[name];$("#sample-title").textContent=name==="Golden Hour"?"30":name==="The Promise"?"She said yes.":"Amara & Rayyan";designPreview.showModal()}));$("#use-design").addEventListener("click",()=>{designPreview.close();openEditor($("#design").value)});
+function inviteMessage(){const names=$("#names").value.trim()||"Our celebration",date=$("#event-date").value||"To be announced",time=$("#event-time").value||"To be announced",venue=$("#venue").value.trim()||"To be announced",message=$("#message").value.trim(),design=$("#design").value;return "Assalam-o-Alaikum! You are invited to "+names+".\nOccasion: "+$("#occasion").value+"\nDate: "+date+"\nTime: "+time+"\nVenue: "+venue+"\nMessage: "+message+"\nInvitation style: "+design+"\n\nMade with Shadi Mubarak."}
+$("#share-whatsapp").addEventListener("click",()=>{const url="https://wa.me/?text="+encodeURIComponent(inviteMessage());window.open(url,"_blank","noopener")});$("#print-invite").addEventListener("click",()=>{updatePreview();window.print()});
+$$("[data-package]").forEach(btn=>btn.addEventListener("click",()=>{openEditor();$("#message").value="I am interested in the "+btn.dataset.package+" package.";updatePreview()}));

@@ -317,3 +317,154 @@ body{
 .entrance-door .curtain:after{content:"✥";color:var(--theme-ink);text-shadow:0 2px 12px #0008}
 .entrance-window .curtain:after{content:"";background:linear-gradient(135deg,#ffffff35,transparent 55%);box-shadow:inset 0 0 30px #0005}
 .entrance-window .curtain:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:9px;background:var(--theme-ink);transform:translateX(-50%)}
+
+
+/* SHADI MUBARAK — CINEMATIC ROYAL ENTRANCE V2 */
+.invite-experience{
+  position:fixed;inset:0;z-index:9999;overflow:hidden;
+  background:#160811;color:#f7e8c7;
+  perspective:1800px;isolation:isolate;
+}
+.invite-experience.show{display:block;animation:stageFade .65s ease both}
+@keyframes stageFade{from{opacity:0}to{opacity:1}}
+.curtain-scene{
+  position:absolute!important;inset:0!important;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:
+    radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--theme-bg),#fff 28%) 0, var(--theme-bg) 43%,#12070d 100%)!important;
+  transform-style:preserve-3d;
+}
+.curtain-scene:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 28%,#090309a8 100%);
+}
+.curtain-centre{
+  position:relative!important;z-index:4!important;width:min(82vw,520px);padding:clamp(24px,5vw,48px);
+  text-align:center;border:1px solid var(--theme-ink);
+  background:linear-gradient(145deg,#fff7e51c,#14071035);
+  box-shadow:0 24px 70px #0008,inset 0 0 45px #fff1;
+  backdrop-filter:blur(3px);
+}
+.curtain-centre h2{font:500 clamp(30px,6vw,58px)/1.05 "Playfair Display",serif!important;color:var(--theme-text)!important;text-shadow:0 4px 22px #0009}
+.curtain-centre p{color:var(--theme-ink)!important;letter-spacing:.22em;font-size:10px}
+.curtain-centre button,.welcome-scene button,.final-actions button{
+  border:1px solid var(--theme-ink)!important;padding:15px 24px!important;
+  box-shadow:0 10px 24px #0006,inset 0 1px #fff8!important;
+  letter-spacing:.15em;font-size:10px;cursor:pointer;
+}
+.curtain{
+  position:absolute!important;top:-2%!important;bottom:-2%!important;width:57%!important;z-index:3!important;
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform 2.1s cubic-bezier(.72,0,.18,1),opacity 1.7s ease!important;
+  border:0!important;overflow:hidden;
+}
+.curtain-left{left:0!important;transform-origin:left center}
+.curtain-right{right:0!important;transform-origin:right center}
+.entrance-curtain .curtain{
+  background:
+    repeating-linear-gradient(90deg,
+      #160008 0%,color-mix(in srgb,var(--theme-text),#160008 40%) 4%,
+      color-mix(in srgb,var(--theme-text),#fff 17%) 8%,
+      var(--theme-text) 11%,color-mix(in srgb,var(--theme-text),#160008 24%) 16%,
+      #21000b 20%,color-mix(in srgb,var(--theme-text),#fff 12%) 25%,
+      var(--theme-text) 29%,#25000b 35%)!important;
+  box-shadow:inset -28px 0 38px #090006a8,inset 14px 0 20px #fff2,0 0 48px #000b!important;
+}
+.entrance-curtain .curtain:before{
+  content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(ellipse at 50% 0,#fff5 0,transparent 36%),
+   repeating-radial-gradient(ellipse at 50% -5%,transparent 0 17px,#12000888 20px,#ffffff22 24px,transparent 34px),
+   linear-gradient(180deg,#fff2,transparent 24%,#09000655 100%);
+  filter:drop-shadow(0 15px 14px #0009);
+}
+.entrance-curtain .curtain:after{
+  content:"";position:absolute;top:0;bottom:0;width:26px;
+  background:linear-gradient(90deg,#10000699,#fff5,#100006aa);
+  box-shadow:0 0 25px #0009;
+}
+.entrance-curtain .curtain-left:after{right:8%}
+.entrance-curtain .curtain-right:after{left:8%}
+.entrance-curtain.entrance-open .curtain-left{transform:translateX(-105%) rotateY(13deg)!important}
+.entrance-curtain.entrance-open .curtain-right{transform:translateX(105%) rotateY(-13deg)!important}
+
+/* Deeply panelled palace doors with gilded mouldings */
+.entrance-door .curtain,.entrance-wardrobe .curtain{
+  background:
+   linear-gradient(90deg,#1c0c08,#8c542b 8%,#d6b77b 11%,#5b351e 15%,#9d7040 22%,#3b2014 30%,#b58a52 39%,#50301c 49%,#a77945 58%,#32190f 70%,#c09a61 82%,#422414 100%)!important;
+  border:9px ridge #c8a76c!important;
+  box-shadow:inset 0 0 0 7px #432512,inset 0 0 0 12px #e2c58c,inset 0 0 55px #090300,0 0 45px #000b!important;
+}
+.entrance-door .curtain:before,.entrance-wardrobe .curtain:before{
+ content:"";position:absolute;inset:8% 12%;
+ border:8px double #e4c98f;
+ background:
+  linear-gradient(90deg,transparent 48%,#e5c98b 49%,#3b2113 50%,#e5c98b 51%,transparent 52%),
+  linear-gradient(0deg,transparent 48%,#e5c98b 49%,#3b2113 50%,#e5c98b 51%,transparent 52%),
+  radial-gradient(ellipse at 50% 50%,#b8864b 0,#61391f 40%,#24130d 100%);
+ box-shadow:inset 0 0 35px #0009,0 0 16px #0008;
+}
+.entrance-door .curtain:after,.entrance-wardrobe .curtain:after{
+ content:"✥";position:absolute;top:46%;font-size:clamp(38px,7vw,76px);color:#f4d99a;
+ text-shadow:0 3px 12px #000,0 0 18px #fff7;
+}
+.entrance-door.entrance-open .curtain-left,.entrance-wardrobe.entrance-open .curtain-left{transform:perspective(1000px) rotateY(-108deg)!important;opacity:.5}
+.entrance-door.entrance-open .curtain-right,.entrance-wardrobe.entrance-open .curtain-right{transform:perspective(1000px) rotateY(108deg)!important;opacity:.5}
+
+/* Tall stained-glass palace windows */
+.entrance-window .curtain{
+ background:linear-gradient(90deg,#21140e,#9c7548 8%,#e0c58e 12%,#52371f 18%,#c19a62 28%,#422a1a 38%,#d9bd87 50%,#402719 62%,#c29a60 74%,#25160f 100%)!important;
+ border:10px ridge #c6a56c!important;
+ box-shadow:inset 0 0 0 8px #3c2718,inset 0 0 0 13px #ead5a5,inset 0 0 50px #0009,0 0 35px #0009!important;
+}
+.entrance-window .curtain:before{
+ content:"";position:absolute;inset:8%;
+ border:8px double #e6d19d;
+ background:
+  linear-gradient(90deg,transparent 47%,#d7bd88 48%,#3a281c 50%,#d7bd88 52%,transparent 53%),
+  linear-gradient(0deg,transparent 47%,#d7bd88 48%,#3a281c 50%,#d7bd88 52%,transparent 53%),
+  radial-gradient(ellipse at 50% 35%,#f9dfad 0,#91b4c9 24%,#263e57 76%);
+ box-shadow:inset 0 0 35px #0009,0 0 18px #0008;
+}
+.entrance-window .curtain:after{content:"✧";position:absolute;top:46%;color:#f7e3b5;font-size:58px;text-shadow:0 0 18px #fff}
+.entrance-window.entrance-open .curtain-left{transform:perspective(1000px) rotateY(-105deg)!important;opacity:.4}
+.entrance-window.entrance-open .curtain-right{transform:perspective(1000px) rotateY(105deg)!important;opacity:.4}
+
+/* Smartphone / wardrobe reveal has its own framed 3D silhouette */
+.entrance-phone .curtain{border:9px solid #c7a36b!important;border-radius:34px!important;background:linear-gradient(135deg,#1b101b,#604257 48%,#160c18)!important;box-shadow:inset 0 0 0 5px #f2d99e,0 0 45px #000b!important}
+.entrance-phone .curtain:before{content:"";position:absolute;inset:8%;border:2px solid #e4c88d;border-radius:24px;box-shadow:inset 0 0 40px #0008}
+.entrance-phone.entrance-open .curtain-left{transform:translateX(-115%) rotateY(-22deg)!important}
+.entrance-phone.entrance-open .curtain-right{transform:translateX(115%) rotateY(22deg)!important}
+
+.welcome-scene{
+ position:absolute!important;inset:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:28px;background:
+ radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--theme-bg),#fff 30%),var(--theme-bg) 58%,#140811 120%)!important;
+}
+.welcome-seal{width:76px;height:76px;border:1px solid var(--theme-ink);border-radius:50%;display:grid;place-items:center;font-size:35px;margin:20px auto;box-shadow:0 14px 40px #0002,inset 0 0 22px #fff5}
+.welcome-scene h2{font:500 clamp(40px,8vw,76px)/1.05 "Playfair Display",serif!important;color:var(--theme-text)!important}
+.welcome-scene h2 em{color:var(--theme-ink)!important}
+.final-invite{position:absolute!important;inset:0!important;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--theme-bg)!important}
+.final-card{
+ width:min(92vw,520px)!important;max-height:92vh;overflow:auto;padding:clamp(28px,6vw,54px)!important;
+ border:2px solid var(--theme-ink)!important;outline:1px solid var(--theme-ink);outline-offset:8px;
+ box-shadow:0 30px 90px #0005,inset 0 0 60px #fff3!important;
+ transform-style:preserve-3d;animation:cardRise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cardRise{from{opacity:0;transform:translateY(45px) rotateX(12deg) scale(.9)}to{opacity:1;transform:none}}
+.final-card h2{font:500 clamp(34px,7vw,60px) "Playfair Display",serif!important}
+#final-map{display:inline-block;margin:12px 0;padding:10px 14px;border:1px solid currentColor}
+.template-art.generated-art{
+ border-radius:5px!important;box-shadow:0 5px 0 color-mix(in srgb,var(--art-ink),#000 24%),0 18px 36px #24101d35,inset 0 0 0 7px #ffffff35,inset 0 0 0 10px color-mix(in srgb,var(--art-ink),transparent 65%)!important;
+ transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s!important;
+}
+.template-art.generated-art:hover{transform:perspective(1000px) rotateY(-5deg) rotateX(4deg) translateY(-8px)!important;box-shadow:0 8px 0 color-mix(in srgb,var(--art-ink),#000 24%),0 28px 48px #24101d45!important}
+.template-art.generated-art:before{inset:14px!important;border:1px solid var(--art-ink)!important;outline:1px solid #fff8;outline-offset:4px;box-shadow:inset 0 0 30px #fff3!important}
+.template-art.generated-art strong{font:600 clamp(21px,2.5vw,30px) "Playfair Display",serif!important;text-shadow:0 2px 5px #fff7,0 5px 15px #0002!important}
+.template-art.generated-art .art-flower{font-size:42px;filter:drop-shadow(0 6px 5px #0003)}
+@media(max-width:650px){
+ .curtain{width:62%!important}
+ .curtain-centre{width:84vw}
+ .final-card{max-height:86vh}
+ .template-art.generated-art{height:305px!important}
+}
+@media(prefers-reduced-motion:reduce){.curtain,.final-card,.template-art{transition:none!important;animation:none!important}}

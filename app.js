@@ -9,7 +9,7 @@ const themeMap={"Royal Heirloom":"art-royal","Ivory Garden":"art-garden","The Ni
 const designNames=["Royal Heirloom","Ivory Garden","The Nikkah Edit","Mehndi Raat","The Promise","Midnight Royal","Golden Hour","Blush Romance"];
 function updatePreview(){const name=$("#design").value,card=$("#live-card");card.className="preview-card "+themeMap[name];$("#sample-card").className="sample-card "+themeMap[name];const names=$("#names").value.trim()||"Your names";const heading=$("#card-heading").value.trim()||names;$("#live-card").style.removeProperty("background");$("#live-card").style.removeProperty("color");$("#live-names").textContent=heading;$("#live-names").textContent=names;$("#live-names").innerHTML=escapeHTML(names).replace(/ &amp; /g,' <i>&</i> ');const date=$("#event-date").value;$("#live-date").textContent=date?new Date(date+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}).toUpperCase():"DATE TO BE ANNOUNCED";$("#live-time").textContent=$("#event-time").value?new Date("1970-01-01T"+$("#event-time").value).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toUpperCase():"TIME TO BE ANNOUNCED";const venue=$("#venue").value.trim(),address=$("#venue-address").value.trim();$("#live-venue").textContent=(venue?venue.toUpperCase():"VENUE TO BE ANNOUNCED")+(address?" · "+address.toUpperCase():"");$("#live-venue").href=address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((venue+" "+address).trim()):venue?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(venue):"#";$("#live-venue").style.color="inherit";$("#live-venue").style.textDecoration="underline";$("#live-message").textContent=$("#message").value.trim();$("#sample-title").textContent=names;$("#sample-name").textContent=name}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-["#design","#names","#card-heading","#occasion","#event-date","#event-time","#venue","#venue-address","#message"].forEach(s=>$(s).addEventListener("input",updatePreview));$$("[data-template]").forEach(btn=>btn.addEventListener("click",()=>{const name=btn.dataset.template;$("#design").value=name;$("#sample-name").textContent=name;$("#sample-card").className="sample-card "+themeMap[name];$("#sample-title").textContent=name==="Golden Hour"?"30":name==="The Promise"?"She said yes.":"Amara & Rayyan";designPreview.showModal()}));$("#use-design").addEventListener("click",()=>{designPreview.close();openEditor($("#design").value)});
+["#design","#names","#card-heading","#occasion","#event-date","#event-time","#venue","#venue-address","#message"].forEach(s=>$(s).addEventListener("input",updatePreview));$("#use-design").addEventListener("click",()=>{designPreview.close();openEditor($("#design").value)});
 function inviteMessage(){const names=$("#names").value.trim()||"Our celebration",date=$("#event-date").value||"To be announced",time=$("#event-time").value||"To be announced",venue=$("#venue").value.trim()||"To be announced",address=$("#venue-address").value.trim(),map=address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(venue+" "+address):"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(venue),message=$("#message").value.trim(),design=$("#design").value;return "Assalam-o-Alaikum! You are invited to "+names+".\nOccasion: "+$("#occasion").value+"\nDate: "+date+"\nTime: "+time+"\nVenue: "+venue+"\nAddress: "+address+"\nMap: "+map+"\nMessage: "+message+"\nInvitation style: "+design+"\n\nMade with Shadi Mubarak."}
 $("#share-whatsapp").addEventListener("click",()=>{const url="https://wa.me/?text="+encodeURIComponent(inviteMessage());window.open(url,"_blank","noopener")});$("#print-invite").addEventListener("click",()=>{updatePreview();window.print()});
 $$("[data-package]").forEach(btn=>btn.addEventListener("click",()=>{openEditor();$("#message").value="I am interested in the "+btn.dataset.package+" package.";updatePreview()}));
@@ -75,9 +75,19 @@ function updatePreview(){
  $("#live-message").textContent=$("#message").value.trim();$("#sample-name").textContent=chosen;
 }
 ["#design","#names","#card-heading","#occasion","#event-date","#event-time","#venue","#venue-address","#message"].forEach(s=>$(s).addEventListener("input",updatePreview));
+function launchTemplateExperience(name){
+ $("#design").value=name;updatePreview();
+ $("#entry-names").textContent=$("#names").value.trim()||"Your names";
+ entry.dataset.entrance="curtain";entry.className="royal-entry active";entry.setAttribute("aria-hidden","false");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>entry.classList.add("opened")));
+}
 document.querySelector(".template-grid").addEventListener("click",e=>{
  const button=e.target.closest("[data-template]");if(!button)return;
- const name=button.dataset.template;$("#design").value=name;updatePreview();$("#sample-name").textContent=name;$("#sample-title").textContent=$("#names").value||"Your names";designPreview.showModal();
+ launchTemplateExperience(button.dataset.template);
+});
+$("#enter-celebration").addEventListener("click",()=>{
+ const name=$("#design").value;entry.classList.remove("opened");
+ setTimeout(()=>{entry.classList.remove("active");entry.setAttribute("aria-hidden","true");$("#sample-name").textContent=name;$("#sample-title").textContent=$("#names").value.trim()||"Your names";designPreview.showModal();},1500);
 });
 $("#use-design").addEventListener("click",()=>{designPreview.close();openEditor($("#design").value)});
 /* Optional customer-provided soundtrack: never autoplay */

@@ -219,3 +219,15 @@ body{
 .final-card>small{font-size:8px;letter-spacing:.22em;color:var(--art-ink)}
 @media(max-width:650px){.template-art.generated-art{height:245px;padding:17px 9px}.generated-art .art-flower{font-size:39px;margin:8px 0}.generated-art strong{font-size:21px}.generated-art .art-kicker,.generated-art .art-date,.generated-art .art-city{font-size:6px}.final-card{min-height:620px;padding:30px 20px;border-width:8px}.curtain-centre h2{font-size:42px}}
 @media print{.invite-experience{position:static!important;display:block!important;background:white!important}.curtain-scene,.welcome-scene,.experience-close{display:none!important}.final-invite{display:block!important;background:white!important;padding:0!important}.final-card{box-shadow:none!important;margin:0 auto;min-height:95vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Interaction fixes: keep curtain controls above the moving panels and honour hidden states */
+[hidden]{display:none!important}
+.curtain-centre{z-index:5;pointer-events:auto}
+.curtain{z-index:2;pointer-events:none}
+.curtain-centre button{position:relative;z-index:6;pointer-events:auto}
+.invite-experience .welcome-scene,.invite-experience .final-invite{position:relative;z-index:4}
+.template-art.generated-art{cursor:pointer}
+.template-art.generated-art:before,.template-art.generated-art:after{pointer-events:none}
+.template-art.generated-art>*{pointer-events:none}
+.personalise-link{display:block;width:100%;margin-top:9px;padding:10px 7px;border:1px solid #b99660;background:linear-gradient(135deg,#fffaf0,#ead9bd);color:#351426;font-size:8px;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 10px #32132618}
+.personalise-link:active{transform:translateY(2px)}

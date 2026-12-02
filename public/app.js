@@ -1,39 +1,115 @@
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Shadi Mubarak — 100 luxury invitation collection + interactive invitation experience */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("#year").textContent=new Date().getFullYear();
-const nav=$(".nav"),menu=$(".menu-toggle");menu.addEventListener("click",()=>{nav.classList.toggle("open");menu.textContent=nav.classList.contains("open")?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-let activeFilter="all";function filterTemplates(){const q=$("#template-search").value.trim().toLowerCase();let count=0;$$(".template").forEach(card=>{const show=(activeFilter==="all"||card.dataset.type===activeFilter)&&card.dataset.name.toLowerCase().includes(q);card.hidden=!show;if(show)count++});$(".no-results").hidden=count>0}
-$$(".filter").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;$$(".filter").forEach(b=>b.classList.toggle("active",b===btn));filterTemplates()}));$("#template-search").addEventListener("input",filterTemplates);
-$$(".favorite").forEach((btn,i)=>{const key="sm-favorite-"+i;btn.classList.toggle("saved",localStorage.getItem(key)==="1");btn.textContent=btn.classList.contains("saved")?"♥":"♡";btn.addEventListener("click",()=>{const saved=btn.classList.toggle("saved");btn.textContent=saved?"♥":"♡";localStorage.setItem(key,saved?"1":"0")})});
-const editor=$("#editor"),designPreview=$("#design-preview");function openEditor(name){if(name)$("#design").value=name;updatePreview();editor.showModal()}$$("[data-open-editor]").forEach(b=>b.addEventListener("click",()=>openEditor()));$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));[editor,designPreview].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
-const themeMap={"Royal Heirloom":"art-royal","Ivory Garden":"art-garden","The Nikkah Edit":"art-nikkah","Mehndi Raat":"art-mehndi","The Promise":"art-promise","Midnight Royal":"art-midnight","Golden Hour":"art-golden","Blush Romance":"art-blush"};
-const extraDesigns=[
-["Pearl Palace","wedding","art-pearl","THE WEDDING CELEBRATION","❀","Areeba & Shahzaib","WITH JOYFUL HEARTS","WEDDING · PEARL"],
-["Mughal Noor","wedding","art-mughal","BISMILLAH · SAVE THE DATE","✧","Maham & Ibrahim","A ROYAL BEGINNING","WEDDING · MUGHAL"],
-["Rose Royale","wedding","art-rose","TOGETHER WITH THEIR FAMILIES","❦","Anaya & Haris","REQUEST THE PLEASURE OF YOUR COMPANY","WEDDING · ROSE"],
-["Emerald Affair","wedding","art-emerald","THE WEDDING OF","❧","Zoya & Saad","A NIGHT OF ELEGANCE","WEDDING · EMERALD"],
-["Regal Burgundy","wedding","art-burgundy","WITH BLESSINGS & LOVE","♛","Maira & Usman","JOIN US FOR OUR BIG DAY","WEDDING · REGAL"],
-["Desert Pearl","wedding","art-desert","SAVE THE DATE","✥","Hiba & Taha","A BEAUTIFUL BEGINNING","WEDDING · DESERT"],
-["Floral Symphony","wedding","art-floral","JOYFULLY INVITE YOU","❀","Laiba & Ahmed","TO CELEBRATE THEIR UNION","WEDDING · FLORAL"],
-["Sage Serenity","wedding","art-sage","THE WEDDING OF","❧","Aiman & Rayan","MADE FOR A MOMENT LIKE THIS","WEDDING · SAGE"],
-["Nikkah Mubarak","nikah","art-nikkah2","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","۞","Nikkah Ceremony","A BLESSED UNION","NIKKAH · CLASSIC"],
-["Noor-e-Nikkah","nikah","art-noor","دعوتِ نکاح","☾","Maryam & Bilal","WITH THE BLESSINGS OF ALLAH","NIKKAH · NOOR"],
-["Mehfil-e-Mehndi","mehndi","art-mehfil","MEHNDI KI SHAAM","✿","Dholki & Dance","RANG · RAQS · RONAQ","MEHNDI · FESTIVE"],
-["Rang Barse","mehndi","art-rang","LET'S CELEBRATE","❋","Mehndi Night","A NIGHT FULL OF COLOUR","MEHNDI · COLOUR"],
-["Forever Promise","engagement","art-promise2","A NEW CHAPTER BEGINS","♡","Ayesha & Daniyal","SAVE THE DATE","ENGAGEMENT · ROMANCE"],
-["The Ring Affair","engagement","art-ring","SHE SAID YES","◇","The Engagement","JOIN OUR HAPPINESS","ENGAGEMENT · MODERN"],
-["Birthday Soiree","birthday","art-bday","YOU'RE INVITED TO","30","A Birthday Celebration","CAKE · CANDLES · GOOD TIMES","BIRTHDAY · CHIC"],
-["Little Star","birthday","art-starry","A LITTLE STAR IS TURNING","✦","Happy Birthday","LET'S MAKE A WISH","BIRTHDAY · PLAYFUL"]
+const nav=$(".nav"),menu=$(".menu-toggle");
+menu?.addEventListener("click",()=>{nav.classList.toggle("open");menu.textContent=nav.classList.contains("open")?"×":"☰"});
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+const palettes=[
+["Royal Heirloom","#f7edda","#9b7542","#5a233c","linear-gradient(145deg,#fff8e9,#dfc79f)","❀"],
+["Mughal Noor","#241020","#e9d09a","#f1dfb6","radial-gradient(circle,#60364b,#1c0b19)","✧"],
+["Ivory Garden","#e8ecdf","#58745d","#344d3c","linear-gradient(145deg,#f8f4e7,#b9c9ae)","❧"],
+["Rose Royale","#f6e1df","#a86d75","#713b4b","linear-gradient(145deg,#fff0eb,#d9a6a5)","❦"],
+["Emerald Affair","#e2eadc","#55775e","#294a39","linear-gradient(145deg,#f3f2df,#91ad91)","❧"],
+["Regal Burgundy","#421c30","#d8b77b","#f6e5c5","radial-gradient(circle,#783e54,#2b1020)","♛"],
+["Desert Pearl","#f1dfc2","#a8794d","#65432d","linear-gradient(145deg,#fff0d4,#c59b6d)","✥"],
+["Floral Symphony","#f7eee2","#b48b62","#684a45","radial-gradient(circle,#fff9ed,#d9c6aa)","✿"],
+["Sage Serenity","#e4eadc","#738b72","#3d5947","linear-gradient(145deg,#f3f4e9,#a8bba3)","❧"],
+["Midnight Royal","#21101f","#d7b878","#f3e1bf","radial-gradient(circle,#624054,#180b18)","♛"],
+["Noor-e-Nikkah","#17283a","#d9bd82","#f5e4bf","radial-gradient(circle,#41546a,#101b2a)","☾"],
+["Mehndi Raat","#e7c477","#8b593b","#553024","radial-gradient(circle,#f4d995,#a76c43)","✿"],
+["Blush Romance","#f4dfdd","#b47d78","#714651","linear-gradient(145deg,#fff0e9,#d8b4b1)","♡"],
+["Golden Hour","#f0d7a9","#b98549","#69412f","linear-gradient(145deg,#fff0c9,#c28d55)","✦"],
+["Royal Peacock","#d6e1d6","#27756c","#244d4a","linear-gradient(145deg,#f1f0dc,#8cb7a8)","❋"],
+["Pearl Palace","#f7f2e9","#b99a6b","#76583c","linear-gradient(145deg,#fffdf6,#e4d6c2)","❀"],
+["Rang Barse","#eebc8b","#bd5a4c","#71354d","linear-gradient(135deg,#f7d49d,#b95751)","❋"],
+["Silver Moon","#e4e5ec","#8d91a8","#45465d","linear-gradient(145deg,#fff,#c6c9d9)","☾"],
+["Terracotta Love","#edc5a9","#ad684d","#713f35","linear-gradient(145deg,#f7ddc4,#b86f55)","❁"],
+["The Imperial","#2a1827","#d8b87c","#f6e8c9","linear-gradient(145deg,#543047,#180b17)","♜"]
 ];
-const extraMap={};extraDesigns.forEach(d=>{extraMap[d[0]]=d[2]});Object.assign(themeMap,extraMap);
-const grid=$("#collection .template-grid");
-extraDesigns.forEach(d=>{const [name,type,art,kicker,symbol,headline,date,meta]=d;const card=document.createElement("article");card.className="template";card.dataset.type=type;card.dataset.name=name;card.innerHTML='<button class="favorite" aria-label="Save design">♡</button><button class="template-art '+art+'" data-template="'+name+'"><span class="art-kicker">'+kicker+'</span><span class="art-flower">'+symbol+'</span><strong>'+headline+'</strong><span class="art-date">'+date+'</span><span class="art-city">KARACHI · PAKISTAN</span></button><div class="template-info"><div><small>'+meta+'</small><h3>'+name+'</h3></div><button class="preview-link" data-template="'+name+'">VIEW DESIGN ↗</button></div>';grid.appendChild(card);const option=document.createElement("option");option.textContent=name;$("#design").appendChild(option)});
-$(".filters [data-filter=all] small").textContent=String(8+extraDesigns.length).padStart(2,"0");
-$("#collection .template .favorite").forEach((btn,i)=>{const key="sm-favorite-"+i;btn.classList.toggle("saved",localStorage.getItem(key)==="1");btn.textContent=btn.classList.contains("saved")?"♥":"♡";btn.addEventListener("click",()=>{const saved=btn.classList.toggle("saved");btn.textContent=saved?"♥":"♡";localStorage.setItem(key,saved?"1":"0")})});
-$("[data-template]").forEach(btn=>btn.addEventListener("click",()=>{const name=btn.dataset.template;$("#design").value=name;$("#sample-name").textContent=name;$("#sample-card").className="sample-card "+themeMap[name];$("#sample-title").textContent=name==="Golden Hour"?"30":name==="The Promise"?"She said yes.":name==="Birthday Soiree"?"30":name==="Little Star"?"Happy Birthday":"Amara & Rayyan";designPreview.showModal()}));
-const designNames=Object.keys(themeMap);
-function updatePreview(){const name=$("#design").value,card=$("#live-card");card.className="preview-card "+themeMap[name];$("#sample-card").className="sample-card "+themeMap[name];const names=$("#names").value.trim()||"Your names";$("#live-names").textContent=names;$("#live-names").innerHTML=escapeHTML(names).replace(/ &amp; /g,' <i>&</i> ');const date=$("#event-date").value;$("#live-date").textContent=date?new Date(date+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}).toUpperCase():"DATE TO BE ANNOUNCED";$("#live-time").textContent=$("#event-time").value?new Date("1970-01-01T"+$("#event-time").value).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toUpperCase():"TIME TO BE ANNOUNCED";$("#live-venue").textContent=$("#venue").value.trim().toUpperCase()||"VENUE TO BE ANNOUNCED";$("#live-message").textContent=$("#message").value.trim();$("#sample-title").textContent=names;$("#sample-name").textContent=name}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-["#design","#names","#occasion","#event-date","#event-time","#venue","#message"].forEach(s=>$(s).addEventListener("input",updatePreview));$$("[data-template]").forEach(btn=>btn.addEventListener("click",()=>{const name=btn.dataset.template;$("#design").value=name;$("#sample-name").textContent=name;$("#sample-card").className="sample-card "+themeMap[name];$("#sample-title").textContent=name==="Golden Hour"?"30":name==="The Promise"?"She said yes.":"Amara & Rayyan";designPreview.showModal()}));$("#use-design").addEventListener("click",()=>{designPreview.close();openEditor($("#design").value)});
-function inviteMessage(){const names=$("#names").value.trim()||"Our celebration",date=$("#event-date").value||"To be announced",time=$("#event-time").value||"To be announced",venue=$("#venue").value.trim()||"To be announced",message=$("#message").value.trim(),design=$("#design").value;return "Assalam-o-Alaikum! You are invited to "+names+".\nOccasion: "+$("#occasion").value+"\nDate: "+date+"\nTime: "+time+"\nVenue: "+venue+"\nMessage: "+message+"\nInvitation style: "+design+"\n\nMade with Shadi Mubarak."}
-$("#share-whatsapp").addEventListener("click",()=>{const url="https://wa.me/?text="+encodeURIComponent(inviteMessage());window.open(url,"_blank","noopener")});$("#print-invite").addEventListener("click",()=>{updatePreview();window.print()});
-$$("[data-package]").forEach(btn=>btn.addEventListener("click",()=>{openEditor();$("#message").value="I am interested in the "+btn.dataset.package+" package.";updatePreview()}));
+const categories=["wedding","wedding","wedding","wedding","wedding","wedding","wedding","wedding","wedding","wedding","nikah","mehndi","wedding","birthday","wedding","wedding","mehndi","engagement","wedding","wedding"];
+const categoryNames={wedding:"Wedding",nikah:"Nikkah",mehndi:"Mehndi",engagement:"Engagement",birthday:"Birthday"};
+const names=["Royal Heirloom","Mughal Noor","Ivory Garden","Rose Royale","Emerald Affair","Regal Burgundy","Desert Pearl","Floral Symphony","Sage Serenity","Midnight Royal","Noor-e-Nikkah","Mehndi Raat","Blush Romance","Golden Hour","Royal Peacock","Pearl Palace","Rang Barse","Silver Moon","Terracotta Love","The Imperial"];
+const variants=["Signature","Majestic","Classic","Velvet","Pearl","Heritage","Opulent","Enchanted","Celestial","Grand"];
+const motifs=["Together with their families","Bismillah · Save the date","Joyfully invite you","With blessings and love","A beautiful beginning","The wedding celebration","Request the pleasure of your company","A night to remember","With full hearts","Save the date"];
+const allTemplates=[];
+for(let i=0;i<100;i++){
+ const base=i%20,variant=Math.floor(i/20),p=palettes[base],cat=categories[base];
+ allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
+}
+let activeFilter="all";
+const grid=$(".template-grid");
+function renderGallery(){
+ if(!grid)return;
+ grid.innerHTML="";
+ allTemplates.forEach(t=>{
+  const article=document.createElement("article");article.className="template";article.dataset.type=t.category;article.dataset.name=t.name.toLowerCase();
+  article.innerHTML='<button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+t.number+'</span></button><div class="template-info"><div><small>'+categoryNames[t.category].toUpperCase()+' · LUXURY COLLECTION</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button></div>';
+  grid.appendChild(article);
+ });
+ grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
+ grid.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openExperience(allTemplates[Number(b.dataset.id)-1])));
+ $(".filters [data-filter=all] small").textContent="100";
+}
+function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
+renderGallery();
+$$(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));filterGallery()}));
+$("#template-search")?.addEventListener("input",filterGallery);
+
+/* Custom invitation form — add separate bride/groom, contact and map fields */
+const editor=$("#editor"),designPreview=$("#design-preview");
+const form= $(".editor-form");
+const occasionLabel=$("#occasion")?.closest("label");
+if(occasionLabel){
+ const add=(id,label,placeholder,type="text")=>{const l=document.createElement("label");l.innerHTML=safe(label)+'<input id="'+id+'" type="'+type+'" placeholder="'+safe(placeholder)+'">';occasionLabel.before(l)};
+ add("bride-name","Bride's name","Bride's full name");
+ add("groom-name","Groom's name","Groom's full name");
+ add("contact-number","Contact / WhatsApp number","+92 300 1234567","tel");
+ add("map-link","Google Maps pin link","Paste Google Maps share link","url");
+ const oldName=$("#names")?.closest("label");if(oldName)oldName.hidden=true;
+ const venue=$("#venue");if(venue)venue.placeholder="Full hall / venue name and address";
+}
+const designSelect=$("#design");
+if(designSelect){designSelect.innerHTML="";allTemplates.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.name;designSelect.appendChild(o)})}
+function currentData(){
+ const bride=$("#bride-name")?.value.trim(),groom=$("#groom-name")?.value.trim();
+ return {bride,groom,names:[bride,groom].filter(Boolean).join(" & ")||$("#names")?.value.trim()||"Your names",occasion:$("#occasion")?.value||"Wedding",date:$("#event-date")?.value||"",time:$("#event-time")?.value||"",venue:$("#venue")?.value.trim()||"",message:$("#message")?.value.trim()||"",phone:$("#contact-number")?.value.trim()||"",map:$("#map-link")?.value.trim()||"",template:allTemplates[(Number($("#design")?.value)||1)-1]||allTemplates[0]};
+}
+function prettyDate(d){return d?new Date(d+"T12:00:00").toLocaleDateString("en-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase():"DATE TO BE ANNOUNCED"}
+function updatePreview(){
+ const d=currentData(),card=$("#live-card");if(!card)return;
+ card.className="preview-card generated-art";card.style.setProperty("--art-bg",d.template.bg);card.style.setProperty("--art-ink",d.template.ink);card.style.setProperty("--art-text",d.template.text);
+ $("#live-names").textContent=d.names;$("#live-date").textContent=prettyDate(d.date);$("#live-time").textContent=d.time?new Date("1970-01-01T"+d.time).toLocaleTimeString("en-PK",{hour:"numeric",minute:"2-digit"}).toUpperCase():"TIME TO BE ANNOUNCED";
+ $("#live-venue").textContent=d.venue.toUpperCase()||"VENUE TO BE ANNOUNCED";$("#live-message").textContent=d.message;
+}
+function openEditor(template){if(template)$("#design").value=String(template.id);updatePreview();editor.showModal()}
+$$("[data-open-editor]").forEach(b=>b.addEventListener("click",()=>openEditor(allTemplates[0])));
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+[editor,designPreview].forEach(d=>d?.addEventListener("click",e=>{if(e.target===d)d.close()}));
+["#design","#bride-name","#groom-name","#names","#occasion","#event-date","#event-time","#venue","#message","#contact-number","#map-link"].forEach(s=>$(s)?.addEventListener("input",updatePreview));
+$$("[data-package]").forEach(b=>b.addEventListener("click",()=>{openEditor(allTemplates[0]);$("#message").value="I am interested in the "+b.dataset.package+" package.";updatePreview()}));
+function ensureExperience(){
+ let layer=$("#invite-experience");if(layer)return layer;
+ layer=document.createElement("div");layer.id="invite-experience";layer.className="invite-experience";layer.innerHTML='<button class="experience-close" aria-label="Close">×</button><section class="curtain-scene"><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div><div class="curtain-centre"><div class="curtain-emblem">✦</div><p>AN INVITATION FROM THE HEART</p><h2>You are cordially invited</h2><button id="curtain-open">OPEN THE CURTAINS ↗</button></div></section><section class="welcome-scene" hidden><p class="experience-kicker">A BEAUTIFUL MOMENT AWAITS</p><div class="welcome-seal">✧</div><h2>We have been<br><em>waiting for you.</em></h2><p>Come, be a part of our happiness.</p><button id="proceed-invite">PLEASE PROCEED ↗</button></section><section class="final-invite" hidden><div class="final-card"><p class="final-kicker">TOGETHER WITH THEIR FAMILIES</p><div class="final-flower">❀</div><p class="final-sub">REQUEST THE PLEASURE OF YOUR COMPANY</p><h2 id="final-couple">Bride & Groom</h2><div class="final-divider">✦</div><p id="final-occasion">WEDDING CELEBRATION</p><p id="final-date">DATE</p><p id="final-time">TIME</p><p id="final-venue">VENUE</p><a id="final-map" target="_blank" rel="noopener" hidden>⌖ OPEN VENUE PIN IN MAPS</a><p id="final-message"></p><p id="final-contact"></p><div class="final-actions"><button id="final-share">SHARE ON WHATSAPP ↗</button><button id="final-print">SAVE / PRINT CARD</button></div><small>MADE WITH LOVE · SHADI MUBARAK</small></div></section>';
+ document.body.appendChild(layer);
+ layer.querySelector(".experience-close").addEventListener("click",()=>{layer.classList.remove("show");setTimeout(()=>layer.remove(),500)});
+ layer.querySelector("#curtain-open").addEventListener("click",()=>{layer.classList.add("curtains-open");setTimeout(()=>{layer.querySelector(".curtain-scene").hidden=true;layer.querySelector(".welcome-scene").hidden=false},1100)});
+ layer.querySelector("#proceed-invite").addEventListener("click",()=>{layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=false});
+ return layer;
+}
+let activeInvite=null;
+function openExperience(template){
+ activeInvite={...currentData(),template:template||currentData().template};
+ const layer=ensureExperience();layer.classList.remove("curtains-open");layer.querySelector(".curtain-scene").hidden=false;layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=true;
+ const t=activeInvite.template;
+ layer.querySelector(".curtain-scene").style.setProperty("--curtain-color",t.text);
+ layer.querySelector(".curtain-emblem").textContent=t.motif;
+ layer.querySelector(".curtain-centre h2").textContent="A celebration awaits";
+ const openFinal=()=>{const d=activeInvite;layer.querySelector("#final-couple").textContent=d.names;layer.querySelector("#final-occasion").textContent=d.occasion.toUpperCase()+" CELEBRATION";layer.querySelector("#final-date").textContent=prettyDate(d.date);layer.querySelector("#final-time").textContent=d.time?new Date("1970-01-01T"+d.time).toLocaleTimeString("en-PK",{hour:"numeric",minute:"2-digit"}).toUpperCase():"TIME TO BE ANNOUNCED";layer.querySelector("#final-venue").textContent=d.venue||"VENUE DETAILS TO BE ANNOUNCED";layer.querySelector("#final-message").textContent=d.message;layer.querySelector("#final-contact").textContent=d.phone?"CONTACT / WHATSAPP: "+d.phone:"";const map=layer.querySelector("#final-map");if(d.map){map.href=d.map;map.hidden=false}else if(d.venue){map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.venue);map.hidden=false}else map.hidden=true;layer.querySelector(".final-card").style.setProperty("--art-bg",t.bg);layer.querySelector(".final-card").style.setProperty("--art-ink",t.ink);layer.querySelector(".final-card").style.setProperty("--art-text",t.text)};
+ layer.querySelector("#proceed-invite").onclick=()=>{layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=false;openFinal()};
+ layer.querySelector("#final-share").onclick=()=>{const d=activeInvite;const msg="Assalam-o-Alaikum! "+d.names+" invite you to their "+d.occasion+".\nDate: "+prettyDate(d.date)+"\nTime: "+(d.time||"To be announced")+"\nVenue: "+(d.venue||"To be announced")+"\nMap: "+(d.map||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.venue))+"\nContact: "+(d.phone||"") ;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")};
+ layer.querySelector("#final-print").onclick=()=>window.print();
+ layer.classList.add("show");
+}
+$("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData(),msg="Assalam-o-Alaikum! "+d.names+" invite you to their "+d.occasion+".\nDate: "+prettyDate(d.date)+"\nTime: "+(d.time||"To be announced")+"\nVenue: "+(d.venue||"To be announced")+"\nMap: "+(d.map||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.venue))+"\nContact: "+d.phone+"\n"+d.message;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")});
+$("#print-invite")?.addEventListener("click",()=>{updatePreview();window.print()});

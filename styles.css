@@ -107,3 +107,64 @@ dialog{border:1px solid #c7a66e;background:var(--cream);color:var(--wine);box-sh
 #design-preview[open]{animation:inviteReveal .65s cubic-bezier(.2,.8,.2,1)}
 @keyframes inviteReveal{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.template-grid{perspective:1000px}.template-art{box-shadow:0 3px 0 #9b754b,0 8px 16px #3a1b2828,inset 0 0 0 6px #ffffff35,inset 0 0 0 8px #b8955d55}.template-art:before{inset:10px}}
+
+
+/* CINEMATIC LUXURY UPGRADE — dimensional invitation gallery */
+.collection{background:radial-gradient(ellipse at 50% 10%,#fffaf0 0,#f1e5d3 70%)}
+.template-grid{gap:42px 24px}
+.template{perspective:1200px}
+.template-art{
+ height:340px!important; border:1px solid #d2b276!important; border-radius:5px!important;
+ transform:rotateY(-2deg) translateZ(0); transform-style:preserve-3d;
+ box-shadow:0 2px 0 #8d693d,0 5px 0 #c3a16c,0 18px 30px #2c10202b,inset 0 0 0 7px #fff6,inset 0 0 0 9px #b18b5555!important;
+}
+.template:nth-child(even) .template-art{transform:rotateY(2deg)}
+.template-art:before{inset:15px!important;border:1px solid currentColor!important;outline:1px solid #fff8;outline-offset:4px;box-shadow:inset 0 0 24px #fff3,0 0 22px #fff2!important;transform:translateZ(18px)}
+.template-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff5 42%,transparent 52%),linear-gradient(180deg,#fff2,transparent 35%,#17071412);pointer-events:none}
+.template-art strong{font-size:clamp(22px,2.2vw,31px)!important;text-shadow:0 2px 0 #fff7,0 5px 12px #32132622!important;transform:translateZ(24px)}
+.template-art .art-kicker,.template-art .art-date,.template-art .art-city{transform:translateZ(20px);text-shadow:0 1px 4px #fff8!important}
+.template-art .art-flower,.template-art .art-leaf,.template-art .art-star,.template-art .art-heart,.template-art .art-crown{filter:drop-shadow(0 5px 4px #29121a38);transform:translateZ(30px)}
+.template-art.art-royal{background:radial-gradient(ellipse at 50% 35%,#fff9e9 0,#ead5ae 56%,#a77b45 120%)!important}
+.template-art.art-garden{background:radial-gradient(ellipse at 50% 30%,#f4f5e9 0,#cbd8c2 65%,#718b70 130%)!important}
+.template-art.art-nikkah{background:radial-gradient(ellipse at 50% 35%,#fff6e5 0,#d9c29c 65%,#7b5740 130%)!important}
+.template-art.art-mehndi{background:radial-gradient(ellipse at 50% 35%,#e9e5bd 0,#9b9b61 65%,#394b32 130%)!important}
+.template-art.art-promise{background:radial-gradient(ellipse at 50% 35%,#ffece5 0,#d9aaa0 65%,#743f4b 130%)!important}
+.template-art.art-midnight{background:radial-gradient(ellipse at 50% 35%,#67425b 0,#321629 62%,#10070e 130%)!important}
+.template-art.art-golden{background:radial-gradient(ellipse at 50% 35%,#fff0c9 0,#d6aa68 65%,#79502e 130%)!important}
+.template-art.art-blush{background:radial-gradient(ellipse at 50% 35%,#fff0ec 0,#e4c0b9 65%,#80515d 130%)!important}
+.template-info{padding:16px 3px 0}
+.template-info h3{font-size:22px}
+.favorite{box-shadow:0 5px 15px #1d0a1430;border:1px solid #d8c39c}
+.royal-entry{perspective:1800px;background:radial-gradient(ellipse at 50% 47%,#fff2d9 0,#b99b79 45%,#16070e 100%)}
+.royal-entry .stage-glow{inset:10% 12%;background:radial-gradient(ellipse,#fff9e9 0,#e7c99c 32%,#8c5e45 58%,transparent 76%);filter:blur(16px)}
+.velvet-wing{
+ width:58%;top:-2%;bottom:-2%;transform-style:preserve-3d;
+ background-color:#65000d;
+ background-image:
+ radial-gradient(ellipse at 8% 12%,#ff4650 0,transparent 20%),
+ radial-gradient(ellipse at 24% 30%,#240006 0,transparent 12%),
+ radial-gradient(ellipse at 42% 16%,#d71b2b 0,transparent 19%),
+ radial-gradient(ellipse at 62% 38%,#280007 0,transparent 13%),
+ radial-gradient(ellipse at 80% 18%,#ec2637 0,transparent 20%),
+ repeating-linear-gradient(90deg,#280006 0,#65000d 3%,#c20c20 6%,#f13a45 8%,#850014 12%,#300007 16%,#b90a1d 20%,#4a000b 24%);
+ box-shadow:inset 0 0 90px #100004, inset -18px 0 28px #ff687044,0 0 45px #100006;
+ filter:saturate(1.18);
+}
+.velvet-wing:before{height:34%;background:
+ radial-gradient(ellipse at 50% 0,#ff5c5b 0,#c20b20 38%,#4a000c 72%,transparent 75%),
+ repeating-radial-gradient(ellipse at 50% 0,transparent 0 18px,#25000666 20px,#f04a4b55 25px,transparent 34px);
+ filter:drop-shadow(0 16px 13px #160006)}
+.velvet-wing:after{top:22%;background:
+ repeating-radial-gradient(ellipse at 50% 0,transparent 0 20px,#21000655 23px,#f04a4b55 28px,transparent 38px),
+ linear-gradient(90deg,#10000466,transparent 18%,#ff737322 35%,transparent 54%,#12000566)}
+.royal-entry.opened .velvet-wing.left{transform:translateX(-105%) rotateY(8deg)}
+.royal-entry.opened .velvet-wing.right{transform:translateX(105%) scaleX(-1) rotateY(-8deg)}
+.royal-entry[data-entrance="door"] .velvet-wing{background:
+ repeating-linear-gradient(90deg,#2c1409 0 7%,#87502b 8%,#d4b078 10%,#4a2515 13%,#a87543 17%,#2c1409 21%);
+ box-shadow:inset 0 0 55px #160800, inset 0 0 0 14px #b58a4e,0 0 35px #160800}
+.royal-entry[data-entrance="door"] .velvet-wing:before{height:auto;inset:5%;border:8px ridge #d6b878;background:linear-gradient(90deg,transparent 48%,#e3c78a 49%,#4b2a16 51%,transparent 53%),linear-gradient(180deg,#6d4327,#291409);opacity:.9}
+.royal-entry[data-entrance="door"] .velvet-wing:after{inset:12%;border:5px double #e2c68c;background:radial-gradient(circle at 90% 50%,#f3d58e 0 6px,transparent 8px)}
+.royal-entry[data-entrance="window"] .velvet-wing{background:repeating-linear-gradient(90deg,#43281d 0 6%,#b58a5a 7%,#e2c99d 9%,#68452e 13%,#d2b482 17%,#43281d 22%);box-shadow:inset 0 0 0 13px #8b633b,inset 0 0 0 18px #e4c98f,0 0 35px #100006}
+.royal-entry[data-entrance="window"] .velvet-wing:before{inset:7%;height:auto;border:7px ridge #e0c58e;background:linear-gradient(180deg,#182f48,#a4b8c5 48%,#293e51)}
+.royal-entry[data-entrance="window"] .velvet-wing:after{inset:7%;border:5px double #f0dba7;background:linear-gradient(90deg,transparent 48%,#f0dba7 49%,#7c603b 51%,transparent 53%),linear-gradient(0deg,transparent 48%,#f0dba7 49%,#7c603b 51%,transparent 53%)}
+@media(max-width:650px){.template-art{height:290px!important}.template-grid{gap:32px 13px}.template-info h3{font-size:18px}.velvet-wing{width:62%}}

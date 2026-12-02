@@ -31,3 +31,26 @@ dialog{border:1px solid #c7a66e;background:var(--cream);color:var(--wine);box-sh
 .custom-fields{border:1px solid var(--line);padding:14px;margin:14px 0;background:#fff9f0}
 .custom-fields h3{font:19px "Playfair Display";margin:0 0 10px}
 @media(max-width:650px){.velvet-wing{width:62%}.entry-welcome{max-width:90vw}}
+
+/* Cinematic red velvet curtain entrance */
+.royal-entry{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 48%,#f8e7cb 0,#b89a78 48%,#24131a 100%);display:none;align-items:center;justify-content:center;overflow:hidden}
+.royal-entry.active{display:flex}
+.royal-entry .stage-glow{position:absolute;inset:8% 16%;background:radial-gradient(ellipse,#fff6dc 0,#e7cda8 38%,transparent 72%);filter:blur(10px)}
+.royal-entry .entry-welcome{position:relative;z-index:2;text-align:center;color:#4b1728;padding:25px;opacity:0;transform:translateY(18px);transition:opacity .7s .65s,transform .7s .65s}
+.royal-entry.opened .entry-welcome{opacity:1;transform:none}
+.entry-welcome .entry-kicker{font-size:10px;letter-spacing:.25em}
+.entry-welcome h2{font:clamp(32px,7vw,64px) "Playfair Display";margin:15px 0}
+.entry-welcome p{font:italic 18px "Cormorant Garamond"}
+.entry-welcome button{background:#3b1021;color:#fff4e5;border:1px solid #d4b27a;padding:15px 28px;margin-top:15px;letter-spacing:.13em}
+.velvet-wing{position:absolute;top:-3%;bottom:-3%;width:57%;z-index:3;transition:transform 1.65s cubic-bezier(.7,0,.2,1);background-color:#720014;background-image:radial-gradient(ellipse at 8% 10%,#e52b36 0,transparent 22%),radial-gradient(ellipse at 28% 35%,#35000b 0,transparent 17%),radial-gradient(ellipse at 47% 20%,#c10c20 0,transparent 19%),radial-gradient(ellipse at 65% 54%,#3c000d 0,transparent 18%),radial-gradient(ellipse at 82% 15%,#d51b2a 0,transparent 22%),repeating-linear-gradient(92deg,#3d000b 0,#a5091d 5%,#e02b37 9%,#780014 14%,#300009 18%,#a90b20 24%);box-shadow:inset 0 0 55px #160006,0 0 35px #180006}
+.velvet-wing:before{content:"";position:absolute;left:0;right:0;top:0;height:26%;background:radial-gradient(ellipse at 50% 0,#f3484b 0,#a00018 48%,#39000a 78%,transparent 80%);filter:drop-shadow(0 12px 12px #210008)}
+.velvet-wing:after{content:"";position:absolute;top:20%;bottom:0;width:100%;background:repeating-radial-gradient(ellipse at 50% 0,transparent 0 17px,#19000655 20px,#e43a4530 27px,transparent 38px);opacity:.8}
+.velvet-wing.left{left:0;clip-path:polygon(0 0,100% 0,100% 23%,85% 31%,100% 44%,91% 62%,100% 78%,87% 100%,0 100%)}
+.velvet-wing.right{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,100% 100%,13% 100%,0 78%,9% 62%,0 44%,15% 31%,0 23%)}
+.royal-entry.opened .velvet-wing.left{transform:translateX(-103%)}
+.royal-entry.opened .velvet-wing.right{transform:translateX(103%) scaleX(-1)}
+.royal-entry .entry-close{position:absolute;z-index:5;right:18px;top:18px;border:1px solid #fff8;background:#fff2;color:#fff;width:40px;height:40px;border-radius:50%;font-size:24px}
+.custom-fields{border:1px solid var(--line);padding:14px;margin:14px 0;background:#fff9f0}
+.custom-fields h3{font:19px "Playfair Display";margin:0 0 10px}
+#open-entrance{margin:0 auto 12px}
+@media(max-width:650px){.velvet-wing{width:62%}}

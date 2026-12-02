@@ -284,3 +284,36 @@ body{
 @keyframes phoneUnlock{to{transform:translateY(-30px) scale(.82);opacity:0;filter:blur(8px)}}
 .entrance-phone .curtain-scene:after{content:"Swipe into a beautiful moment";position:absolute;bottom:8%;color:var(--theme-bg);font:italic 15px "Playfair Display";opacity:.75}
 @media(prefers-reduced-motion:reduce){.curtain,.curtain-centre,.final-card{transition:none!important;animation:none!important}}
+
+/* Grand royal entrance collection — rich velvet curtains, carved doors and windows */
+.entrance-curtain .curtain{
+ width:54%!important;
+ background:
+  radial-gradient(ellipse at 50% 45%,#ffffff12,transparent 48%),
+  repeating-linear-gradient(90deg,transparent 0 8%,#ffffff0b 9%,transparent 13% 18%),
+  linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#09030a 38%),var(--theme-text) 18%,color-mix(in srgb,var(--theme-text),#000 20%) 42%,var(--theme-text) 68%,color-mix(in srgb,var(--theme-text),#09030a 40%))!important;
+ border:0!important;
+ box-shadow:inset -22px 0 28px #0005,inset 12px 0 22px #ffffff18,0 0 35px #0006!important;
+}
+.entrance-curtain .curtain:before{
+ content:"";position:absolute;top:0;bottom:0;width:15px;
+ background:linear-gradient(90deg,var(--theme-ink),var(--theme-bg),var(--theme-ink));
+ box-shadow:0 0 16px #0008;
+}
+.entrance-curtain .curtain-left:before{right:10%}
+.entrance-curtain .curtain-right:before{left:10%}
+.entrance-curtain .curtain:after{
+ content:"✦";position:absolute;top:48%;font-size:clamp(36px,6vw,68px);
+ color:var(--theme-ink);text-shadow:0 2px 12px #0008,0 0 20px #fff5;
+}
+.entrance-curtain .curtain-left:after{right:13%}
+.entrance-curtain .curtain-right:after{left:13%}
+.entrance-curtain.entrance-open .curtain-left{transform:translateX(-104%) rotateY(14deg);transform-origin:left center}
+.entrance-curtain.entrance-open .curtain-right{transform:translateX(104%) rotateY(-14deg);transform-origin:right center}
+.entrance-door .curtain:before,.entrance-wardrobe .curtain:before{
+ content:"";position:absolute;inset:22px;border:2px solid var(--theme-ink);
+ box-shadow:inset 0 0 30px #0004,0 0 12px #0003;
+}
+.entrance-door .curtain:after{content:"✥";color:var(--theme-ink);text-shadow:0 2px 12px #0008}
+.entrance-window .curtain:after{content:"";background:linear-gradient(135deg,#ffffff35,transparent 55%);box-shadow:inset 0 0 30px #0005}
+.entrance-window .curtain:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:9px;background:var(--theme-ink);transform:translateX(-50%)}

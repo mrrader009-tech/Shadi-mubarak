@@ -78,7 +78,7 @@ function updatePreview(){
 function launchTemplateExperience(name){
  $("#design").value=name;updatePreview();
  $("#entry-names").textContent=$("#names").value.trim()||"Your names";
- entry.dataset.entrance="curtain";entry.className="royal-entry active";entry.setAttribute("aria-hidden","false");
+ const meta=allTemplateMeta[name]||{};const entrance=meta.type==="nikah"?"door":meta.type==="mehndi"?"window":meta.type==="birthday"?"window":"curtain";entranceStyle.value=entrance;entry.dataset.entrance=entrance;entry.className="royal-entry active";entry.setAttribute("aria-hidden","false");
  requestAnimationFrame(()=>requestAnimationFrame(()=>entry.classList.add("opened")));
 }
 document.querySelector(".template-grid").addEventListener("click",e=>{

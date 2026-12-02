@@ -231,3 +231,56 @@ body{
 .template-art.generated-art>*{pointer-events:none}
 .personalise-link{display:block;width:100%;margin-top:9px;padding:10px 7px;border:1px solid #b99660;background:linear-gradient(135deg,#fffaf0,#ead9bd);color:#351426;font-size:8px;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 10px #32132618}
 .personalise-link:active{transform:translateY(2px)}
+
+/* Each invitation reveal inherits its selected card palette */
+.curtain-scene{background:var(--theme-bg)!important;perspective:1400px;isolation:isolate}
+.curtain-scene:before{content:"";position:absolute;inset:4.5%;border:1px solid var(--theme-ink);opacity:.55;box-shadow:0 0 55px #0003,inset 0 0 50px #0002;pointer-events:none;z-index:1}
+.curtain-centre h2{color:var(--theme-text)!important;text-shadow:0 3px 18px #0004}
+.curtain-centre p{color:var(--theme-ink)!important}
+.curtain-emblem{color:var(--theme-ink)!important}
+.curtain-centre button,.welcome-scene button,.final-actions button{background:linear-gradient(135deg,var(--theme-ink),var(--theme-text))!important;color:var(--theme-bg)!important;border-color:var(--theme-ink)!important;box-shadow:0 12px 28px #0004, inset 0 1px #ffffff66}
+.curtain{background:linear-gradient(90deg,var(--theme-text),var(--theme-ink),var(--theme-text))!important;border-color:var(--theme-ink)!important;box-shadow:inset 0 0 45px #0005,0 0 30px #0003}
+.welcome-scene{background:radial-gradient(ellipse at center,var(--theme-ink),var(--theme-text) 88%)!important;color:var(--theme-bg)!important}
+.welcome-scene h2{color:var(--theme-bg)!important}
+.welcome-scene h2 em{color:var(--theme-ink)!important}
+.welcome-seal{border-color:var(--theme-bg);color:var(--theme-bg);box-shadow:0 0 35px #ffffff44,inset 0 0 20px #ffffff22}
+.welcome-scene>p:not(.experience-kicker){color:var(--theme-bg)!important}
+.final-invite{background:var(--theme-bg)!important}
+.final-card{background:var(--theme-bg)!important;color:var(--theme-text)!important;border-color:var(--theme-ink)!important;outline-color:var(--theme-ink)!important}
+.final-card:before{border-color:var(--theme-ink)!important}
+.final-card h2,.final-flower,.final-divider,#final-map,.final-card>small{color:var(--theme-ink)!important}
+.final-actions button{background:linear-gradient(135deg,var(--theme-ink),var(--theme-text))!important;color:var(--theme-bg)!important}
+
+/* Door reveal: two heavy, hinged palace doors swing outward */
+.entrance-door .curtain{width:51%;border:8px ridge var(--theme-ink)!important;background:repeating-linear-gradient(90deg,var(--theme-text),var(--theme-ink) 18%,var(--theme-text) 35%)!important;box-shadow:inset 0 0 50px #0008,0 0 30px #0006}
+.entrance-door .curtain:after{content:"✦";position:absolute;top:48%;font-size:clamp(45px,9vw,90px);color:var(--theme-bg);text-shadow:0 3px 12px #0008}
+.entrance-door .curtain-left{transform-origin:left center}
+.entrance-door .curtain-right{transform-origin:right center}
+.entrance-door.entrance-open .curtain-left{transform:perspective(900px) rotateY(-105deg);opacity:.25}
+.entrance-door.entrance-open .curtain-right{transform:perspective(900px) rotateY(105deg);opacity:.25}
+
+/* Window reveal: shutters fold open */
+.entrance-window .curtain{width:50%;top:12%;bottom:12%;border:10px ridge var(--theme-ink)!important;background:linear-gradient(145deg,var(--theme-ink),var(--theme-text))!important;box-shadow:inset 0 0 30px #0005,0 15px 35px #0005}
+.entrance-window .curtain:after{content:"";position:absolute;inset:12px;border:2px solid var(--theme-bg);opacity:.65}
+.entrance-window .curtain-left{transform-origin:left center}
+.entrance-window .curtain-right{transform-origin:right center}
+.entrance-window.entrance-open .curtain-left{transform:perspective(800px) rotateY(-115deg)}
+.entrance-window.entrance-open .curtain-right{transform:perspective(800px) rotateY(115deg)}
+
+/* Wardrobe reveal: ornate double wardrobe doors */
+.entrance-wardrobe .curtain{width:50%;border:12px ridge var(--theme-ink)!important;background:repeating-linear-gradient(90deg,var(--theme-text),var(--theme-ink) 12%,var(--theme-text) 24%)!important;box-shadow:inset 0 0 40px #0008,0 0 35px #0005}
+.entrance-wardrobe .curtain:after{content:"❧";position:absolute;top:42%;font-size:clamp(50px,10vw,100px);color:var(--theme-bg);text-shadow:0 3px 12px #0009}
+.entrance-wardrobe.entrance-open .curtain-left{transform:perspective(900px) rotateY(-115deg);transform-origin:left center}
+.entrance-wardrobe.entrance-open .curtain-right{transform:perspective(900px) rotateY(115deg);transform-origin:right center}
+
+/* Phone-style reveal: card unlocks from a 3D glass device */
+.entrance-phone .curtain{display:none}
+.entrance-phone .curtain-scene{background:radial-gradient(circle at 50% 40%,var(--theme-ink),var(--theme-text))!important}
+.entrance-phone .curtain-centre{width:min(82vw,390px);min-height:70svh;padding:45px 25px;border:8px solid var(--theme-ink);border-radius:42px;background:linear-gradient(145deg,#ffffff38,#ffffff0a),var(--theme-bg);box-shadow:20px 25px 50px #0008,inset 0 0 0 2px #ffffff55;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotateX(5deg) rotateY(-5deg);backdrop-filter:blur(14px)}
+.entrance-phone .curtain-centre:before{content:"";position:absolute;top:12px;width:80px;height:17px;border-radius:20px;background:var(--theme-text);opacity:.7}
+.entrance-phone .curtain-emblem{font-size:64px}
+.entrance-phone .curtain-centre h2{font-size:clamp(32px,7vw,52px)}
+.entrance-phone.entrance-open .curtain-centre{animation:phoneUnlock 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes phoneUnlock{to{transform:translateY(-30px) scale(.82);opacity:0;filter:blur(8px)}}
+.entrance-phone .curtain-scene:after{content:"Swipe into a beautiful moment";position:absolute;bottom:8%;color:var(--theme-bg);font:italic 15px "Playfair Display";opacity:.75}
+@media(prefers-reduced-motion:reduce){.curtain,.curtain-centre,.final-card{transition:none!important;animation:none!important}}

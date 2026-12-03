@@ -54,8 +54,8 @@ function renderGallery(){
 }
 function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
 renderGallery();
-$(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
-$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
+$(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
+$$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
 
 /* Custom invitation form — add separate bride/groom, contact and map fields */

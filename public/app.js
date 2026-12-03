@@ -187,7 +187,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
       img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not read that screenshot. Please choose another image."));};img.src=url;
     });
   }else data.paymentSlip="";
-  delete data.paymentSlip;
+  if(data.paymentSlip && data.paymentSlip.length>1400000) throw new Error("Compressed screenshot is too large. Please upload a smaller image.");
   data.language=document.documentElement.lang||"en";
   try{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});

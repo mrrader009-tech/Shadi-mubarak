@@ -7,5 +7,13 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shadi-mubarak-db",
+      "database_id": "0f3f9b40-090a-472e-a415-4a0d4ed1a5f9",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

@@ -218,7 +218,21 @@ body{
 .final-actions button{font-size:9px;padding:13px 17px}
 .final-card>small{font-size:8px;letter-spacing:.22em;color:var(--art-ink)}
 @media(max-width:650px){.template-art.generated-art{height:245px;padding:17px 9px}.generated-art .art-flower{font-size:39px;margin:8px 0}.generated-art strong{font-size:21px}.generated-art .art-kicker,.generated-art .art-date,.generated-art .art-city{font-size:6px}.final-card{min-height:620px;padding:30px 20px;border-width:8px}.curtain-centre h2{font-size:42px}}
-@media print{.invite-experience{position:static!important;display:block!important;background:white!important}.curtain-scene,.welcome-scene,.experience-close{display:none!important}.final-invite{display:block!important;background:white!important;padding:0!important}.final-card{box-shadow:none!important;margin:0 auto;min-height:95vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{
+ @page{size:A4;margin:10mm}
+ body.print-experience>*:not(#invite-experience),body.print-preview>*:not(#editor){display:none!important}
+ body.print-experience #invite-experience{position:static!important;inset:auto!important;display:block!important;visibility:visible!important;background:#fff!important;padding:0!important;overflow:visible!important}
+ body.print-experience #invite-experience .curtain-scene,body.print-experience #invite-experience .welcome-scene,body.print-experience #invite-experience .experience-close{display:none!important}
+ body.print-experience #invite-experience .final-invite{display:block!important;position:static!important;visibility:visible!important;background:#fff!important;padding:0!important;min-height:0!important}
+ body.print-experience #invite-experience .final-card{display:flex!important;visibility:visible!important;box-shadow:none!important;margin:0 auto!important;width:100%!important;max-width:180mm!important;min-height:250mm!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.print-experience #invite-experience .final-actions{display:none!important}
+ body.print-preview #editor{display:block!important;position:static!important;inset:auto!important;visibility:visible!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;padding:0!important}
+ body.print-preview #editor>*:not(.editor-layout){display:none!important}
+ body.print-preview #editor .editor-form{display:none!important}
+ body.print-preview #editor .live-preview{display:block!important;width:100%!important;margin:0 auto!important}
+ body.print-preview #editor .preview-label,body.print-preview #editor .preview-caption{display:none!important}
+ body.print-preview #editor .preview-card{width:100%!important;max-width:180mm!important;min-height:250mm!important;margin:0 auto!important;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 
 /* Interaction fixes: keep curtain controls above the moving panels and honour hidden states */
 [hidden]{display:none!important}

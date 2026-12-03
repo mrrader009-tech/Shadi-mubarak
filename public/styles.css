@@ -707,3 +707,10 @@ body{background:#f7f2e9;color:#281a20}
  .search-box{width:100%}
  .search-box input{width:100%}
 }
+
+
+/* Fix stage visibility: author display rules must never override the hidden attribute */
+#invite-experience [hidden]{display:none!important}
+#invite-experience .curtain-scene[hidden],
+#invite-experience .welcome-scene[hidden],
+#invite-experience .final-invite[hidden]{display:none!important}

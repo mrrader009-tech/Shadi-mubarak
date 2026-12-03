@@ -177,6 +177,17 @@ $("#order-form")?.addEventListener("submit",async e=>{
   submit.disabled=true;submit.textContent="SUBMITTING…";
   orderMessage.textContent="Sending your order request securely…";
   const fd=new FormData(orderForm),data=Object.fromEntries(fd.entries());
+  const slip=orderForm.elements.paymentSlip?.files?.[0];
+  if(slip){
+    if(!["image/jpeg","image/png","image/webp"].includes(slip.type)) throw new Error("Please upload a JPG, PNG or WebP screenshot.");
+    if(slip.size>8*1024*1024) throw new Error("Screenshot must be smaller than 8 MB.");
+    data.paymentSlip=await new Promise((resolve,reject)=>{
+      const img=new Image(),url=URL.createObjectURL(slip);
+      img.onload=()=>{const scale=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL("image/jpeg",0.68).split(",")[1]);};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not read that screenshot. Please choose another image."));};img.src=url;
+    });
+  }else data.paymentSlip="";
+  delete data.paymentSlip;
   data.language=document.documentElement.lang||"en";
   try{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});

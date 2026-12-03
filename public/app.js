@@ -35,7 +35,7 @@ const motifs=["Together with their families","Bismillah · Save the date","Joyfu
 const allTemplates=[];
 for(let i=0;i<100;i++){
  const base=i%20,variant=Math.floor(i/20),p=palettes[base],cat=categories[base];
- allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,base:p[1],bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
+ allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,tier:i<50?"luxury":"normal",base:p[1],bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
 }
 let activeFilter="all";
 const grid=$(".template-grid");
@@ -43,7 +43,7 @@ function renderGallery(){
  if(!grid)return;
  grid.innerHTML="";
  allTemplates.forEach(t=>{
-  const article=document.createElement("article");article.className="template";article.dataset.type=t.category;article.dataset.name=t.name.toLowerCase();
+  const article=document.createElement("article");article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
   article.innerHTML='<button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+t.number+'</span></button><div class="template-info"><div><small>'+categoryNames[t.category].toUpperCase()+' · LUXURY COLLECTION</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button></div>';
   grid.appendChild(article);
  });
@@ -170,7 +170,7 @@ const orderMessage=$("#order-message");
 function openOrder(packageId, template){
   if(!orderDialog || !orderForm) return;
   if(packageId) orderForm.elements.packageId.value=packageId;
-  if(template) orderForm.elements.templateId.value=template.name;
+  if(template){orderForm.elements.templateId.value=template.name;orderForm.elements.packageId.value=template.tier||"normal";}
   else if(!orderForm.elements.templateId.value) orderForm.elements.templateId.value=currentData().template.name;
   const d=currentData();
   if(!orderForm.elements.brideName.value) orderForm.elements.brideName.value=d.bride||"";

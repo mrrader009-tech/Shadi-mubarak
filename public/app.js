@@ -176,6 +176,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
   const submit=orderForm.querySelector('[type="submit"]');
   submit.disabled=true;submit.textContent="SUBMITTING…";
   orderMessage.textContent="Sending your order request securely…";
+  try{
   const fd=new FormData(orderForm),data=Object.fromEntries(fd.entries());
   const slip=orderForm.elements.paymentSlip?.files?.[0];
   if(slip){
@@ -189,7 +190,6 @@ $("#order-form")?.addEventListener("submit",async e=>{
   }else data.paymentSlip="";
   if(data.paymentSlip && data.paymentSlip.length>1400000) throw new Error("Compressed screenshot is too large. Please upload a smaller image.");
   data.language=document.documentElement.lang||"en";
-  try{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");

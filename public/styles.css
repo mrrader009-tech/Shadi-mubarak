@@ -679,3 +679,12 @@ body{background:#f7f2e9;color:#281a20}
  .template-info{display:grid!important;grid-template-columns:1fr auto!important;gap:8px!important}
  .template-info .personalise-link{grid-column:1/-1;justify-self:start}
 }
+
+/* FIX: selected template palette controls every entrance style */
+#invite-experience .curtain{background:var(--curtain-surface,var(--theme-text))!important}
+#invite-experience .curtain-left{background:linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#000 24%),var(--theme-text) 48%,color-mix(in srgb,var(--theme-text),#fff 16%))!important}
+#invite-experience .curtain-right{background:linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#fff 16%),var(--theme-text) 52%,color-mix(in srgb,var(--theme-text),#000 24%))!important}
+#invite-experience.entrance-curtain .curtain{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#000 32%) 0%,var(--theme-text) 9%,color-mix(in srgb,var(--theme-text),#fff 18%) 15%,color-mix(in srgb,var(--theme-text),#000 12%) 22%,var(--theme-text) 30%,color-mix(in srgb,var(--theme-text),#000 28%) 38%)!important}
+#invite-experience.entrance-door .curtain,#invite-experience.entrance-wardrobe .curtain,#invite-experience.entrance-window .curtain{background:linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#000 42%) 0%,color-mix(in srgb,var(--theme-ink),var(--theme-text) 55%) 9%,var(--theme-text) 17%,color-mix(in srgb,var(--theme-text),#000 18%) 29%,color-mix(in srgb,var(--theme-ink),var(--theme-text) 60%) 42%,var(--theme-text) 52%,color-mix(in srgb,var(--theme-text),#000 22%) 68%,var(--theme-text) 82%,color-mix(in srgb,var(--theme-text),#000 42%) 100%)!important;border:8px ridge var(--theme-ink)!important;box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--theme-ink),#000 25%),inset 0 0 0 12px color-mix(in srgb,var(--theme-ink),#fff 24%),inset 0 0 55px #09030066,0 0 45px #0009!important}
+#invite-experience.entrance-door .curtain:before,#invite-experience.entrance-wardrobe .curtain:before,#invite-experience.entrance-window .curtain:before{border-color:var(--theme-ink)!important}
+#invite-experience.entrance-phone .curtain{background:linear-gradient(135deg,color-mix(in srgb,var(--theme-text),#000 28%),var(--theme-text) 48%,color-mix(in srgb,var(--theme-text),#000 45%))!important;border-color:var(--theme-ink)!important}

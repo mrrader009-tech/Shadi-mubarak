@@ -34,7 +34,7 @@ async function adminApi(req,env,url){
  return json({error:"Not found."},404);
 }
 function adminPage(){
- const html = \`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Shadi Mubarak · Admin</title><style>
+ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Shadi Mubarak · Admin</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4ecdf;color:#2b1020;font:15px Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px 16px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font:28px Georgia,serif}.sub{color:#806d70;font-size:13px}.panel{background:#fffaf1;border:1px solid #dfd2c1;padding:18px;margin:18px 0;border-radius:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,button{font:inherit;padding:12px;border:1px solid #cbb99f;border-radius:8px}input{min-width:0;flex:1}button{cursor:pointer;background:#2b1020;color:white;border-color:#2b1020}button.secondary{background:transparent;color:#2b1020}.muted{color:#806d70}.orders{display:grid;gap:12px}.order{background:#fff;border:1px solid #e5d8c8;border-radius:10px;padding:16px}.order h3{margin:0 0 8px;font:20px Georgia,serif}.meta{font-size:13px;line-height:1.8;color:#59494c;overflow-wrap:anywhere}.tag{display:inline-block;padding:5px 8px;background:#eee5d8;border-radius:20px;font-size:11px;margin:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px;padding:10px}.link{display:block;overflow-wrap:anywhere;margin-top:10px;color:#704c2c}.status{font-size:13px;margin-top:8px;color:#71583c}.error{color:#a32636}.empty{padding:30px;text-align:center;color:#806d70}
 </style></head><body><main class="wrap"><header class="head"><div><div class="brand">✦ Shadi Mubarak</div><div class="sub">Private order approval dashboard</div></div><button class="secondary" id="refresh">Refresh orders</button></header>
 <section class="panel"><h2>Admin access</h2><p class="muted">Enter the ADMIN_TOKEN Worker secret. It is used only in this browser session and is never displayed in order records.</p><div class="row"><input id="token" type="password" autocomplete="off" placeholder="ADMIN_TOKEN"><button id="connect">Connect</button></div><p id="message" class="status" role="status"></p></section>
@@ -51,7 +51,7 @@ ordersEl.addEventListener("click",async e=>{const b=e.target.closest("button[dat
 $("#connect").addEventListener("click",()=>{token=$("#token").value.trim();sessionStorage.setItem("sm_admin_token",token);load()});
 $("#refresh").addEventListener("click",load);
 if(token)load();
-</script></body></html>\`;
+</script></body></html>`;
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
 }
 

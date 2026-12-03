@@ -35,7 +35,7 @@ const motifs=["Together with their families","Bismillah · Save the date","Joyfu
 const allTemplates=[];
 for(let i=0;i<100;i++){
  const base=i%20,variant=Math.floor(i/20),p=palettes[base],cat=categories[base];
- allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
+ allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,base:p[1],bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
 }
 let activeFilter="all";
 const grid=$(".template-grid");
@@ -110,16 +110,16 @@ function openExperience(template){
  layer.classList.add("entrance-"+mode);
  const scene=layer.querySelector(".curtain-scene");
  /* Set the palette on the parent overlay so all three reveal stages inherit it */
- layer.style.setProperty("--theme-bg",t.bg);
+ layer.style.setProperty("--theme-bg",t.base||"#f7edda");
  layer.style.setProperty("--theme-ink",t.ink);
  layer.style.setProperty("--theme-text",t.text);
- scene.style.setProperty("--theme-bg",t.bg);
+ scene.style.setProperty("--theme-bg",t.base||"#f7edda");
  scene.style.setProperty("--theme-ink",t.ink);
  scene.style.setProperty("--theme-text",t.text);
- layer.querySelector(".welcome-scene").style.setProperty("--theme-bg",t.bg);
+ layer.querySelector(".welcome-scene").style.setProperty("--theme-bg",t.base||"#f7edda");
  layer.querySelector(".welcome-scene").style.setProperty("--theme-ink",t.ink);
  layer.querySelector(".welcome-scene").style.setProperty("--theme-text",t.text);
- layer.querySelector(".final-invite").style.setProperty("--theme-bg",t.bg);
+ layer.querySelector(".final-invite").style.setProperty("--theme-bg",t.base||"#f7edda");
  layer.querySelector(".final-invite").style.setProperty("--theme-ink",t.ink);
  layer.querySelector(".final-invite").style.setProperty("--theme-text",t.text);
  scene.style.setProperty("--curtain-color",t.text);

@@ -1,6 +1,6 @@
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 const clean=(v,n=500)=>String(v??"").trim().slice(0,n);
-const packages={essential:{PKR:999,USD:9},signature:{PKR:1999,USD:19},luxury:{PKR:3499,USD:35}};
+const packages={normal:{PKR:1999,USD:19},luxury:{PKR:3000,USD:29}};
 const statuses=new Set(["payment_review","approved","in_progress","delivered","rejected"]);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function authorized(req,env){const h=req.headers.get("authorization")||"",expected=env.ADMIN_TOKEN||"";if(!expected||!h.startsWith("Bearer "))return false;const a=h.slice(7);if(a.length!==expected.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^expected.charCodeAt(i);return d===0;}

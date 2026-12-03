@@ -714,3 +714,7 @@ body{background:#f7f2e9;color:#281a20}
 #invite-experience .curtain-scene[hidden],
 #invite-experience .welcome-scene[hidden],
 #invite-experience .final-invite[hidden]{display:none!important}
+
+
+/* Ensure mobile flex layout never overrides filtered-out cards */
+.template[hidden]{display:none!important}

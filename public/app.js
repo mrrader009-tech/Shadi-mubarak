@@ -145,6 +145,18 @@ function openExperience(template){
  layer.classList.add("show");
 }
 $("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData();openOrder(undefined,d.template);});
+function printInvitation(){
+ const layer=$("#invite-experience");
+ if(!layer) return;
+ layer.querySelector(".curtain-scene").hidden=true;
+ layer.querySelector(".welcome-scene").hidden=true;
+ layer.querySelector(".final-invite").hidden=false;
+ document.body.classList.add("print-experience");
+ const cleanup=()=>{document.body.classList.remove("print-experience");window.removeEventListener("afterprint",cleanup);};
+ window.addEventListener("afterprint",cleanup);
+ setTimeout(cleanup,60000);
+ setTimeout(()=>window.print(),250);
+}
 $("#print-invite")?.addEventListener("click",()=>{updatePreview();window.print()});
 /* Launch the full curtain experience from the editor after the invitation is personalised */
 if(!$("#launch-invite")){const launch=document.createElement("button");launch.id="launch-invite";launch.className="btn btn-dark";launch.textContent="PREVIEW FULL INVITATION EXPERIENCE ↗";$(".editor-actions")?.appendChild(launch);launch.addEventListener("click",()=>{const d=currentData();editor.close();openExperience(d.template)})}

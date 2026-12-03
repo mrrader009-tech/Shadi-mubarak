@@ -688,3 +688,22 @@ body{background:#f7f2e9;color:#281a20}
 #invite-experience.entrance-door .curtain,#invite-experience.entrance-wardrobe .curtain,#invite-experience.entrance-window .curtain{background:linear-gradient(90deg,color-mix(in srgb,var(--theme-text),#000 42%) 0%,color-mix(in srgb,var(--theme-ink),var(--theme-text) 55%) 9%,var(--theme-text) 17%,color-mix(in srgb,var(--theme-text),#000 18%) 29%,color-mix(in srgb,var(--theme-ink),var(--theme-text) 60%) 42%,var(--theme-text) 52%,color-mix(in srgb,var(--theme-text),#000 22%) 68%,var(--theme-text) 82%,color-mix(in srgb,var(--theme-text),#000 42%) 100%)!important;border:8px ridge var(--theme-ink)!important;box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--theme-ink),#000 25%),inset 0 0 0 12px color-mix(in srgb,var(--theme-ink),#fff 24%),inset 0 0 55px #09030066,0 0 45px #0009!important}
 #invite-experience.entrance-door .curtain:before,#invite-experience.entrance-wardrobe .curtain:before,#invite-experience.entrance-window .curtain:before{border-color:var(--theme-ink)!important}
 #invite-experience.entrance-phone .curtain{background:linear-gradient(135deg,color-mix(in srgb,var(--theme-text),#000 28%),var(--theme-text) 48%,color-mix(in srgb,var(--theme-text),#000 45%))!important;border-color:var(--theme-ink)!important}
+
+/* Refined tier labels: discreet editorial tags above each invitation card */
+.template{padding-top:18px}
+.card-tier-badge{position:absolute;top:0;left:2px;z-index:2;display:inline-flex;align-items:center;gap:6px;font:600 8px/1 "DM Sans",sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#98764a}
+.card-tier-badge:before{content:"✦";font-size:9px;color:#b99a66}
+.template-info small{font-size:7px;letter-spacing:.13em;color:#9a805e}
+.collection-controls{align-items:flex-end}
+.filters{gap:19px;border-bottom:1px solid #e3d8c9;padding-bottom:8px}
+.filter{border:0!important;border-bottom:1px solid transparent!important;background:transparent!important;color:#897b70!important;padding:7px 1px!important;font-size:10px!important;letter-spacing:.04em}
+.filter.active{border-bottom-color:#a78655!important;color:#351b2b!important;font-weight:600}
+.filter:hover{color:#351b2b!important}
+.filter small{color:#a78655}
+@media(max-width:640px){
+ .collection-controls{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ .filters{display:flex;justify-content:space-between;gap:10px;overflow-x:auto;white-space:nowrap}
+ .filter{font-size:9px!important;flex:0 0 auto}
+ .search-box{width:100%}
+ .search-box input{width:100%}
+}

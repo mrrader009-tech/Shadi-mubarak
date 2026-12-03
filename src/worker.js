@@ -74,28 +74,34 @@ async function adminApi(request, env, url) {
     const result = await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 200").all();
     return json({ orders: result.results || [] });
   }
-  const match = url.pathname.match(/^\/api\/admin\/orders\/([A-Za-z0-9-]+)$/);
+  const match = url.pathname.match(/^\\/api\\/admin\\/orders\\/([A-Za-z0-9-]+)$/);
   if (request.method === "PATCH" && match) {
     let data;
     try { data = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
     const status = clean(data.orderStatus, 30);
     const paymentStatus = clean(data.paymentStatus, 30);
     if (!statuses.has(status) || !["unverified","verified","refunded"].includes(paymentStatus)) return json({ error: "Invalid status." }, 400);
-    await env.DB.prepare("UPDATE orders SET order_status = ?, payment_status = ?, admin_notes = ?, updated_at = datetime('now') WHERE id = ?")
-      .bind(status, paymentStatus, clean(data.adminNotes,1000) || null, match[1]).run();
-    return json({ ok: true });
+    if (status === "approved" && paymentStatus !== "verified") return json({ error: "Verify payment before approving an invitation." }, 409);
+    if (paymentStatus === "refunded" || status === "rejected") {
+      await env.DB.prepare("UPDATE orders SET order_status = ?, payment_status = ?, invite_slug = NULL, admin_notes = ?, updated_at = datetime('now') WHERE id = ?")
+        .bind(status, paymentStatus, clean(data.adminNotes,1000) || null, match[1]).run();
+      return json({ ok: true, locked: true });
+    }
+    const existing = await env.DB.prepare("SELECT invite_slug FROM orders WHERE id = ?").bind(match[1]).first();
+    if (!existing) return json({ error: "Order not found." }, 404);
+    const slug = status === "approved" ? (existing.invite_slug || crypto.randomUUID().replace(/-/g,"").slice(0,20)) : null;
+    await env.DB.prepare("UPDATE orders SET order_status = ?, payment_status = ?, invite_slug = ?, admin_notes = ?, updated_at = datetime('now') WHERE id = ?")
+      .bind(status, paymentStatus, slug, clean(data.adminNotes,1000) || null, match[1]).run();
+    return json({ ok: true, inviteUrl: slug ? new URL("/invite/"+slug, request.url).href : null });
   }
   return json({ error: "Not found." }, 404);
 }
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (request.method === "OPTIONS") return new Response(null, { status: 204 });
-    if (url.pathname === "/api/health" && request.method === "GET") return json({ ok: true, service: "shadi-mubarak-api" });
-    if (url.pathname === "/api/orders" && request.method === "POST") return createOrder(request, env);
-    if (url.pathname.startsWith("/api/admin/")) return adminApi(request, env, url);
-    if (env.ASSETS) return env.ASSETS.fetch(request);
-    return json({ error: "Not found." }, 404);
+async function publicInvite(env, slug) {
+  if (!env.DB) return json({ error: "Invitation service unavailable." }, 503);
+  const row = await env.DB.prepare("SELECT order_number, template_id, occasion, bride_name, groom_name, event_date, event_time, venue, map_url, language, notes, payment_status, order_status FROM orders WHERE invite_slug = ?").bind(slug).first();
+  if (!row || row.payment_status !== "verified" || row.order_status !== "approved") {
+    return json({ locked: true, message: "This invitation is not available yet. Please contact the host." }, 423);
   }
-};
+  return json({ ok: true, invitation: row });
+}

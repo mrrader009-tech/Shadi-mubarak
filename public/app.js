@@ -187,7 +187,7 @@ $$("[data-order-open]").forEach(b=>b.addEventListener("click",()=>openOrder()));
 const paymentSelect=orderForm?.elements.paymentMethod;
 function updatePaymentInstructions(){
  const chosen=paymentSelect?.value||"jazzcash";
- $("[data-payment-info]").forEach(el=>el.hidden=el.dataset.paymentInfo!==chosen);
+ $("[data-payment-info]").forEach(el=>{el.hidden=el.dataset.paymentInfo!==chosen;});
 }
 paymentSelect?.addEventListener("change",updatePaymentInstructions);
 updatePaymentInstructions();

@@ -205,6 +205,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
   try{
   const fd=new FormData(orderForm),data=Object.fromEntries(fd.entries());
   const slip=orderForm.elements.paymentSlip?.files?.[0];
+  if(!slip) throw new Error("Please upload your payment receipt screenshot before submitting.");
   if(slip){
     if(!["image/jpeg","image/png","image/webp"].includes(slip.type)) throw new Error("Please upload a JPG, PNG or WebP screenshot.");
     if(slip.size>8*1024*1024) throw new Error("Screenshot must be smaller than 8 MB.");
@@ -219,7 +220,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");
-    orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Please pay using the "+(data.paymentMethod==="bank_transfer"?"Meezan Bank account":data.paymentMethod==="jazzcash"?"JazzCash account":"selected payment option")+" details shown above. Upload your receipt or send the transaction reference. Your invitation will be published after manual payment verification.";
+    orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Your receipt has been submitted for manual review. We will send your invitation link on WhatsApp after payment is verified and the invitation is published.";
     orderForm.reset();
     updatePaymentInstructions();
     orderForm.elements.country.value="Pakistan";

@@ -57,7 +57,7 @@ function renderGallery(){
   grid.appendChild(article);
  });
  grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
- grid.querySelectorAll(".template-art[data-id],.preview-link[data-id]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const t=allTemplates[Number(b.dataset.id)-1];if(t)openExperience(t)}));
+  if(!grid.dataset.inviteClickBound){grid.dataset.inviteClickBound="1";grid.addEventListener("click",e=>{const b=e.target.closest(".template-art[data-id],.preview-link[data-id]");if(!b||!grid.contains(b))return;e.preventDefault();e.stopPropagation();const t=allTemplates.find(x=>x.id===Number(b.dataset.id));if(t)openExperience(t);});}
  grid.querySelectorAll(".template-info").forEach((info,i)=>{const t=allTemplates[i];const btn=document.createElement("button");btn.className="personalise-link";btn.textContent="PERSONALISE THIS CARD ✦";btn.addEventListener("click",()=>{openEditor(t)});info.appendChild(btn)});
  $(".filters [data-filter=all] small").textContent="100";
 }
@@ -67,7 +67,7 @@ $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filt
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
 
-$("[data-occasion-template]").forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(!t)return;const field=$("#occasion");if(field){let option=[...field.options].find(o=>o.value===t.greeting);if(!option){option=new Option(t.greeting,t.greeting);field.add(option)}field.value=t.greeting}openExperience(t)}));
+$( "[data-occasion-template]" ).forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(!t)return;const field=$("#occasion");if(field){let option=[...field.options].find(o=>o.value===t.greeting);if(!option){option=new Option(t.greeting,t.greeting);field.add(option)}field.value=t.greeting}openExperience(t)}));
 /* Custom invitation form — add separate bride/groom, contact and map fields */
 const editor=$("#editor"),designPreview=$("#design-preview");
 const form= $(".editor-form");

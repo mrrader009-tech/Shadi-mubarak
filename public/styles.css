@@ -718,3 +718,5 @@ body{background:#f7f2e9;color:#281a20}
 
 /* Ensure mobile flex layout never overrides filtered-out cards */
 .template[hidden]{display:none!important}
+
+.payment-instructions{margin:12px 0 18px;padding:14px;background:#f1e8da;border:1px solid #d8c5a6;text-align:left}.payment-hint{font-size:10px;line-height:1.6;color:#765e50}.payment-method-card{margin-top:10px;padding:14px;background:#fffaf3;border:1px solid #d9c7aa}.payment-method-card h3{font:17px "Playfair Display";margin:8px 0;color:#421c30}.payment-method-card p{font-size:10px;color:#76665d;margin:6px 0}.payment-label{font:8px Arial;letter-spacing:.16em;color:#9b7542}.payment-number{font:bold 17px "DM Sans"!important;letter-spacing:.04em;color:#351b2a!important;overflow-wrap:anywhere}.copy-payment{padding:7px 10px;border:1px solid #b89b70;background:#f4ead9;color:#442337;font:8px Arial;letter-spacing:.1em}.qr-pending{margin-top:12px;padding:12px;border:1px dashed #b89b70;text-align:center;font:9px Arial;color:#856f59}.payment-method-card[hidden]{display:none!important}@media(max-width:650px){.payment-instructions{padding:11px}.payment-number{font-size:15px!important}}

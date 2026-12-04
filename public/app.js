@@ -67,7 +67,7 @@ $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filt
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
 
-$("[data-occasion-template]").forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(t)openExperience(t)}));
+$("[data-occasion-template]").forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(!t)return;const field=$("#occasion");if(field){let option=[...field.options].find(o=>o.value===t.greeting);if(!option){option=new Option(t.greeting,t.greeting);field.add(option)}field.value=t.greeting}openExperience(t)}));
 /* Custom invitation form — add separate bride/groom, contact and map fields */
 const editor=$("#editor"),designPreview=$("#design-preview");
 const form= $(".editor-form");

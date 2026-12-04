@@ -184,6 +184,14 @@ function openOrder(packageId, template){
 }
 $$("[data-package]").forEach(b=>b.addEventListener("click",()=>openOrder(b.dataset.package.toLowerCase())));
 $$("[data-order-open]").forEach(b=>b.addEventListener("click",()=>openOrder()));
+const paymentSelect=orderForm?.elements.paymentMethod;
+function updatePaymentInstructions(){
+ const chosen=paymentSelect?.value||"jazzcash";
+ $("[data-payment-info]").forEach(el=>el.hidden=el.dataset.paymentInfo!==chosen);
+}
+paymentSelect?.addEventListener("change",updatePaymentInstructions);
+updatePaymentInstructions();
+$(".copy-payment").forEach(btn=>btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);const old=btn.textContent;btn.textContent="COPIED ✓";setTimeout(()=>btn.textContent=old,1600)}catch{btn.textContent=btn.dataset.copy}}));
 $("#order-form")?.addEventListener("submit",async e=>{
   e.preventDefault();
   const submit=orderForm.querySelector('[type="submit"]');
@@ -206,7 +214,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");
-    orderMessage.textContent="Thank you! Your order number is "+result.orderNumber+". We will contact you after payment verification.";
+    orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Please pay using the "+(data.paymentMethod==="bank_transfer"?"Meezan Bank account":data.paymentMethod==="jazzcash"?"JazzCash account":"selected payment option")+" details shown above. Upload your receipt or send the transaction reference. Your invitation will be published after manual payment verification.";
     orderForm.reset();
     orderForm.elements.country.value="Pakistan";
     orderForm.elements.currency.value="PKR";

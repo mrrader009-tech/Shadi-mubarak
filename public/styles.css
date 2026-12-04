@@ -720,3 +720,48 @@ body{background:#f7f2e9;color:#281a20}
 .template[hidden]{display:none!important}
 
 .payment-instructions{margin:12px 0 18px;padding:14px;background:#f1e8da;border:1px solid #d8c5a6;text-align:left}.payment-hint{font-size:10px;line-height:1.6;color:#765e50}.payment-method-card{margin-top:10px;padding:14px;background:#fffaf3;border:1px solid #d9c7aa}.payment-method-card h3{font:17px "Playfair Display";margin:8px 0;color:#421c30}.payment-method-card p{font-size:10px;color:#76665d;margin:6px 0}.payment-label{font:8px Arial;letter-spacing:.16em;color:#9b7542}.payment-number{font:bold 17px "DM Sans"!important;letter-spacing:.04em;color:#351b2a!important;overflow-wrap:anywhere}.copy-payment{padding:7px 10px;border:1px solid #b89b70;background:#f4ead9;color:#442337;font:8px Arial;letter-spacing:.1em}.qr-pending{margin-top:12px;padding:12px;border:1px dashed #b89b70;text-align:center;font:9px Arial;color:#856f59}.payment-method-card[hidden]{display:none!important}@media(max-width:650px){.payment-instructions{padding:11px}.payment-number{font-size:15px!important}}
+
+/* Premium checkout and trusted payment experience */
+.payment-instructions{
+ margin:18px 0 22px;padding:22px;border:1px solid #d5c09a;border-radius:16px;
+ background:linear-gradient(145deg,#fffdf8 0%,#f3eadb 100%);
+ box-shadow:0 12px 30px #3213260c;text-align:left
+}
+.payment-hint{
+ margin:0 0 16px;padding:12px 14px;border-left:3px solid #b38d55;
+ background:#f7f0e5;color:#6e5b50;font-size:11px;line-height:1.8
+}
+.payment-method-card{
+ margin-top:12px;padding:20px;border:1px solid #dfcfb3;border-radius:13px;
+ background:rgba(255,253,248,.94);box-shadow:0 5px 16px #32132609
+}
+.payment-label{display:block;font:700 9px "DM Sans",sans-serif;letter-spacing:.18em;color:#987544}
+.payment-method-card h3{font:22px "Playfair Display",serif;margin:10px 0;color:#321426}
+.payment-method-card p{font-size:11px;line-height:1.7;color:#786a61;margin:9px 0 4px}
+.payment-number{font:600 17px "DM Sans",sans-serif!important;letter-spacing:.035em;color:#321426!important;overflow-wrap:anywhere}
+.copy-payment{
+ margin:5px 0 10px;padding:9px 13px;border:1px solid #c8ad7c;border-radius:7px;
+ background:#f5eddf;color:#43243a;font:700 9px "DM Sans",sans-serif;letter-spacing:.09em;
+}
+.copy-payment:active{transform:scale(.98)}
+.bank-qr-wrap{
+ margin-top:18px;padding:18px 12px;border:1px solid #e1d2b8;border-radius:12px;
+ background:#fff;text-align:center
+}
+.bank-qr-wrap>p{font:700 10px "DM Sans",sans-serif;letter-spacing:.14em;color:#765b38}
+.bank-qr-wrap img{display:block;width:min(220px,75%);height:auto;aspect-ratio:1;object-fit:contain;margin:12px auto;background:white}
+.bank-qr-wrap small{display:block;max-width:280px;margin:10px auto 0;font-size:9px;line-height:1.65;color:#80746a}
+.editor-form select[name="paymentMethod"]{border-radius:8px;background-color:#fffdf8}
+#order-form input[type="file"]{height:auto;padding:12px;border:1px dashed #b99a6b;border-radius:9px;background:#fffdf8}
+#order-form input[type="file"]::file-selector-button{
+ margin-right:10px;padding:8px 12px;border:1px solid #cbb58e;border-radius:6px;
+ background:#f3eadb;color:#43243a;font:600 10px "DM Sans",sans-serif
+}
+.order-message{padding:12px 14px;border-radius:8px;background:#f4ead9;color:#43243a;font-size:11px;line-height:1.7}
+.payment-method-card[hidden]{display:none!important}
+@media(max-width:650px){
+ .payment-instructions{padding:14px;border-radius:12px}
+ .payment-method-card{padding:15px}
+ .payment-method-card h3{font-size:19px}
+ .payment-number{font-size:15px!important}
+}

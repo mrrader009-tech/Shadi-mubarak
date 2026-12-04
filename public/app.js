@@ -37,6 +37,15 @@ for(let i=0;i<100;i++){
  const base=i%20,variant=Math.floor(i/20),p=palettes[base],cat=categories[base];
  allTemplates.push({id:i+1,name:variant===0?p[0]:p[0]+" "+variants[variant],category:cat,tier:i<50?"luxury":"normal",base:p[1],bg:p[4],ink:p[2],text:p[3],motif:p[5],kicker:motifs[(i*3+variant)%motifs.length],number:String(i+1).padStart(2,"0")});
 }
+const festiveTemplates=[
+{id:101,name:"Christmas Star Gate",category:"Christmas",tier:"luxury",base:"#160f28",bg:"radial-gradient(ellipse at center,#41315c,#100b1b)",ink:"#f3d58a",text:"#fff2d2",motif:"★",kicker:"A LITTLE CHRISTMAS MAGIC",entrance:"star",greeting:"Merry Christmas"},
+{id:102,name:"Ramzan Crescent Gate",category:"Ramzan",tier:"luxury",base:"#102b35",bg:"radial-gradient(ellipse at center,#1b5960,#071923)",ink:"#e5c77c",text:"#f5edcf",motif:"☾",kicker:"A MONTH OF BLESSINGS",entrance:"moon",greeting:"Ramzan Mubarak"},
+{id:103,name:"Eid Star Curtains",category:"Eid",tier:"luxury",base:"#25102c",bg:"radial-gradient(ellipse at center,#633c6d,#180b20)",ink:"#f3d58a",text:"#fff0d5",motif:"✧",kicker:"A DAY OF JOY & TOGETHERNESS",entrance:"star-curtain",greeting:"Eid Mubarak"},
+{id:104,name:"Bari Eid Moon Gate",category:"Bari Eid",tier:"luxury",base:"#10253a",bg:"radial-gradient(ellipse at center,#315d78,#071522)",ink:"#e9cb83",text:"#f8efd9",motif:"☾",kicker:"SHARE THE JOY OF BAKRA EID",entrance:"moon-stars",greeting:"Bari Eid Mubarak"},
+{id:105,name:"Madinah Noor Gate",category:"Milad",tier:"luxury",base:"#0e392d",bg:"radial-gradient(ellipse at center,#286b50,#08251d)",ink:"#dfc27c",text:"#f8f0d7",motif:"☪",kicker:"SALAWAT & PEACE",entrance:"madinah",greeting:"Eid Milad-un-Nabi ﷺ"},
+{id:106,name:"Diya Festival Gate",category:"Diwali",tier:"luxury",base:"#38150d",bg:"radial-gradient(ellipse at center,#8b421b,#210b08)",ink:"#ffc66c",text:"#fff0d4",motif:"🪔",kicker:"A FESTIVAL OF LIGHTS",entrance:"diya",greeting:"Happy Diwali"}
+];
+allTemplates.push(...festiveTemplates);
 let activeFilter="all";
 const grid=$(".template-grid");
 function renderGallery(){
@@ -58,6 +67,7 @@ $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filt
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
 
+$("[data-occasion-template]").forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(t)openExperience(t)}));
 /* Custom invitation form — add separate bride/groom, contact and map fields */
 const editor=$("#editor"),designPreview=$("#design-preview");
 const form= $(".editor-form");
@@ -105,9 +115,9 @@ function openExperience(template){
  const layer=ensureExperience();layer.classList.remove("curtains-open");layer.querySelector(".curtain-scene").hidden=false;layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=true;
  const t=activeInvite.template;
  const modes=["curtain","door","window","wardrobe","phone"];
- const mode=modes[(t.id-1)%modes.length];
+ const mode=t.entrance||modes[(t.id-1)%modes.length];
  layer.dataset.entrance=mode;
- layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone");
+ layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone","entrance-star","entrance-moon","entrance-star-curtain","entrance-moon-stars","entrance-madinah","entrance-diya");
  layer.classList.add("entrance-"+mode);
  const scene=layer.querySelector(".curtain-scene");
  /* Set the palette on the parent overlay so all three reveal stages inherit it */
@@ -131,8 +141,8 @@ function openExperience(template){
  layer.querySelector(".final-flower").textContent=t.motif;
  layer.querySelector(".final-kicker").textContent=t.kicker.toUpperCase();
  layer.querySelector(".final-sub").textContent=t.name.toUpperCase()+" · A PERSONAL INVITATION";
- layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration",phone:"A special invitation for you"})[mode];
- layer.querySelector("#curtain-open").textContent=({curtain:"OPEN THE CURTAINS ↗",door:"OPEN THE DOORS ↗",window:"OPEN THE WINDOW ↗",wardrobe:"OPEN THE ROYAL DOORS ↗",phone:"UNLOCK INVITATION ↗"})[mode];
+ layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration",phone:"A special invitation for you"})[mode]||t.greeting||"A special celebration awaits";
+ layer.querySelector("#curtain-open").textContent=({curtain:"OPEN THE CURTAINS ↗",door:"OPEN THE DOORS ↗",window:"OPEN THE WINDOW ↗",wardrobe:"OPEN THE ROYAL DOORS ↗",phone:"UNLOCK INVITATION ↗",star:"OPEN THE STAR ✦",moon:"OPEN THE CRESCENT ☾","star-curtain":"OPEN THE STAR CURTAINS ✧","moon-stars":"OPEN THE MOON GATE ☾",madinah:"OPEN THE MADINAH GATE ☪",diya:"LIGHT THE DIYA 🪔"})[mode]||"OPEN THE INVITATION ↗";
  layer.querySelector(".final-card").style.background=t.bg;
  layer.querySelector(".final-card").style.color=t.text;
  layer.querySelector(".final-card").style.setProperty("--art-bg",t.bg);

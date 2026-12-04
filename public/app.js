@@ -57,7 +57,7 @@ function renderGallery(){
   grid.appendChild(article);
  });
  grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
-  if(!grid.dataset.inviteClickBound){grid.dataset.inviteClickBound="1";grid.addEventListener("click",e=>{const b=e.target.closest(".template-art[data-id],.preview-link[data-id]");if(!b||!grid.contains(b))return;e.preventDefault();e.stopPropagation();const t=allTemplates.find(x=>x.id===Number(b.dataset.id));if(t)openExperience(t);});}
+
  grid.querySelectorAll(".template-info").forEach((info,i)=>{const t=allTemplates[i];const btn=document.createElement("button");btn.className="personalise-link";btn.textContent="PERSONALISE THIS CARD ✦";btn.addEventListener("click",()=>{openEditor(t)});info.appendChild(btn)});
  $(".filters [data-filter=all] small").textContent="100";
 }

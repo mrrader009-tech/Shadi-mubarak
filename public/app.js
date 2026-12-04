@@ -216,6 +216,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");
     orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Please pay using the "+(data.paymentMethod==="bank_transfer"?"Meezan Bank account":data.paymentMethod==="jazzcash"?"JazzCash account":"selected payment option")+" details shown above. Upload your receipt or send the transaction reference. Your invitation will be published after manual payment verification.";
     orderForm.reset();
+    updatePaymentInstructions();
     orderForm.elements.country.value="Pakistan";
     orderForm.elements.currency.value="PKR";
   }catch(err){

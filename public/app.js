@@ -186,10 +186,15 @@ $$("[data-package]").forEach(b=>b.addEventListener("click",()=>openOrder(b.datas
 $$("[data-order-open]").forEach(b=>b.addEventListener("click",()=>openOrder()));
 const paymentSelect=orderForm?.elements.paymentMethod;
 function updatePaymentInstructions(){
- const chosen=paymentSelect?.value||"jazzcash";
- document.querySelectorAll("[data-payment-info]").forEach(el=>{el.hidden=el.dataset.paymentInfo!==chosen;});
+ const chosen=paymentSelect ? paymentSelect.value : "jazzcash";
+ document.querySelectorAll("#payment-instructions [data-payment-info]").forEach(el=>{
+  const active=el.getAttribute("data-payment-info")===chosen;
+  el.hidden=!active;
+  el.style.display=active ? "block" : "none";
+ });
 }
 paymentSelect?.addEventListener("change",updatePaymentInstructions);
+paymentSelect?.addEventListener("input",updatePaymentInstructions);
 updatePaymentInstructions();
 document.querySelectorAll(".copy-payment").forEach(btn=>btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);const old=btn.textContent;btn.textContent="COPIED ✓";setTimeout(()=>btn.textContent=old,1600)}catch{btn.textContent=btn.dataset.copy}}));
 $("#order-form")?.addEventListener("submit",async e=>{

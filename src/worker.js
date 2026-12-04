@@ -77,11 +77,13 @@ if(token)load();
 async function trackOrder(req,env){
  if(!env.DB)return json({error:"Order tracking is temporarily unavailable."},503);
  let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}
- const orderNumber=clean(d.orderNumber,50).toUpperCase(),phone=String(d.whatsapp||"").replace(/\D/g,"");
+ const orderNumber=clean(d.orderNumber,50).toUpperCase();
+ const normalizePhone=v=>{let n=String(v||"").replace(/\D/g,"");if(n.startsWith("0"))n="92"+n.slice(1);return n;};
+ const phone=normalizePhone(d.whatsapp);
  if(!orderNumber||phone.length<8)return json({error:"Enter your order number and WhatsApp number."},400);
  const row=await env.DB.prepare("SELECT order_number,customer_name,whatsapp,occasion,package_id,package_price,currency,payment_status,order_status,invite_slug,created_at FROM orders WHERE order_number=?").bind(orderNumber).first();
  if(!row)return json({error:"Order not found. Check the order number."},404);
- const stored=String(row.whatsapp||"").replace(/\D/g,"");
+ const stored=normalizePhone(row.whatsapp);
  if(stored!==phone)return json({error:"The WhatsApp number does not match this order."},403);
  return json({ok:true,order:{orderNumber:row.order_number,customer:row.customer_name,occasion:row.occasion,package:row.package_id,price:row.package_price,currency:row.currency,paymentStatus:row.payment_status,orderStatus:row.order_status,inviteUrl:row.invite_slug&&row.payment_status==="verified"&&row.order_status==="approved"?new URL("/invite/"+row.invite_slug,req.url).href:null,received:row.created_at}});
 }

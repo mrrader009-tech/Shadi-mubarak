@@ -187,11 +187,11 @@ $$("[data-order-open]").forEach(b=>b.addEventListener("click",()=>openOrder()));
 const paymentSelect=orderForm?.elements.paymentMethod;
 function updatePaymentInstructions(){
  const chosen=paymentSelect?.value||"jazzcash";
- $("[data-payment-info]").forEach(el=>{el.hidden=el.dataset.paymentInfo!==chosen;});
+ document.querySelectorAll("[data-payment-info]").forEach(el=>{el.hidden=el.dataset.paymentInfo!==chosen;});
 }
 paymentSelect?.addEventListener("change",updatePaymentInstructions);
 updatePaymentInstructions();
-$(".copy-payment").forEach(btn=>btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);const old=btn.textContent;btn.textContent="COPIED ✓";setTimeout(()=>btn.textContent=old,1600)}catch{btn.textContent=btn.dataset.copy}}));
+document.querySelectorAll(".copy-payment").forEach(btn=>btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);const old=btn.textContent;btn.textContent="COPIED ✓";setTimeout(()=>btn.textContent=old,1600)}catch{btn.textContent=btn.dataset.copy}}));
 $("#order-form")?.addEventListener("submit",async e=>{
   e.preventDefault();
   const submit=orderForm.querySelector('[type="submit"]');

@@ -61,7 +61,7 @@
  <section class="payment-method-card" data-payment-info="international_card_enquiry" hidden><p>Please contact our team to arrange an international payment.</p></section>
 </div>
 <label>Payment reference (if already paid)<input name="paymentReference" maxlength="120" placeholder="Transaction ID (optional)"></label>
-<label>Payment screenshot (JPG, PNG or WebP)<input name="paymentSlip" type="file" accept="image/jpeg,image/png,image/webp"><small class="form-disclaimer">Upload your payment receipt screenshot. It will be compressed securely before submission.</small></label>
+<label>Payment receipt screenshot (required)<input name="paymentSlip" type="file" accept="image/jpeg,image/png,image/webp" required><small class="form-disclaimer">Pay using the selected account first, then upload the receipt screenshot here. Your order is reviewed after submission.</small></label>
 <label>Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Any special request?"></textarea></label>
 <button class="btn btn-dark" type="submit">SUBMIT ORDER REQUEST ↗</button>
 <p id="order-message" class="order-message" role="status" aria-live="polite"></p>

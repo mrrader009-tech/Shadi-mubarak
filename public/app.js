@@ -63,11 +63,12 @@ function renderGallery(){
 }
 function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
 renderGallery();
+document.addEventListener("click",e=>{const card=e.target.closest(".template-art[data-id],.preview-link[data-id]");if(!card)return;e.preventDefault();const chosen=allTemplates.find(item=>item.id===Number(card.dataset.id));if(chosen)openExperience(chosen);},true);
 $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
 
-$( "[data-occasion-template]" ).forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(!t)return;const field=$("#occasion");if(field){let option=[...field.options].find(o=>o.value===t.greeting);if(!option){option=new Option(t.greeting,t.greeting);field.add(option)}field.value=t.greeting}openExperience(t)}));
+$("[data-occasion-template]").forEach(b=>b.addEventListener("click",()=>{const t=festiveTemplates.find(x=>x.id===Number(b.dataset.occasionTemplate));if(!t)return;const field=$("#occasion");if(field){let option=[...field.options].find(o=>o.value===t.greeting);if(!option){option=new Option(t.greeting,t.greeting);field.add(option)}field.value=t.greeting}openExperience(t)}));
 /* Custom invitation form — add separate bride/groom, contact and map fields */
 const editor=$("#editor"),designPreview=$("#design-preview");
 const form= $(".editor-form");

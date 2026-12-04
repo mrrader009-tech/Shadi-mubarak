@@ -49,7 +49,17 @@
 </div>
 <label>Venue / address<input name="venue" maxlength="250" placeholder="Venue and city"></label>
 <label>Google Maps link<input name="mapUrl" type="url" placeholder="Optional venue pin"></label>
-<label>Payment method<select name="paymentMethod"><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option><option value="bank_transfer">Bank transfer</option><option value="international_card_enquiry">International card checkout enquiry</option></select></label>
+<label>Payment method<select name="paymentMethod"><option value="jazzcash">JazzCash</option><option value="bank_transfer">Meezan Bank transfer</option><option value="easypaisa" disabled>Easypaisa — coming soon</option><option value="international_card_enquiry">International payment — contact us</option></select></label>
+<div class="payment-instructions" id="payment-instructions" aria-live="polite">
+ <p class="payment-hint">Please submit your order, then pay using the account details below. Your invitation is published only after payment is checked by our team.</p>
+ <section class="payment-method-card" data-payment-info="jazzcash">
+  <span class="payment-label">JAZZCASH · MOBILE ACCOUNT</span><h3>Moinuddin</h3><p class="payment-number">03406098662</p><button type="button" class="copy-payment" data-copy="03406098662">COPY NUMBER</button>
+ </section>
+ <section class="payment-method-card" data-payment-info="bank_transfer" hidden>
+  <span class="payment-label">MEEZAN BANK · BANK TRANSFER</span><h3>MADAAR CATERERS AND EVENTS-7057</h3><p>Account number</p><p class="payment-number">01680115957057</p><button type="button" class="copy-payment" data-copy="01680115957057">COPY ACCOUNT NUMBER</button><p>IBAN</p><p class="payment-number">PK53MEZN0001680115957057</p><button type="button" class="copy-payment" data-copy="PK53MEZN0001680115957057">COPY IBAN</button><small>Bank: Meezan Bank</small><div class="qr-pending">Meezan Bank QR scanner will be added here.</div>
+ </section>
+ <section class="payment-method-card" data-payment-info="international_card_enquiry" hidden><p>Please contact our team to arrange an international payment.</p></section>
+</div>
 <label>Payment reference (if already paid)<input name="paymentReference" maxlength="120" placeholder="Transaction ID (optional)"></label>
 <label>Payment screenshot (JPG, PNG or WebP)<input name="paymentSlip" type="file" accept="image/jpeg,image/png,image/webp"><small class="form-disclaimer">Upload your payment receipt screenshot. It will be compressed securely before submission.</small></label>
 <label>Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Any special request?"></textarea></label>

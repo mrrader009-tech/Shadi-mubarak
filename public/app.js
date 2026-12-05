@@ -57,9 +57,10 @@ function renderGallery(){
   grid.appendChild(article);
   const art=article.querySelector(".template-art");
   const preview=article.querySelector(".preview-link");
-  const launch=()=>{try{openExperience(t)}catch(err){console.error("Invitation preview failed:",err);openEditor(t)}};
-  art?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();launch()});
-  preview?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();launch()});
+  const launch=e=>{if(e){e.preventDefault();e.stopPropagation()}try{openExperience(t)}catch(err){console.error("Invitation preview failed:",err);alert("Preview could not open. Please reload and try again.")}};
+  art?.addEventListener("click",launch);
+  preview?.addEventListener("click",launch);
+  article.addEventListener("click",e=>{if(e.target.closest(".favorite,.personalise-link"))return;launch(e)});
  });
  grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
 
@@ -159,9 +160,14 @@ function openExperience(template){
  layer.querySelector("#proceed-invite").onclick=()=>{layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=false;openFinal()};
  layer.querySelector("#final-share").onclick=()=>{layer.classList.remove("show");openOrder(undefined,activeInvite.template);};
  layer.querySelector("#final-print").onclick=()=>printInvitation("experience");
+ layer.removeAttribute("hidden");
  layer.hidden=false;
- layer.style.display="block";
+ layer.style.setProperty("display","block","important");
+ layer.style.setProperty("position","fixed","important");
+ layer.style.setProperty("inset","0","important");
+ layer.style.setProperty("z-index","2147483647","important");
  layer.classList.add("show");
+ window.scrollTo({top:0,behavior:"instant"});
 }
 $("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData();openOrder(undefined,d.template);});
 function printInvitation(){

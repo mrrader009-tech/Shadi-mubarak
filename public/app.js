@@ -55,6 +55,11 @@ function renderGallery(){
   const article=document.createElement("article");article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
   article.innerHTML='<span class="card-tier-badge '+t.tier+'">'+(t.tier==="luxury"?"LUXURY · PREMIUM":"NORMAL COLLECTION")+'</span><button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+t.number+'</span></button><div class="template-info"><div><small>'+(categoryNames[t.category]||t.category||'CELEBRATION').toUpperCase()+' · LUXURY COLLECTION</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button></div>';
   grid.appendChild(article);
+  const art=article.querySelector(".template-art");
+  const preview=article.querySelector(".preview-link");
+  const launch=()=>{try{openExperience(t)}catch(err){console.error("Invitation preview failed:",err);openEditor(t)}};
+  art?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();launch()});
+  preview?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();launch()});
  });
  grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
 
@@ -63,7 +68,7 @@ function renderGallery(){
 }
 function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
 renderGallery();
-document.addEventListener("click",e=>{const card=e.target.closest(".template-art[data-id],.preview-link[data-id]");if(!card)return;e.preventDefault();const chosen=allTemplates.find(item=>item.id===Number(card.dataset.id));if(chosen)openExperience(chosen);},true);
+
 $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
 $("#template-search")?.addEventListener("input",filterGallery);
@@ -154,6 +159,8 @@ function openExperience(template){
  layer.querySelector("#proceed-invite").onclick=()=>{layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=false;openFinal()};
  layer.querySelector("#final-share").onclick=()=>{layer.classList.remove("show");openOrder(undefined,activeInvite.template);};
  layer.querySelector("#final-print").onclick=()=>printInvitation("experience");
+ layer.hidden=false;
+ layer.style.display="block";
  layer.classList.add("show");
 }
 $("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData();openOrder(undefined,d.template);});

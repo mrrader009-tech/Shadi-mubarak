@@ -55,6 +55,20 @@
 {name:"Garden of Noor",type:"NATURE & ELEGANCE",skin:"garden",motif:"❧",accent:"#f2dfb7",petalA:"#f4ffe8",petalB:"#a3c878",cover:"photo-1515934751635-c81c6bc9a2d8",scenes:["photo-1515934751635-c81c6bc9a2d8","photo-1464366400600-7168b8af9bc3","photo-1519741497674-611481863552","photo-1519225421980-715cb0215aed","photo-1519167758481-83f550bb49b3","photo-1511795409834-ef04bbd61622"]},
 {name:"The Modern Muse",type:"CONTEMPORARY LUXE",skin:"modern",motif:"✦",accent:"#e4c89b",petalA:"#fff0df",petalB:"#dca77c",cover:"photo-1519741497674-611481863552",scenes:["photo-1519741497674-611481863552","photo-1519167758481-83f550bb49b3","photo-1519225421980-715cb0215aed","photo-1515934751635-c81c6bc9a2d8","photo-1464366400600-7168b8af9bc3","photo-1511795409834-ef04bbd61622"]}
 ];
+const cinematicScenes=[
+"https://www.vivalavida.pk/cdn/shop/files/IMG-20231231-WA0062.jpg?v=1705742529&width=1946",
+"https://www.chaicon.com/content/questioning/177470059521535377569c7c83303fb2.webp",
+"https://horizons-cdn.hostinger.com/f8034716-902c-4f05-a25e-2c26f4bc9157/a02febce7837107e129066516a9cc30c.png",
+"https://www.irontraillogistics.com/assets/hero-mehndi-WvhEgOhY.jpg",
+"https://www.weddingunicorn.com/_next/image?dpl=dpl_74x144Dh4qd8yzwAs6qxNZqqvUs5&q=75&url=%2Fblog-images%2Fglamorous-and-elegant-ballroom-decor-ideas.jpg&w=1920",
+"https://images-pw.pixieset.com/elementfield/AQry7k6/PhotosByMahiin-59-795b2f5d-1500.jpg"
+];
+const themeSceneSets=[
+[0,1,2,3,4,5],[4,2,1,5,0,3],[1,0,2,3,5,4],
+[4,5,3,2,1,0],[1,4,0,2,5,3],[3,2,5,0,4,1],
+[5,4,2,1,0,3],[0,1,4,2,3,5],[4,5,0,2,1,3]
+];
+templates.forEach((t,i)=>{t.scenes=themeSceneSets[i].map(n=>cinematicScenes[n]);t.cover=t.scenes[0]});
 const events=[
 {name:"Welcome",k:"TOGETHER WITH THEIR FAMILIES",title:"A celebration of love",desc:"With joyful hearts, our families invite you to celebrate a beautiful new beginning.",photo:"photo-1519741497674-611481863552",party:true},
 {name:"Mehndi",k:"CELEBRATION 01 · COLOUR & JOY",title:"Mehndi Raat",desc:"An evening of colour, laughter, music and unforgettable memories.",photo:"photo-1515934751635-c81c6bc9a2d8",party:false},
@@ -72,7 +86,7 @@ function openDemo(t){chosen=t;document.documentElement.style.setProperty("--acce
 $("gallery").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;openDemo(templates[Number(b.dataset.open)])});
 $("cancel").onclick=()=>{$("editor").classList.remove("show");document.body.style.overflow=""};
 function phoneLink(id){const n=safePhone(data[id]||"");return n.length>=8?"https://wa.me/"+n:""}
-function render(){const ev=events[index],theme=chosen;const stagePhoto=theme.scenes?.[index]||ev.photo;const bg="https://images.unsplash.com/"+stagePhoto+"?auto=format&fit=crop&w=2000&q=90";$("filmback").style.setProperty("--stage-image",'url("'+bg+'")');$("kicker").textContent=ev.k;$("motif").textContent=theme.motif;$("heading").innerHTML=index===0?((data.brideName||"Bride")+" <em>&</em><br>"+(data.groomName||"Groom")):ev.title;$("desc").textContent=ev.desc;$("meta").innerHTML="";$("party").innerHTML="";
+function render(){const ev=events[index],theme=chosen;const stagePhoto=theme.scenes?.[index]||cinematicScenes[index%cinematicScenes.length];const bg=stagePhoto;$("filmback").style.setProperty("--stage-image",'url("'+bg+'")');$("kicker").textContent=ev.k;$("motif").textContent=theme.motif;$("heading").innerHTML=index===0?((data.brideName||"Bride")+" <em>&</em><br>"+(data.groomName||"Groom")):ev.title;$("desc").textContent=ev.desc;$("meta").innerHTML="";$("party").innerHTML="";
 if(ev.party&&index===0){$("meta").innerHTML='<span><b>BRIDE</b>'+(data.brideName||"Bride")+'</span><span><b>GROOM</b>'+(data.groomName||"Groom")+'</span>';$("party").innerHTML='<strong>BRIDE FAMILY</strong><br>'+(data.brideFamily||"Family details")+' · '+(data.brideAddress||"")+'<br><strong>GROOM FAMILY</strong><br>'+(data.groomFamily||"Family details")+' · '+(data.groomAddress||"")}
 else if(ev.name==="Final Invitation"){$("party").innerHTML='<strong>BRIDE CONTACT</strong> '+(data.bridePhone||"Not provided")+' &nbsp; <strong>GROOM CONTACT</strong> '+(data.groomPhone||"Not provided")}
 else{const key=ev.name.toLowerCase();const d={date:data[key+"Date"],venue:data[key+"Venue"],map:data[key+"Map"]};$("meta").innerHTML='<span><b>DATE & TIME</b>'+(d.date||"To be announced")+'</span><span><b>VENUE</b>'+(d.venue||"To be announced")+'</span>';$("party").textContent=ev.name+" celebration · "+(data[key+"Venue"]||"Venue details to follow")}

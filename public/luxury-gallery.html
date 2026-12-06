@@ -45,7 +45,7 @@
 <audio id="audio" loop></audio><footer class="foot">CRAFTED WITH <b>✦</b> BY SHADI MUBARAK · LUXURY DIGITAL INVITATIONS</footer>
 <script>
 (()=>{const templates=[
-{name:"The Royal Palace",type:"ROYAL CINEMATIC",skin:"royal",motif:"♛",accent:"#e5c18b",petalA:"#fff0f3",petalB:"#d98aa7",cover:"photo-1519741497674-611481863552"},
+{name:"The Royal Palace",type:"ROYAL CINEMATIC",skin:"royal",motif:"♛",accent:"#e5c18b",petalA:"#fff0f3",petalB:"#d98aa7",cover:"photo-1519741497674-611481863552",scenes:["photo-1519741497674-611481863552","photo-1515934751635-c81c6bc9a2d8","photo-1519167758481-83f550bb49b3","photo-1464366400600-7168b8af9bc3","photo-1511795409834-ef04bbd61622","photo-1519225421980-715cb0215aed"]},
 {name:"Ivory Heirloom",type:"TIMELESS IVORY",skin:"ivory",motif:"❧",accent:"#f5dfb5",petalA:"#fff8dc",petalB:"#d9b96c",cover:"photo-1519167758481-83f550bb49b3"},
 {name:"Emerald Dynasty",type:"BOTANICAL LUXE",skin:"emerald",motif:"✿",accent:"#d8c08a",petalA:"#efffdc",petalB:"#8fb77b",cover:"photo-1515934751635-c81c6bc9a2d8"},
 {name:"Midnight Noir",type:"DARK EDITORIAL",skin:"noir",motif:"✧",accent:"#d6bd91",petalA:"#f3e8ff",petalB:"#a58acb",cover:"photo-1511795409834-ef04bbd61622"},
@@ -72,7 +72,7 @@ function openDemo(t){chosen=t;document.documentElement.style.setProperty("--acce
 $("gallery").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;openDemo(templates[Number(b.dataset.open)])});
 $("cancel").onclick=()=>{$("editor").classList.remove("show");document.body.style.overflow=""};
 function phoneLink(id){const n=safePhone(data[id]||"");return n.length>=8?"https://wa.me/"+n:""}
-function render(){const ev=events[index],theme=chosen;const bg="https://images.unsplash.com/"+ev.photo+"?auto=format&fit=crop&w=2000&q=90";$("filmback").style.setProperty("--stage-image",'url("'+bg+'")');$("kicker").textContent=ev.k;$("motif").textContent=theme.motif;$("heading").innerHTML=index===0?((data.brideName||"Bride")+" <em>&</em><br>"+(data.groomName||"Groom")):ev.title;$("desc").textContent=ev.desc;$("meta").innerHTML="";$("party").innerHTML="";
+function render(){const ev=events[index],theme=chosen;const stagePhoto=theme.scenes?.[index]||ev.photo;const bg="https://images.unsplash.com/"+stagePhoto+"?auto=format&fit=crop&w=2000&q=90";$("filmback").style.setProperty("--stage-image",'url("'+bg+'")');$("kicker").textContent=ev.k;$("motif").textContent=theme.motif;$("heading").innerHTML=index===0?((data.brideName||"Bride")+" <em>&</em><br>"+(data.groomName||"Groom")):ev.title;$("desc").textContent=ev.desc;$("meta").innerHTML="";$("party").innerHTML="";
 if(ev.party&&index===0){$("meta").innerHTML='<span><b>BRIDE</b>'+(data.brideName||"Bride")+'</span><span><b>GROOM</b>'+(data.groomName||"Groom")+'</span>';$("party").innerHTML='<strong>BRIDE FAMILY</strong><br>'+(data.brideFamily||"Family details")+' · '+(data.brideAddress||"")+'<br><strong>GROOM FAMILY</strong><br>'+(data.groomFamily||"Family details")+' · '+(data.groomAddress||"")}
 else if(ev.name==="Final Invitation"){$("party").innerHTML='<strong>BRIDE CONTACT</strong> '+(data.bridePhone||"Not provided")+' &nbsp; <strong>GROOM CONTACT</strong> '+(data.groomPhone||"Not provided")}
 else{const key=ev.name.toLowerCase();const d={date:data[key+"Date"],venue:data[key+"Venue"],map:data[key+"Map"]};$("meta").innerHTML='<span><b>DATE & TIME</b>'+(d.date||"To be announced")+'</span><span><b>VENUE</b>'+(d.venue||"To be announced")+'</span>';$("party").textContent=ev.name+" celebration · "+(data[key+"Venue"]||"Venue details to follow")}

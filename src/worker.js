@@ -9,7 +9,7 @@ async function ensureNotificationLog(env){
  try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS notification_log (order_number TEXT NOT NULL,event_key TEXT NOT NULL,channel TEXT NOT NULL,sent_at TEXT DEFAULT (datetime('now')),PRIMARY KEY(order_number,event_key,channel))").run()}catch{}
 }
 function normalizeWhatsApp(value){
- let n=String(value||"").replace(/\\D/g,"");
+ let n=String(value||"").replace(/\D/g,"");
  if(n.startsWith("00"))n=n.slice(2);
  if(n.startsWith("0"))n="92"+n.slice(1);
  if(n.length===10&&n.startsWith("3"))n="92"+n;
@@ -21,7 +21,7 @@ async function sendCustomerEmail(env,to,customer,orderNumber,event,detail,invite
  const title=labels[event]||"Your order has been updated";
  const safeDetail=esc(detail||"Please check your order tracking page for the latest status.");
  const link=inviteUrl?'<p style="margin:28px"><a href="'+esc(inviteUrl)+'" style="background:#421c30;color:#fff;padding:14px 24px;text-decoration:none">OPEN YOUR INVITATION</a></p>':"";
- const tracking=env.PUBLIC_SITE_URL?'<p><a href="'+esc(env.PUBLIC_SITE_URL.replace(/\\/$/,"")+'/track')+'">Track your order</a></p>':"";
+ const tracking=env.PUBLIC_SITE_URL?'<p><a href="'+esc(env.PUBLIC_SITE_URL.replace(/\/$/,"")+'/track')+'">Track your order</a></p>':"";
  const html='<div style="font-family:Arial,sans-serif;background:#f6efe5;padding:28px;color:#321426"><main style="max-width:560px;margin:auto;background:#fffaf2;padding:28px;border:1px solid #d8bd8c"><p style="letter-spacing:3px;color:#9b7542">SHADI MUBARAK</p><h2>'+esc(title)+'</h2><p>Dear '+esc(customer||"Customer")+',</p><p>'+safeDetail+'</p><p><b>Order number:</b> '+esc(orderNumber)+'</p>'+link+tracking+'<p>Thank you for choosing Shadi Mubarak.</p></main></div>';
  try{const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"authorization":"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:env.RESEND_FROM,to:[to],subject:title+" · "+orderNumber,html})});const data=await res.json().catch(()=>({}));return res.ok?{sent:true}:{sent:false,reason:clean(data.message||data.name||"Email provider rejected the request.",250)}}catch{return {sent:false,reason:"Email provider request failed."}}
 }

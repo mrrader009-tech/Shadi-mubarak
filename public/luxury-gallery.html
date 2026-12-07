@@ -57,6 +57,71 @@
 #songFile{color:#f5ead9}
 
 .contact-side{margin:12px 0;line-height:1.9}.contact-side strong{display:inline-block;color:#e7c991;letter-spacing:2px;font-size:11px;margin-bottom:3px}.contact-side{font-size:13px}
+
+/* Distinct theme-specific 3D entrances */
+.copy{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(135deg,#10070b55,#10070b35)!important;box-shadow:0 18px 65px #0005}
+.filmback{filter:none!important;background-image:linear-gradient(90deg,#08050955,#08050912 48%,#08050955),linear-gradient(0deg,#08050988,transparent 55%),var(--stage-image)!important;background-size:cover!important;background-position:center center!important}
+.filmback:before{box-shadow:inset 0 0 35px #0004,0 0 30px #0003!important}
+.filmback:after{background:linear-gradient(180deg,#12081108,#10070d22)!important;opacity:.2!important;mix-blend-mode:normal!important}
+.doors{display:flex;align-items:stretch;justify-content:center;overflow:hidden;perspective:2200px;pointer-events:none}
+.doors .leaf{position:relative;width:50%;height:100%;transform-style:preserve-3d;transition:transform 2.7s cubic-bezier(.72,0,.18,1);overflow:hidden}
+.doors .leaf:before{content:"";position:absolute;inset:3%;border:3px double var(--trim,#d9bd83);box-shadow:inset 0 0 0 8px #0003,inset 0 0 30px #0008,0 0 15px #0005}
+.doors .leaf:after{content:attr(data-ornament);position:absolute;left:50%;top:15%;transform:translateX(-50%);font:clamp(48px,9vw,100px) Georgia;color:var(--ornament,#eed7a5);text-shadow:0 4px 9px #000,0 0 20px var(--trim,#d9bd83)}
+.doors .leaf .arch{position:absolute;inset:24% 13% 12%;border:5px double var(--trim,#d9bd83);border-radius:48% 48% 5px 5px;box-shadow:inset 0 0 30px #0009,0 0 0 7px #0003,0 0 0 10px var(--trim,#d9bd83)}
+.doors .leaf .knob{position:absolute;top:54%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8d9,#d2a45b 55%,#51331a);box-shadow:0 0 0 4px var(--trim,#d9bd83),0 5px 12px #0009}
+.doors .leaf:first-child .knob{right:8%}.doors .leaf:last-child .knob{left:8%}
+.doors .entry-title{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:17px 22px;background:linear-gradient(120deg,var(--golden,#f4e0b8),var(--trim,#b78d53));color:#21131a;border:1px solid #fff7d5;font-size:10px;font-weight:700;letter-spacing:.15em;box-shadow:0 12px 38px #0009;pointer-events:auto;cursor:pointer}
+.doors.open .entry-title{opacity:0;pointer-events:none;transition:opacity .25s}
+.doors.open .leaf:first-child{transform:translateX(-108%) rotateY(-38deg)}
+.doors.open .leaf:last-child{transform:translateX(108%) rotateY(38deg)}
+.doors[data-entry="curtain"] .leaf{background:repeating-linear-gradient(90deg,#321326 0 8px,#713b57 13px,#4a2038 25px,#9b6177 33px,#3b172b 47px);box-shadow:inset -20px 0 35px #0008,inset 20px 0 35px #0008}
+.doors[data-entry="curtain"] .leaf:before{border:0;border-radius:0 0 45% 45%;inset:0 8%;box-shadow:inset 0 0 22px #0008}
+.doors[data-entry="curtain"] .leaf:after{content:"❀";top:35%}
+.doors[data-entry="curtain"].open .leaf:first-child{transform:translateX(-105%) rotateY(-12deg)}
+.doors[data-entry="curtain"].open .leaf:last-child{transform:translateX(105%) rotateY(12deg)}
+.doors[data-entry="window"] .leaf{background:linear-gradient(90deg,#062d27,#0c5947 35%,#082d27);border:8px solid #b6a06a;box-shadow:inset 0 0 0 5px #163d31,inset 0 0 30px #000}
+.doors[data-entry="window"] .leaf:before{inset:10% 13%;border:7px solid #d2bd82;border-radius:48% 48% 3px 3px;background:repeating-linear-gradient(90deg,transparent 0 28%,#d2bd82 29% 31%,transparent 32% 100%),repeating-linear-gradient(0deg,transparent 0 28%,#d2bd82 29% 31%,transparent 32% 100%),linear-gradient(145deg,#1b7055,#082c25)}
+.doors[data-entry="window"] .leaf:after{content:"❧";color:#e7d6a3}
+.doors[data-entry="window"] .leaf .arch{inset:18% 18% 18%;border-color:#e0cc91}
+.doors[data-entry="window"] .leaf .knob{display:none}
+.doors[data-entry="window"].open .leaf:first-child{transform:rotateY(-105deg) translateX(-5%)}
+.doors[data-entry="window"].open .leaf:last-child{transform:rotateY(105deg) translateX(5%)}
+.doors[data-entry="gate"] .leaf{background:repeating-linear-gradient(90deg,#15151a 0 5px,#bd9b60 6px 9px,#242027 10px 18px);border:5px solid #b99a65}
+.doors[data-entry="gate"] .leaf:before{inset:6%;border:4px solid #d8bb7e;background:repeating-linear-gradient(90deg,transparent 0 18%,#c8a66c 19% 20%,transparent 21% 100%);box-shadow:inset 0 0 0 6px #17121a}
+.doors[data-entry="gate"] .leaf:after{content:"✦";top:20%;color:#f1d89d}
+.doors[data-entry="gate"] .leaf .arch{border-radius:4px;inset:30% 14% 10%}
+.doors[data-entry="gate"].open .leaf:first-child{transform:translateX(-110%) rotateY(-12deg)}
+.doors[data-entry="gate"].open .leaf:last-child{transform:translateX(110%) rotateY(12deg)}
+.doors[data-entry="arch"] .leaf{background:radial-gradient(ellipse at top,#b98649,#5a2d21 55%,#1b0d10);border:7px solid #d2aa6c;box-shadow:inset 0 0 0 5px #44251c,inset 0 0 35px #000}
+.doors[data-entry="arch"] .leaf:before{inset:8% 8% 4%;border:8px double #f0d7a2;border-radius:48% 48% 0 0;background:repeating-linear-gradient(45deg,#ffffff08 0 3px,transparent 3px 14px)}
+.doors[data-entry="arch"] .leaf:after{content:"۞";top:18%;color:#f6dca1}
+.doors[data-entry="arch"] .leaf .arch{border-radius:48% 48% 0 0;border-color:#edcf91}
+.doors[data-entry="arch"].open .leaf:first-child{transform:translateX(-108%) rotateY(-35deg)}
+.doors[data-entry="arch"].open .leaf:last-child{transform:translateX(108%) rotateY(35deg)}
+.doors[data-entry="shutter"] .leaf{background:linear-gradient(90deg,#e4d5b5,#ad8d67 45%,#efe3c9);border:8px solid #7d6048;box-shadow:inset 0 0 0 5px #f7e8c9,inset 0 0 35px #76543a}
+.doors[data-entry="shutter"] .leaf:before{inset:12% 10%;border:5px solid #856548;border-radius:46% 46% 0 0;background:repeating-linear-gradient(0deg,#f8eddb 0 8px,#b79a76 9px 12px)}
+.doors[data-entry="shutter"] .leaf:after{content:"❀";color:#986b50}
+.doors[data-entry="shutter"] .leaf .knob{display:none}
+.doors[data-entry="shutter"].open .leaf:first-child{transform:rotateY(-95deg)}
+.doors[data-entry="shutter"].open .leaf:last-child{transform:rotateY(95deg)}
+.doors[data-entry="blush"] .leaf{background:repeating-linear-gradient(90deg,#5a243e 0 8px,#a95b79 15px,#77324f 25px,#d18ba0 34px,#60243f 48px);box-shadow:inset -20px 0 35px #0008,inset 20px 0 35px #0008}
+.doors[data-entry="blush"] .leaf:before{border:0;background:linear-gradient(90deg,#fff2 0 2%,transparent 20% 80%,#0002)}
+.doors[data-entry="blush"] .leaf:after{content:"❀";color:#ffe1e8}
+.doors[data-entry="blush"].open .leaf:first-child{transform:translateX(-108%) rotateY(-15deg)}
+.doors[data-entry="blush"].open .leaf:last-child{transform:translateX(108%) rotateY(15deg)}
+.doors[data-entry="glass"] .leaf{background:linear-gradient(110deg,#dce9e7aa,#8da9a399 45%,#e5e0d5aa);border:6px solid #d3bd8a;backdrop-filter:blur(0)}
+.doors[data-entry="glass"] .leaf:before{inset:4%;border:2px solid #fff9;background:linear-gradient(120deg,#fff5,transparent 30%,#fff2 55%,transparent 70%);box-shadow:inset 0 0 0 8px #c9b17a66}
+.doors[data-entry="glass"] .leaf:after{content:"✦";color:#fff3d1}
+.doors[data-entry="glass"] .leaf .arch{inset:12% 12%;border-radius:4px;border:2px solid #fff9}
+.doors[data-entry="glass"] .leaf .knob{display:none}
+.doors[data-entry="glass"].open .leaf:first-child{transform:translateX(-110%)}
+.doors[data-entry="glass"].open .leaf:last-child{transform:translateX(110%)}
+.film[data-scene="mehndi"] .petal{background:linear-gradient(135deg,#fff8a6,#e8bd21 65%,#a76a13)}
+.film[data-scene="nikkah"] .petal{background:linear-gradient(135deg,#fff,#e4f3dd 65%,#9dbb8d)}
+.film[data-scene="baraat"] .petal{background:linear-gradient(135deg,#ffe3b5,#db9b38 65%,#8e2937)}
+.film[data-scene="walima"] .petal{background:linear-gradient(135deg,#ffe1e6,#d84b62 65%,#82142d)}
+@media(max-width:560px){.doors .entry-title{font-size:9px;padding:15px 13px}.copy{background:#10070b22!important}}
+
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div><a href="/">MAIN WEBSITE ↗</a></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>
@@ -70,7 +135,7 @@
 <div class="section">Walima</div><div class="field"><label>DATE & TIME</label><input id="walimaDate" placeholder="Date and time"></div><div class="field"><label>VENUE / ADDRESS</label><input id="walimaVenue" placeholder="Venue and address"></div><div class="field"><label>GOOGLE MAPS LINK</label><input id="walimaMap" placeholder="https://maps.google.com/..."></div>
 <div class="section">Invitation music</div><div class="field"><label>UPLOAD YOUR MUSIC (OPTIONAL)</label><input id="songFile" type="file" accept="audio/*"></div>
 </div><div class="editor-actions"><button class="gold-btn" id="begin">SAVE & OPEN INVITATION</button><button id="cancel" style="background:transparent;color:#f5ead9;border:1px solid #c8a66c">CANCEL</button></div></div></section>
-<section class="film" id="film"><button class="x" id="close">×</button><div class="filmback" id="filmback"><div class="copy"><div class="kicker" id="kicker"></div><div class="motif" id="motif">✧ ❧ ✧</div><h2 id="heading"></h2><p id="desc"></p><div class="meta" id="meta"></div><div class="party" id="party"></div><div class="actions"><a id="mapLink" target="_blank" rel="noopener" hidden>OPEN LOCATION ↗</a><a id="brideWhats" target="_blank" rel="noopener" hidden>BRIDE WHATSAPP</a><a id="groomWhats" target="_blank" rel="noopener" hidden>GROOM WHATSAPP</a><button id="music">♫ PLAY MUSIC</button><button id="addMusic">＋ ADD / CHANGE MUSIC</button><input id="musicUpload" type="file" accept="audio/*" hidden><button id="share">SHARE INVITATION ↗</button><button id="personaliseDemo" class="gold-btn">CUSTOMIZE THIS INVITATION ↗</button></div></div></div><div class="petals" id="petals"></div><div class="fireworks" id="fireworks" aria-hidden="true"></div><div class="doors" aria-hidden="true"><div class="door left"><div class="panel"></div><i class="handle"></i></div><div class="door right"><div class="panel"></div><i class="handle"></i></div></div><button class="gate-open" id="gateOpen">✦ &nbsp; OPEN YOUR ROYAL DOORS &nbsp; ✦</button><div class="controls"><button id="prev">← BACK</button><div class="progress" id="progress"></div><button id="next">NEXT SCENE →</button></div></section>
+<section class="film" id="film"><button class="x" id="close">×</button><div class="filmback" id="filmback"><div class="copy"><div class="kicker" id="kicker"></div><div class="motif" id="motif">✧ ❧ ✧</div><h2 id="heading"></h2><p id="desc"></p><div class="meta" id="meta"></div><div class="party" id="party"></div><div class="actions"><a id="mapLink" target="_blank" rel="noopener" hidden>OPEN LOCATION ↗</a><a id="brideWhats" target="_blank" rel="noopener" hidden>BRIDE WHATSAPP</a><a id="groomWhats" target="_blank" rel="noopener" hidden>GROOM WHATSAPP</a><button id="music">♫ PLAY MUSIC</button><button id="addMusic">＋ ADD / CHANGE MUSIC</button><input id="musicUpload" type="file" accept="audio/*" hidden><button id="share">SHARE INVITATION ↗</button><button id="personaliseDemo" class="gold-btn">CUSTOMIZE THIS INVITATION ↗</button></div></div></div><div class="petals" id="petals"></div><div class="fireworks" id="fireworks" aria-hidden="true"></div><div class="doors" id="doors" data-entry="door" aria-hidden="true"><div class="leaf" data-ornament="✦"><div class="arch"></div><i class="knob"></i></div><div class="leaf" data-ornament="✦"><div class="arch"></div><i class="knob"></i></div><button class="entry-title" id="gateOpen">✦ &nbsp; OPEN THE INVITATION &nbsp; ✦</button></div><div class="controls"><button id="prev">← BACK</button><div class="progress" id="progress"></div><button id="next">NEXT SCENE →</button></div></section>
 <audio id="audio" loop></audio><footer class="foot">CRAFTED WITH <b>✦</b> BY SHADI MUBARAK · LUXURY DIGITAL INVITATIONS</footer>
 <script>
 (()=>{const templates=[
@@ -111,7 +176,9 @@ const data={};const ids=["brideName","brideFamily","bridePhone","brideContactNam
 function val(id){return ($(id).value||"").trim()}function safePhone(v){return v.replace(/[^0-9]/g,"")}
 function decodeShared(){try{const raw=new URLSearchParams(location.search).get("invite");if(!raw)return;const obj=JSON.parse(decodeURIComponent(escape(atob(raw))));Object.assign(data,obj.data||{});chosen=templates.find(t=>t.name===obj.template)||templates[0];ids.forEach(id=>{if(data[id])$(id).value=data[id]});index=0;render();makePetals();film.classList.add("show");document.body.style.overflow="hidden"}catch(e){console.warn("Invitation link could not be loaded",e)}}
 $("gallery").innerHTML=templates.map((t,i)=>'<article class="card"><div class="poster" style="background-image:linear-gradient(#160b1266,#160b12bb),url('+t.cover+');--accent:'+t.accent+'"><div class="poster-copy"><small>'+t.type+'</small><div class="motif">'+t.motif+'</div><h2>Your <em>Forever</em></h2><p>MEHNDI · NIKKAH · BARAAT · WALIMA</p><small>COMPLETE WEDDING INVITATION</small></div></div><div class="info"><div><small>THE SIGNATURE COLLECTION</small><h3>'+t.name+'</h3></div><button data-open="'+i+'">VIEW FULL DEMO ↗</button></div></article>').join("");
-function openDemo(t){chosen=t;document.documentElement.style.setProperty("--accent",chosen.accent);index=0;ids.forEach(id=>{const el=$(id);if(el)el.value=""});data.brideName="Amara";data.groomName="Rayyan";data.brideFamily="The Khan Family";data.groomFamily="The Ahmed Family";data.bridePhone="";data.groomPhone="";data.brideAddress="Karachi, Pakistan";data.groomAddress="Karachi, Pakistan";["mehndi","nikkah","baraat","walima"].forEach((k,i)=>{data[k+"Date"]=["16 April 2027 · 8:00 PM","17 April 2027 · 11:00 AM","18 April 2027 · 8:00 PM","20 April 2027 · 7:00 PM"][i];data[k+"Venue"]=["The Royal Garden","Noor Masjid","Grand Palace Marquee","The Imperial Ballroom"][i];data[k+"Map"]=""});render();makePetals();$("gateOpen").disabled=false;film.classList.add("show");film.classList.remove("open");$("personaliseDemo").hidden=false;document.body.style.overflow="hidden"}
+const entryStyles={royal:["door","♛"],ivory:["shutter","❧"],emerald:["window","❧"],noir:["gate","✦"],blush:["blush","❀"],mughal:["arch","۞"],coastal:["glass","✦"],garden:["curtain","❀"],modern:["glass","✦"]};
+function setEntrance(){const spec=entryStyles[chosen.skin]||entryStyles.royal;const doors=$("doors");doors.dataset.entry=spec[0];doors.classList.remove("open");doors.querySelectorAll(".leaf").forEach((leaf,i)=>leaf.dataset.ornament=spec[1]);$("gateOpen").textContent=spec[0]==="curtain"||spec[0]==="blush"?"✦  PART THE VELVET CURTAINS  ✦":spec[0]==="window"?"✦  OPEN THE ORNATE WINDOWS  ✦":spec[0]==="glass"?"✦  SLIDE OPEN THE GLASS GATES  ✦":spec[0]==="shutter"?"✦  OPEN THE IVORY SHUTTERS  ✦":"✦  OPEN THE GRAND ENTRANCE  ✦";}
+function openDemo(t){chosen=t;document.documentElement.style.setProperty("--accent",chosen.accent);index=0;ids.forEach(id=>{const el=$(id);if(el)el.value=""});data.brideName="Amara";data.groomName="Rayyan";data.brideFamily="The Khan Family";data.groomFamily="The Ahmed Family";data.bridePhone="";data.groomPhone="";data.brideAddress="Karachi, Pakistan";data.groomAddress="Karachi, Pakistan";["mehndi","nikkah","baraat","walima"].forEach((k,i)=>{data[k+"Date"]=["16 April 2027 · 8:00 PM","17 April 2027 · 11:00 AM","18 April 2027 · 8:00 PM","20 April 2027 · 7:00 PM"][i];data[k+"Venue"]=["The Royal Garden","Noor Masjid","Grand Palace Marquee","The Imperial Ballroom"][i];data[k+"Map"]=""});setEntrance();render();makePetals();$("gateOpen").disabled=false;film.classList.add("show");film.classList.remove("open");$("personaliseDemo").hidden=false;document.body.style.overflow="hidden"}
 $("gallery").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;openDemo(templates[Number(b.dataset.open)])});
 $("cancel").onclick=()=>{$("editor").classList.remove("show");document.body.style.overflow=""};
 function phoneLink(id){const n=safePhone(data[id]||"");return n.length>=8?"https://wa.me/"+n:""}
@@ -124,11 +191,11 @@ const bw=phoneLink("bridePhone"),gw=phoneLink("groomPhone");$("brideWhats").hidd
 $("progress").innerHTML=events.map((_,i)=>'<i class="'+(i<=index?"on":"")+'"></i>').join("");$("prev").style.visibility=index===0?"hidden":"visible";$("next").textContent=index===events.length-1?"REPLAY ↻":"NEXT EVENT →";
 }
 function makePetals(){ const scene=events[index].name.toLowerCase();const colors=scene==="mehndi"?["#fff6a8","#f2c52f"]:scene==="nikkah"?["#ffffff","#dcebd5"]:scene==="walima"?["#ffe1e6","#d84b62"]:scene==="baraat"?["#ffe5c1","#d99a42"]:[chosen.petalA,chosen.petalB];$("petals").innerHTML=Array.from({length:64},(_,i)=>'<i class="petal" style="--petal-a:'+colors[0]+';--petal-b:'+colors[1]+';--x:'+((i*37)%100)+'%;--size:'+(9+(i*7)%17)+'px;--duration:'+(5+(i%8))+'s;--delay:'+(-(i%13))+'s;--drift:'+((i%2?1:-1)*(20+(i*11)%100))+'px"></i>').join("");$("fireworks").innerHTML=Array.from({length:7},(_,i)=>'<i class="firework" style="--fx:'+((i*17+9)%90+5)+'%;--fy:'+((i*23+7)%40+5)+'%;--fd:'+(i*.31)+'s"></i>').join(""); }
-$("begin").onclick=()=>{ids.forEach(id=>data[id]=val(id));$("editor").classList.remove("show");index=0;render();makePetals();$("gateOpen").disabled=false;film.classList.add("show");film.classList.remove("open");$("personaliseDemo").hidden=true;const file=$("songFile").files[0];if(audioUrl)URL.revokeObjectURL(audioUrl);if(file){audioUrl=URL.createObjectURL(file);audio.src=audioUrl}else audio.removeAttribute("src");document.body.style.overflow="hidden"};
-$("gateOpen").addEventListener("click",()=>{film.classList.add("open");$("gateOpen").disabled=true;$("petals").style.animation="none";$("petals").offsetHeight;$("petals").style.animation="";},{passive:true});
+$("begin").onclick=()=>{ids.forEach(id=>data[id]=val(id));$("editor").classList.remove("show");index=0;setEntrance();render();makePetals();$("gateOpen").disabled=false;film.classList.add("show");film.classList.remove("open");$("personaliseDemo").hidden=true;const file=$("songFile").files[0];if(audioUrl)URL.revokeObjectURL(audioUrl);if(file){audioUrl=URL.createObjectURL(file);audio.src=audioUrl}else audio.removeAttribute("src");document.body.style.overflow="hidden"};
+$("gateOpen").addEventListener("click",()=>{$("doors").classList.add("open");film.classList.add("open");$("gateOpen").disabled=true;$("petals").style.animation="none";$("petals").offsetHeight;$("petals").style.animation="";},{passive:true});
 $("personaliseDemo").onclick=()=>{film.classList.remove("show","open");$("gateOpen").disabled=false;$("editor").classList.add("show");document.body.style.overflow="hidden"};
 $("next").onclick=()=>{index=index===events.length-1?0:index+1;render()};$("prev").onclick=()=>{index=Math.max(0,index-1);render()};
-function close(){film.classList.remove("show","open");document.body.style.overflow="";audio.pause();stopOriginalMusic()}$("close").onclick=close;
+function close(){film.classList.remove("show","open");$("doors").classList.remove("open");document.body.style.overflow="";audio.pause();stopOriginalMusic()}$("close").onclick=close;
 let musicCtx=null,musicTimer=null,musicStep=0,musicPlaying=false;
 function playOriginalMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$("music").textContent="MUSIC NOT SUPPORTED";return}if(!musicCtx)musicCtx=new AC();musicCtx.resume();musicPlaying=true;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];function note(){if(!musicPlaying)return;const t=musicCtx.currentTime;[0,2].forEach((shift,j)=>{const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type="sine";o.frequency.value=notes[(musicStep+shift)%notes.length]/(j?2:1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(j?.018:.035,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g);g.connect(musicCtx.destination);o.start(t);o.stop(t+1.55)});musicStep++;}note();musicTimer=setInterval(note,850)}
 function stopOriginalMusic(){musicPlaying=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null}}

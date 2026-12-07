@@ -123,15 +123,16 @@
 @media(max-width:560px){.doors .entry-title{font-size:9px;padding:15px 13px}.copy{background:#10070b22!important}}
 
 
-/* Fix stacked/late entrance animation: exactly one overlay per opened template */
-.curtains,.curtain,.door,.gate-open{display:none!important}
-.doors{z-index:30!important;opacity:1;visibility:visible;transition:opacity .28s ease!important;isolation:isolate}
-.doors .leaf{backface-visibility:hidden;will-change:transform}
-.doors.open{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease 2.35s,visibility 0s linear 2.7s!important}
-.doors:not(.open){opacity:1!important;visibility:visible!important;transition:opacity .2s ease!important}
-.film.open .copy{animation:none!important}
-.film:not(.open) .doors{transform:none!important}
-
+/* Entrance timing fix v2: keep the same door layer until both leaves finish */
+.doors{z-index:30!important;opacity:1!important;visibility:visible;transition:visibility 0s linear 2.85s!important;isolation:isolate}
+.doors .leaf{backface-visibility:hidden;will-change:transform;transition:transform 2.7s cubic-bezier(.72,0,.18,1)!important}
+.doors.open{opacity:1!important;visibility:visible;pointer-events:none!important;transition:visibility 0s linear 2.85s!important}
+.film.open .doors{visibility:hidden!important;transition:visibility 0s linear 2.85s!important}
+.doors.open .entry-title{opacity:0!important;pointer-events:none!important}
+.film.open .filmback{z-index:2}
+.film.open .petals{z-index:4}
+.film.open .controls{z-index:9}
+.film.open .x{z-index:12}
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div><a href="/">MAIN WEBSITE ↗</a></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>

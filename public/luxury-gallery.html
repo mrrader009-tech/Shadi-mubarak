@@ -136,6 +136,21 @@
 
 /* Door panels are animated together by the Web Animations API to bypass legacy theme transition overrides. */
 #doors .leaf{will-change:transform;transform-style:preserve-3d}
+
+/* Premium celebration effects: fuller flower shower and cinematic Baraat fireworks */
+.petals{z-index:8}
+.petal{will-change:transform,opacity}
+.film[data-scene="mehndi"] .petal,
+.film[data-scene="baraat"] .petal,
+.film[data-scene="walima"] .petal{filter:drop-shadow(0 3px 5px #0007) drop-shadow(0 0 5px #fff5)}
+.film[data-scene="baraat"] .fireworks{z-index:8}
+.firework{width:7px;height:7px;box-shadow:0 0 12px 5px #ffbd57,0 0 30px 10px #ff8a38}
+.firework:before,.firework:after{inset:-5px}
+.film[data-scene="baraat"] .fireworks:before{content:"";position:absolute;inset:0;background:#fff1;opacity:0;animation:baraat-flash 2.4s ease-out infinite;pointer-events:none}
+@keyframes baraat-flash{0%,100%{opacity:0}12%{opacity:.55}24%{opacity:0}}
+.film[data-scene="baraat"] .filmback{animation:baraat-glow 2.4s ease-out infinite alternate}
+@keyframes baraat-glow{0%,100%{filter:brightness(1)}15%{filter:brightness(1.16)}35%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.firework,.petal,.film[data-scene="baraat"] .filmback{animation:none!important}}
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>

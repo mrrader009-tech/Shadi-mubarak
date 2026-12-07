@@ -49,10 +49,10 @@ allTemplates.push(...festiveTemplates);
 let activeFilter="all";
 const grid=$(".template-grid");
 let galleryVisibleCount=20;
-let galleryFilteredTemplates=[];
+let galleryFilteredTemplates=allTemplates;
 function renderGallery(){
  if(!grid)return;
- const items=galleryFilteredTemplates.length?galleryFilteredTemplates:allTemplates;
+ const items=galleryFilteredTemplates;
  const visible=items.slice(0,galleryVisibleCount);
  const fragment=document.createDocumentFragment();
  visible.forEach(t=>{
@@ -77,7 +77,7 @@ function renderGallery(){
   grid.insertAdjacentElement("afterend",galleryLoadMore);
  }
  galleryLoadMore.hidden=visible.length>=items.length;
- $( ".filters [data-filter=all] small" ).textContent="100";
+ const allCount=$( ".filters [data-filter=all] small" );if(allCount)allCount.textContent=String(allTemplates.length);
 }
 let galleryLoadMore=null;
 

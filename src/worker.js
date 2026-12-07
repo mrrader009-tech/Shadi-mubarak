@@ -5,6 +5,44 @@ const statuses=new Set(["payment_review","approved","in_progress","delivered","r
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function authorized(req,env){const h=req.headers.get("authorization")||"",expected=env.ADMIN_TOKEN||"";if(!expected||!h.startsWith("Bearer "))return false;const a=h.slice(7);if(a.length!==expected.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^expected.charCodeAt(i);return d===0;}
 function validMapUrl(v){if(!v)return null;try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)&&["maps.app.goo.gl","google.com","www.google.com"].some(h=>u.hostname===h||u.hostname.endsWith("."+h))?u.href:null}catch{return null}}
+async function ensureNotificationLog(env){
+ try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS notification_log (order_number TEXT NOT NULL,event_key TEXT NOT NULL,channel TEXT NOT NULL,sent_at TEXT DEFAULT (datetime('now')),PRIMARY KEY(order_number,event_key,channel))").run()}catch{}
+}
+function normalizeWhatsApp(value){
+ let n=String(value||"").replace(/\\D/g,"");
+ if(n.startsWith("00"))n=n.slice(2);
+ if(n.startsWith("0"))n="92"+n.slice(1);
+ if(n.length===10&&n.startsWith("3"))n="92"+n;
+ return n.length>=10&&n.length<=15?n:null;
+}
+async function sendCustomerEmail(env,to,customer,orderNumber,event,detail,inviteUrl){
+ if(!to||!env.RESEND_API_KEY||!env.RESEND_FROM)return {sent:false,reason:"Email credentials or customer email are missing."};
+ const labels={received:"We received your order",payment_verified:"Your payment is confirmed",payment_rejected:"Payment needs attention",approved:"Your invitation is ready",rejected:"Your order was declined",in_progress:"Your invitation is being prepared",delivered:"Your order is complete"};
+ const title=labels[event]||"Your order has been updated";
+ const safeDetail=esc(detail||"Please check your order tracking page for the latest status.");
+ const link=inviteUrl?'<p style="margin:28px"><a href="'+esc(inviteUrl)+'" style="background:#421c30;color:#fff;padding:14px 24px;text-decoration:none">OPEN YOUR INVITATION</a></p>':"";
+ const tracking=env.PUBLIC_SITE_URL?'<p><a href="'+esc(env.PUBLIC_SITE_URL.replace(/\\/$/,"")+'/track')+'">Track your order</a></p>':"";
+ const html='<div style="font-family:Arial,sans-serif;background:#f6efe5;padding:28px;color:#321426"><main style="max-width:560px;margin:auto;background:#fffaf2;padding:28px;border:1px solid #d8bd8c"><p style="letter-spacing:3px;color:#9b7542">SHADI MUBARAK</p><h2>'+esc(title)+'</h2><p>Dear '+esc(customer||"Customer")+',</p><p>'+safeDetail+'</p><p><b>Order number:</b> '+esc(orderNumber)+'</p>'+link+tracking+'<p>Thank you for choosing Shadi Mubarak.</p></main></div>';
+ try{const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"authorization":"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:env.RESEND_FROM,to:[to],subject:title+" · "+orderNumber,html})});const data=await res.json().catch(()=>({}));return res.ok?{sent:true}:{sent:false,reason:clean(data.message||data.name||"Email provider rejected the request.",250)}}catch{return {sent:false,reason:"Email provider request failed."}}
+}
+async function sendCustomerWhatsApp(env,phone,orderNumber,event,detail,inviteUrl){
+ const toNumber=normalizeWhatsApp(phone);
+ if(!toNumber||!env.TWILIO_ACCOUNT_SID||!env.TWILIO_AUTH_TOKEN||!env.TWILIO_WHATSAPP_FROM||!env.TWILIO_CONTENT_SID)return {sent:false,reason:"WhatsApp Business credentials or approved message template are missing."};
+ const variables={"1":orderNumber,"2":event.replace(/_/g," "),"3":clean(detail,500),"4":inviteUrl||""};
+ const body=new URLSearchParams({To:"whatsapp:+"+toNumber,From:env.TWILIO_WHATSAPP_FROM,ContentSid:env.TWILIO_CONTENT_SID,ContentVariables:JSON.stringify(variables)});
+ try{const auth=btoa(env.TWILIO_ACCOUNT_SID+":"+env.TWILIO_AUTH_TOKEN);const res=await fetch("https://api.twilio.com/2010-04-01/Accounts/"+encodeURIComponent(env.TWILIO_ACCOUNT_SID)+"/Messages.json",{method:"POST",headers:{"authorization":"Basic "+auth,"content-type":"application/x-www-form-urlencoded"},body:body.toString()});const data=await res.json().catch(()=>({}));return res.ok?{sent:true,sid:data.sid||null}:{sent:false,reason:clean(data.message||"WhatsApp provider rejected the request.",250)}}catch{return {sent:false,reason:"WhatsApp provider request failed."}}
+}
+async function notifyCustomer(env,order,event,detail,inviteUrl){
+ await ensureNotificationLog(env);
+ const results={email:{sent:false,reason:"Not configured."},whatsapp:{sent:false,reason:"Not configured."}};
+ for(const channel of ["email","whatsapp"]){
+  try{const prior=await env.DB.prepare("SELECT 1 FROM notification_log WHERE order_number=? AND event_key=? AND channel=?").bind(order.order_number,event,channel).first();if(prior){results[channel]={sent:true,alreadySent:true};continue}}catch{}
+  const result=channel==="email"?await sendCustomerEmail(env,order.email,order.customer_name,order.order_number,event,detail,inviteUrl):await sendCustomerWhatsApp(env,order.whatsapp,order.order_number,event,detail,inviteUrl);
+  results[channel]=result;
+  if(result.sent&&!result.alreadySent){try{await env.DB.prepare("INSERT OR IGNORE INTO notification_log(order_number,event_key,channel) VALUES(?,?,?)").bind(order.order_number,event,channel).run()}catch{}}
+ }
+ return results;
+}
 async function createOrder(req,env){
  if(!env.DB)return json({error:"Orders are not configured."},503);
  let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}
@@ -15,7 +53,8 @@ async function createOrder(req,env){
  const id=crypto.randomUUID(),orderNumber="SM-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+crypto.randomUUID().slice(0,6).toUpperCase();
  const vals=[id,orderNumber,customer,clean(d.email,150)||null,whatsapp,country,currency,packageId,pkg[currency],occasion,templateId,clean(d.brideName,100)||null,clean(d.groomName,100)||null,clean(d.eventDate,20)||null,clean(d.eventTime,20)||null,clean(d.venue,250)||null,validMapUrl(d.mapUrl),clean(d.language,8)||"en",clean(d.notes,1000)||null,paymentMethod,clean(d.paymentReference,120)||null,slip];
  await env.DB.prepare(`INSERT INTO orders(id,order_number,customer_name,email,whatsapp,country,currency,package_id,package_price,occasion,template_id,bride_name,groom_name,event_date,event_time,venue,map_url,language,notes,payment_method,payment_reference,payment_slip_data) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(...vals).run();
- return json({ok:true,orderNumber,message:"Order received. Payment will be checked manually before publishing."},201);
+ const notice=await notifyCustomer(env,{order_number:orderNumber,customer_name:customer,email:clean(d.email,150),whatsapp,currency,package_price:pkg[currency]},"received","Your order has been received. Payment is awaiting manual verification.",null);
+ return json({ok:true,orderNumber,message:"Order received. Payment will be checked manually before publishing.",notifications:notice},201);
 }
 async function sendInviteEmail(env,to,customer,inviteUrl,orderNumber){
  if(!env.RESEND_API_KEY||!env.RESEND_FROM)return {sent:false,reason:"Email sender is not configured. Add RESEND_FROM after verifying a domain in Resend."};
@@ -38,17 +77,21 @@ async function adminApi(req,env,url){
   if(!statuses.has(status)||!["unverified","verified","refunded"].includes(pay))return json({error:"Invalid status."},400);
   if(status==="approved"&&pay!=="verified")return json({error:"Verify payment before publishing."},409);
   try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN email_sent_at TEXT").run()}catch{}
-  const row=await env.DB.prepare("SELECT id,invite_slug,email,customer_name,order_number,email_sent_at FROM orders WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Order not found."},404);
+  const row=await env.DB.prepare("SELECT id,invite_slug,email,whatsapp,customer_name,order_number,email_sent_at,payment_status,order_status FROM orders WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Order not found."},404);
   if(pay==="refunded"||status==="rejected"){await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=?,invite_slug=NULL,admin_notes=?,updated_at=datetime('now') WHERE id=?").bind(status,pay,clean(d.adminNotes,1000)||null,m[1]).run();return json({ok:true,locked:true})}
   const slug=status==="approved"?(row.invite_slug||crypto.randomUUID().replace(/-/g,"").slice(0,20)):null;
   await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=?,invite_slug=?,admin_notes=?,updated_at=datetime('now') WHERE id=?").bind(status,pay,slug,clean(d.adminNotes,1000)||null,m[1]).run();
   const inviteUrl=slug?new URL("/invite/"+slug,req.url).href:null;
-  let emailResult={sent:false,reason:"Email is sent only after a verified sender address is configured."};
-  if(status==="approved"&&pay==="verified"&&row.email&&!row.email_sent_at&&env.RESEND_API_KEY&&env.RESEND_FROM){
-   emailResult=await sendInviteEmail(env,row.email,row.customer_name,inviteUrl,row.order_number);
-   if(emailResult.sent)await env.DB.prepare("UPDATE orders SET email_sent_at=datetime('now') WHERE id=?").bind(m[1]).run();
-  }
-  return json({ok:true,inviteUrl,email:emailResult});
+  let event=null,detail="";
+  if(pay==="verified"&&row.payment_status!=="verified"){event="payment_verified";detail="Your payment has been verified. We can now proceed with your invitation."}
+  else if(pay==="unverified"&&row.payment_status!=="unverified"&&status!=="rejected"){event="payment_rejected";detail=clean(d.adminNotes,500)||"We could not verify your payment. Please contact our team."}
+  if(status==="approved"&&row.order_status!=="approved"){event="approved";detail="Your payment is verified and your invitation has been published."}
+  else if(status==="rejected"&&row.order_status!=="rejected"){event="rejected";detail=clean(d.adminNotes,500)||"Your order could not be approved. Please contact our team."}
+  else if(status==="in_progress"&&row.order_status!=="in_progress"){event="in_progress";detail="Your invitation is now being prepared."}
+  else if(status==="delivered"&&row.order_status!=="delivered"){event="delivered";detail="Your order has been marked complete."}
+  const notifications=event?await notifyCustomer(env,{...row},""+event,detail,inviteUrl):null;
+  if(event==="approved"&&row.email&&env.RESEND_API_KEY&&env.RESEND_FROM){try{await env.DB.prepare("UPDATE orders SET email_sent_at=datetime('now') WHERE id=?").bind(m[1]).run()}catch{}}
+  return json({ok:true,inviteUrl,notifications});
  }
  return json({error:"Not found."},404);
 }

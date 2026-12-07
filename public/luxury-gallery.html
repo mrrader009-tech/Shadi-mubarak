@@ -133,6 +133,17 @@
 .film.open .petals{z-index:4}
 .film.open .controls{z-index:9}
 .film.open .x{z-index:12}
+
+/* Synchronized double-leaf entrance: both panels start and finish together */
+#doors .leaf{transition-property:transform!important;transition-duration:2.7s!important;transition-timing-function:cubic-bezier(.72,0,.18,1)!important;transition-delay:0s!important;will-change:transform}
+#doors .leaf:first-child{transform-origin:left center!important}
+#doors .leaf:last-child{transform-origin:right center!important}
+#doors.open .leaf:first-child{transform:translateX(-108%) rotateY(-38deg)!important}
+#doors.open .leaf:last-child{transform:translateX(108%) rotateY(38deg)!important}
+#doors[data-entry="window"].open .leaf:first-child{transform:translateX(-108%) rotateY(-38deg)!important}
+#doors[data-entry="window"].open .leaf:last-child{transform:translateX(108%) rotateY(38deg)!important}
+#doors[data-entry="curtain"].open .leaf:first-child,#doors[data-entry="blush"].open .leaf:first-child{transform:translateX(-108%) rotateY(-38deg)!important}
+#doors[data-entry="curtain"].open .leaf:last-child,#doors[data-entry="blush"].open .leaf:last-child{transform:translateX(108%) rotateY(38deg)!important}
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div><a href="/">MAIN WEBSITE ↗</a></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>
@@ -216,26 +227,3 @@ $("share").onclick=async()=>{const payload=btoa(unescape(encodeURIComponent(JSON
 decodeShared();document.addEventListener("keydown",e=>{if(!film.classList.contains("show"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
 })();
 </script></body></html>
-
-/* Single entrance layer fix: remove the stage arch that reappeared behind the opening doors */
-.filmback:before{content:none!important;display:none!important}
-/* Keep one clean inset arch on each moving door leaf; no duplicate frame overlay */
-.doors .leaf:before{display:none!important}
-.doors .leaf .arch{display:block!important}
-.doors.open{visibility:visible!important}
-.film.open .doors{visibility:hidden!important;transition:visibility 0s linear 2.85s!important}
-
-/* Final entrance visual correction: remove the twin arch outlines from the two moving leaves */
-.doors .leaf .arch{display:none!important}
-.doors .leaf{border:3px solid var(--trim,#d9bd83)!important;box-shadow:inset 0 0 0 5px #0004,inset 0 0 35px #0009,0 0 18px #0008!important}
-.doors .leaf:first-child{border-right:2px solid var(--trim,#d9bd83)!important}
-.doors .leaf:last-child{border-left:2px solid var(--trim,#d9bd83)!important}
-.doors .leaf:before{display:block!important;inset:4%!important;border:1px solid var(--trim,#d9bd83)!important;border-radius:0!important;box-shadow:inset 0 0 24px #0007!important;background:linear-gradient(135deg,#ffffff0c,transparent 38%,#0004)!important}
-.doors[data-entry="curtain"] .leaf:before,.doors[data-entry="blush"] .leaf:before{border:0!important}
-.doors[data-entry="window"] .leaf:before{border:2px solid #d2bd82!important}
-.doors[data-entry="glass"] .leaf:before{border:1px solid #fff9!important}
-
-/* Final entrance correction: remove both nested arch frames from each moving leaf */
-.doors .leaf:before{display:none!important;content:none!important}
-.doors .leaf .arch{display:none!important}
-.doors .leaf{border-radius:0!important;outline:0!important}

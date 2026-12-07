@@ -214,6 +214,7 @@ function openExperience(template){
  window.scrollTo({top:0,behavior:"instant"});
 }
 $("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData();openOrder(undefined,d.template);});
+$("#open-premium-demo")?.addEventListener("click",()=>openExperience(allTemplates[0]));
 function printInvitation(){
  const layer=$("#invite-experience");
  if(!layer) return;

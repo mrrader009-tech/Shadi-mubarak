@@ -129,6 +129,30 @@ $$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog")
 /* Package buttons are handled by the hybrid order form below. */
 function ensureExperience(){
  let layer=$("#invite-experience");if(layer)return layer;
+ if(!$("#shadi-keyhole-demo-css")){
+  const st=document.createElement("style");st.id="shadi-keyhole-demo-css";st.textContent=`
+  .entrance-keyhole-chandelier .curtain-scene{background:radial-gradient(ellipse at 50% 42%,#dcecff 0%,#a9c9ef 48%,#789ac8 100%)!important;overflow:hidden}
+  .entrance-keyhole-chandelier .curtain-left,.entrance-keyhole-chandelier .curtain-right{opacity:0!important}
+  .entrance-keyhole-chandelier .curtain-centre{position:relative;z-index:3;background:transparent!important}
+  .entrance-keyhole-chandelier .curtain-emblem{width:116px;height:154px;margin:0 auto 28px;border:2px solid #d8b46b;border-radius:58px 58px 48px 48px;background:linear-gradient(145deg,#fff9e9,#d6b56e);color:#9b7135;display:grid;place-items:center;font-size:0;box-shadow:0 0 0 8px #ffffff55,0 16px 35px #253e6555;position:relative;animation:keyholeGlow 3s ease-in-out infinite}
+  .entrance-keyhole-chandelier .curtain-emblem:before{content:"";width:26px;height:26px;border-radius:50%;background:#233b60;position:absolute;top:43px;box-shadow:0 0 0 5px #e8d39f}
+  .entrance-keyhole-chandelier .curtain-emblem:after{content:"";position:absolute;top:67px;width:17px;height:40px;background:#233b60;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+  .entrance-keyhole-chandelier .curtain-centre:after{content:"🗝";position:absolute;left:calc(50% + 60px);top:90px;font-size:50px;filter:drop-shadow(0 8px 5px #31415c66);transform:rotate(-28deg);animation:goldKeyTurn 2.6s ease-in-out infinite}
+  .entrance-keyhole-chandelier.curtains-open .curtain-emblem{animation:lockReveal 1.3s forwards}
+  .entrance-keyhole-chandelier .curtain-centre h2{color:#233b60!important;font-family:Georgia,serif}
+  .entrance-keyhole-chandelier .curtain-centre p{color:#536b8c!important;letter-spacing:3px}
+  .entrance-keyhole-chandelier #curtain-open{background:#233b60!important;color:#fff!important;border:1px solid #e3c57f!important;border-radius:2px;padding:15px 24px;box-shadow:0 8px 24px #233b6040}
+  .entrance-keyhole-chandelier .welcome-scene{background:radial-gradient(ellipse at top,#d9e9fb,#829fca)!important;color:#263d62}
+  .entrance-keyhole-chandelier .welcome-seal{color:#d8b46b;font-size:72px;text-shadow:0 4px 12px #435b7d55}
+  .entrance-keyhole-chandelier .final-invite{background:linear-gradient(145deg,#e8f1fb,#a9c4e7)!important}
+  .entrance-keyhole-chandelier .final-card{background:linear-gradient(160deg,#fffdf6,#e5d7bb)!important;color:#263d62!important;border:1px solid #d8b46b;box-shadow:0 24px 80px #233b6055}
+  @keyframes keyholeGlow{50%{box-shadow:0 0 0 12px #ffffff66,0 18px 42px #253e6577}}
+  @keyframes goldKeyTurn{0%,100%{transform:translateY(0) rotate(-28deg)}50%{transform:translateY(-8px) rotate(8deg)}}
+  @keyframes lockReveal{to{transform:scale(1.25);opacity:0;filter:blur(8px)}}
+  @media(prefers-reduced-motion:reduce){.entrance-keyhole-chandelier *{animation:none!important;transition:none!important}}
+  `;document.head.appendChild(st);
+ }
+
  layer=document.createElement("div");layer.id="invite-experience";layer.className="invite-experience";layer.innerHTML='<button class="experience-close" aria-label="Close">×</button><section class="curtain-scene"><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div><div class="curtain-centre"><div class="curtain-emblem">✦</div><p>AN INVITATION FROM THE HEART</p><h2>You are cordially invited</h2><button id="curtain-open">OPEN THE CURTAINS ↗</button></div></section><section class="welcome-scene" hidden><p class="experience-kicker">A BEAUTIFUL MOMENT AWAITS</p><div class="welcome-seal">✧</div><h2>We have been<br><em>waiting for you.</em></h2><p>Come, be a part of our happiness.</p><button id="proceed-invite">PLEASE PROCEED ↗</button></section><section class="final-invite" hidden><div class="final-card"><p class="final-kicker">TOGETHER WITH THEIR FAMILIES</p><div class="final-flower">❀</div><p class="final-sub">REQUEST THE PLEASURE OF YOUR COMPANY</p><h2 id="final-couple">Bride & Groom</h2><div class="final-divider">✦</div><p id="final-occasion">WEDDING CELEBRATION</p><p id="final-date">DATE</p><p id="final-time">TIME</p><p id="final-venue">VENUE</p><a id="final-map" target="_blank" rel="noopener" hidden>⌖ OPEN VENUE PIN IN MAPS</a><p id="final-message"></p><p id="final-contact"></p><div class="final-actions"><button id="final-share">SHARE ON WHATSAPP ↗</button><button id="final-print">SAVE / PRINT CARD</button></div><small>MADE WITH LOVE · SHADI MUBARAK</small></div></section>';
  document.body.appendChild(layer);
  layer.querySelector(".experience-close").addEventListener("click",()=>{layer.classList.remove("show");setTimeout(()=>layer.remove(),500)});
@@ -142,9 +166,9 @@ function openExperience(template){
  const layer=ensureExperience();layer.classList.remove("curtains-open");layer.querySelector(".curtain-scene").hidden=false;layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=true;
  const t=activeInvite.template;
  const modes=["curtain","door","window","wardrobe","phone"];
- const mode=t.entrance||modes[(t.id-1)%modes.length];
+ const mode=t.entrance||(t.id===1?"keyhole-chandelier":modes[(t.id-1)%modes.length]);
  layer.dataset.entrance=mode;
- layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone","entrance-star","entrance-moon","entrance-star-curtain","entrance-moon-stars","entrance-madinah","entrance-diya");
+ layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone","entrance-star","entrance-moon","entrance-star-curtain","entrance-moon-stars","entrance-madinah","entrance-diya","entrance-keyhole-chandelier");
  layer.classList.add("entrance-"+mode);
  const scene=layer.querySelector(".curtain-scene");
  /* Set the palette on the parent overlay so all three reveal stages inherit it */
@@ -168,7 +192,7 @@ function openExperience(template){
  layer.querySelector(".final-flower").textContent=t.motif;
  layer.querySelector(".final-kicker").textContent=t.kicker.toUpperCase();
  layer.querySelector(".final-sub").textContent=t.name.toUpperCase()+" · A PERSONAL INVITATION";
- layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration",phone:"A special invitation for you"})[mode]||t.greeting||"A special celebration awaits";
+ layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration","phone":"A special invitation for you","keyhole-chandelier":"A little key to a beautiful celebration"})[mode]||t.greeting||"A special celebration awaits";
  layer.querySelector("#curtain-open").textContent=({curtain:"OPEN THE CURTAINS ↗",door:"OPEN THE DOORS ↗",window:"OPEN THE WINDOW ↗",wardrobe:"OPEN THE ROYAL DOORS ↗",phone:"UNLOCK INVITATION ↗",star:"OPEN THE STAR ✦",moon:"OPEN THE CRESCENT ☾","star-curtain":"OPEN THE STAR CURTAINS ✧","moon-stars":"OPEN THE MOON GATE ☾",madinah:"OPEN THE MADINAH GATE ☪",diya:"LIGHT THE DIYA 🪔"})[mode]||"OPEN THE INVITATION ↗";
  layer.querySelector(".final-card").style.background=t.bg;
  layer.querySelector(".final-card").style.color=t.text;

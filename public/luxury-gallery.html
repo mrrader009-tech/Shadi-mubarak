@@ -234,3 +234,8 @@ decodeShared();document.addEventListener("keydown",e=>{if(!film.classList.contai
 .doors[data-entry="curtain"] .leaf:before,.doors[data-entry="blush"] .leaf:before{border:0!important}
 .doors[data-entry="window"] .leaf:before{border:2px solid #d2bd82!important}
 .doors[data-entry="glass"] .leaf:before{border:1px solid #fff9!important}
+
+/* Final entrance correction: remove both nested arch frames from each moving leaf */
+.doors .leaf:before{display:none!important;content:none!important}
+.doors .leaf .arch{display:none!important}
+.doors .leaf{border-radius:0!important;outline:0!important}

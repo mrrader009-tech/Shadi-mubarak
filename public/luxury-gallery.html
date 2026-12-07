@@ -216,3 +216,11 @@ $("share").onclick=async()=>{const payload=btoa(unescape(encodeURIComponent(JSON
 decodeShared();document.addEventListener("keydown",e=>{if(!film.classList.contains("show"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
 })();
 </script></body></html>
+
+/* Single entrance layer fix: remove the stage arch that reappeared behind the opening doors */
+.filmback:before{content:none!important;display:none!important}
+/* Keep one clean inset arch on each moving door leaf; no duplicate frame overlay */
+.doors .leaf:before{display:none!important}
+.doors .leaf .arch{display:block!important}
+.doors.open{visibility:visible!important}
+.film.open .doors{visibility:hidden!important;transition:visibility 0s linear 2.85s!important}

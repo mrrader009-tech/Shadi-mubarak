@@ -48,27 +48,47 @@ const festiveTemplates=[
 allTemplates.push(...festiveTemplates);
 let activeFilter="all";
 const grid=$(".template-grid");
+let galleryVisibleCount=20;
+let galleryFilteredTemplates=[];
 function renderGallery(){
  if(!grid)return;
- grid.innerHTML="";
- allTemplates.forEach(t=>{
-  const article=document.createElement("article");article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
-  article.innerHTML='<span class="card-tier-badge '+t.tier+'">'+(t.tier==="luxury"?"LUXURY · PREMIUM":"NORMAL COLLECTION")+'</span><button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+t.number+'</span></button><div class="template-info"><div><small>'+(categoryNames[t.category]||t.category||'CELEBRATION').toUpperCase()+' · LUXURY COLLECTION</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button></div>';
-  grid.appendChild(article);
-  const art=article.querySelector(".template-art");
-  const preview=article.querySelector(".preview-link");
-  const launch=e=>{if(e){e.preventDefault();e.stopPropagation()}try{openExperience(t)}catch(err){console.error("Invitation preview failed:",err);alert("Preview could not open. Please reload and try again.")}};
-  art?.addEventListener("click",launch);
-  preview?.addEventListener("click",launch);
-  article.addEventListener("click",e=>{if(e.target.closest(".favorite,.personalise-link"))return;launch(e)});
+ const items=galleryFilteredTemplates.length?galleryFilteredTemplates:allTemplates;
+ const visible=items.slice(0,galleryVisibleCount);
+ const fragment=document.createDocumentFragment();
+ visible.forEach(t=>{
+  const article=document.createElement("article");
+  article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
+  article.innerHTML='<span class="card-tier-badge '+t.tier+'">'+(t.tier==="luxury"?"LUXURY · PREMIUM":"NORMAL COLLECTION")+'</span><button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+(t.number||String(t.id).padStart(2,"0"))+'</span></button><div class="template-info"><div><small>'+(categoryNames[t.category]||t.category||"CELEBRATION").toUpperCase()+' · '+(t.tier==="luxury"?"LUXURY":"NORMAL")+'</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button><button class="personalise-link">PERSONALISE ✦</button></div>';
+  fragment.appendChild(article);
  });
- grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
-
- grid.querySelectorAll(".template-info").forEach((info,i)=>{const t=allTemplates[i];const btn=document.createElement("button");btn.className="personalise-link";btn.textContent="PERSONALISE THIS CARD ✦";btn.addEventListener("click",()=>{openEditor(t)});info.appendChild(btn)});
- $(".filters [data-filter=all] small").textContent="100";
+ grid.replaceChildren(fragment);
+ grid.querySelectorAll(".favorite").forEach((b,i)=>{
+  const t=visible[i],key="sm-fav-100-"+t.id;
+  b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";
+  b.classList.toggle("saved",b.textContent==="♥");
+  b.addEventListener("click",e=>{e.stopPropagation();const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")});
+ });
+ if(!galleryLoadMore){
+  galleryLoadMore=document.createElement("button");
+  galleryLoadMore.id="gallery-load-more";galleryLoadMore.className="btn btn-dark";
+  galleryLoadMore.type="button";galleryLoadMore.textContent="LOAD MORE DESIGNS";
+  galleryLoadMore.style.cssText="display:block;margin:32px auto 0";
+  galleryLoadMore.addEventListener("click",()=>{galleryVisibleCount+=20;renderGallery()});
+  grid.insertAdjacentElement("afterend",galleryLoadMore);
+ }
+ galleryLoadMore.hidden=visible.length>=items.length;
+ $( ".filters [data-filter=all] small" ).textContent="100";
 }
-function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
+let galleryLoadMore=null;
+
+function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";galleryFilteredTemplates=allTemplates.filter(t=>(activeFilter==="all"||t.tier===activeFilter)&&t.name.toLowerCase().includes(q));galleryVisibleCount=20;renderGallery();$(".no-results").hidden=galleryFilteredTemplates.length>0}
 renderGallery();
+grid?.addEventListener("click",e=>{
+ const card=e.target.closest(".template");if(!card||e.target.closest(".favorite"))return;
+ const id=Number(card.querySelector("[data-id]")?.dataset.id),t=allTemplates.find(x=>x.id===id);if(!t)return;
+ if(e.target.closest(".personalise-link"))openEditor(t);
+ else if(e.target.closest(".template-art,.preview-link,.template"))openExperience(t);
+});
 
 $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
@@ -244,7 +264,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");
-    orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Your receipt has been submitted for manual review. We will send your invitation link on WhatsApp after payment is verified and the invitation is published.";
+    orderMessage.innerHTML="Order received! <strong>"+safe(result.orderNumber)+"</strong><br>Your receipt is submitted for manual review. <a href=\"/track\" class=\"order-track-now\">TRACK THIS ORDER ↗</a><br><small>Use your order number and checkout WhatsApp number to check progress.</small>";
     orderForm.reset();
     updatePaymentInstructions();
     orderForm.elements.country.value="Pakistan";

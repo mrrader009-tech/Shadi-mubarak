@@ -167,6 +167,7 @@ function invitePage(row){
 }
 export default {async fetch(req,env){
  const url=new URL(req.url);
+ if(url.pathname==="/"||url.pathname===""){return Response.redirect(new URL("/luxury-gallery",url),302)}
  if(url.pathname==="/api/health"&&req.method==="GET")return json({ok:true,service:"shadi-mubarak-api"});
  if(url.pathname==="/admin"&&req.method==="GET")return adminPage();
  if((url.pathname==="/luxury-gallery"||url.pathname==="/luxury-gallery/")&&env.ASSETS){const assetUrl=new URL("/luxury-gallery.html",url);return env.ASSETS.fetch(new Request(assetUrl,req));}

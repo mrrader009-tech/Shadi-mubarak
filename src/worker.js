@@ -167,6 +167,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url);
  if(url.pathname==="/api/health"&&req.method==="GET")return json({ok:true,service:"shadi-mubarak-api"});
  if(url.pathname==="/admin"&&req.method==="GET")return adminPage();
+ if((url.pathname==="/luxury-gallery"||url.pathname==="/luxury-gallery/")&&env.ASSETS){const assetUrl=new URL("/luxury-gallery.html",url);return env.ASSETS.fetch(new Request(assetUrl,req));}
  if(url.pathname==="/track"&&req.method==="GET")return trackingPage();
  if(url.pathname==="/api/track"&&req.method==="POST")return trackOrder(req,env);
  if(url.pathname==="/api/orders"&&req.method==="POST")return createOrder(req,env);

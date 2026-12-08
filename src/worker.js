@@ -50,9 +50,11 @@ async function createOrder(req,env){
  if(!customer||!whatsapp||!country||!pkg||!occasion||!templateId||!paymentMethod)return json({error:"Please complete all required fields."},400);
  const slip=typeof d.paymentSlip==="string"&&d.paymentSlip.length<=1400000&&/^[A-Za-z0-9+/=]+$/.test(d.paymentSlip)?d.paymentSlip:null;
  try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN payment_slip_data TEXT").run()}catch{}
+ try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN invitation_data TEXT").run()}catch{}
  const id=crypto.randomUUID(),orderNumber="SM-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+crypto.randomUUID().slice(0,6).toUpperCase();
- const vals=[id,orderNumber,customer,clean(d.email,150)||null,whatsapp,country,currency,packageId,pkg[currency],occasion,templateId,clean(d.brideName,100)||null,clean(d.groomName,100)||null,clean(d.eventDate,20)||null,clean(d.eventTime,20)||null,clean(d.venue,250)||null,validMapUrl(d.mapUrl),clean(d.language,8)||"en",clean(d.notes,1000)||null,paymentMethod,clean(d.paymentReference,120)||null,slip];
- await env.DB.prepare(`INSERT INTO orders(id,order_number,customer_name,email,whatsapp,country,currency,package_id,package_price,occasion,template_id,bride_name,groom_name,event_date,event_time,venue,map_url,language,notes,payment_method,payment_reference,payment_slip_data) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(...vals).run();
+ const invitationData=typeof d.invitationData==="string"&&d.invitationData.length<=1500000?d.invitationData:null;
+ const vals=[id,orderNumber,customer,clean(d.email,150)||null,whatsapp,country,currency,packageId,pkg[currency],occasion,templateId,clean(d.brideName,100)||null,clean(d.groomName,100)||null,clean(d.eventDate,20)||null,clean(d.eventTime,20)||null,clean(d.venue,250)||null,validMapUrl(d.mapUrl),clean(d.language,8)||"en",clean(d.notes,1000)||null,paymentMethod,clean(d.paymentReference,120)||null,slip,invitationData];
+ await env.DB.prepare(`INSERT INTO orders(id,order_number,customer_name,email,whatsapp,country,currency,package_id,package_price,occasion,template_id,bride_name,groom_name,event_date,event_time,venue,map_url,language,notes,payment_method,payment_reference,payment_slip_data,invitation_data) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(...vals).run();
  const notice=await notifyCustomer(env,{order_number:orderNumber,customer_name:customer,email:clean(d.email,150),whatsapp,currency,package_price:pkg[currency]},"received","Your order has been received. Payment is awaiting manual verification.",null);
  return json({ok:true,orderNumber,message:"Order received. Payment will be checked manually before publishing.",notifications:notice},201);
 }
@@ -151,7 +153,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();btn.disabled=true;bt
 </script></body></html>`;
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
 }
-async function inviteData(env,slug){if(!env.DB)return null;return await env.DB.prepare("SELECT order_number,invite_slug,customer_name,template_id,occasion,bride_name,groom_name,event_date,event_time,venue,map_url,language,notes,payment_status,order_status FROM orders WHERE invite_slug=?").bind(slug).first()}
+async function inviteData(env,slug){if(!env.DB)return null;const row=await env.DB.prepare("SELECT order_number,invite_slug,customer_name,template_id,occasion,bride_name,groom_name,event_date,event_time,venue,map_url,language,notes,payment_status,order_status,invitation_data FROM orders WHERE invite_slug=?").bind(slug).first();if(!row)return null;try{row.invitation_data=row.invitation_data?JSON.parse(row.invitation_data):{}}catch{row.invitation_data={}}return row}
 function invitePage(row){
  const coupleNames=[clean(row.bride_name,100),clean(row.groom_name,100)].filter(Boolean).join(" & ");
  const title=row.occasion==="Birthday"?(clean(row.bride_name,100)||"A Special Celebration"):(coupleNames||"A Special Celebration");

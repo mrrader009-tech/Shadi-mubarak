@@ -67,10 +67,10 @@ async function sendInviteEmail(env,to,customer,inviteUrl,orderNumber){
  }catch(e){return {sent:false,reason:"Email provider request failed."}}
 }
 async function adminApi(req,env,url){
- if(url.pathname==="/api/admin/status"&&req.method==="GET")return json({adminTokenConfigured:!!env.ADMIN_TOKEN,databaseConfigured:!!env.DB});
+ if(url.pathname==="/api/admin/status"&&req.method==="GET"){let ordersTableAvailable=false,databaseError=null;if(env.DB){try{await env.DB.prepare("SELECT COUNT(*) AS total FROM orders").first();ordersTableAvailable=true}catch(e){databaseError=String(e?.message||e).slice(0,240)}}return json({adminTokenConfigured:!!env.ADMIN_TOKEN,databaseConfigured:!!env.DB,ordersTableAvailable,databaseError});}
  if(!authorized(req,env))return json({error:!env.ADMIN_TOKEN?"Admin password is not configured on this deployment. Add ADMIN_TOKEN as a Secret in this Preview environment, then redeploy.":"Admin token does not match this deployment. Re-enter the current ADMIN_TOKEN secret."},401);
  if(!env.DB)return json({error:"Database binding DB is missing."},503);
- if(req.method==="GET"&&url.pathname==="/api/admin/orders"){const out=await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:out.results||[]})}
+ if(req.method==="GET"&&url.pathname==="/api/admin/orders"){try{const out=await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:out.results||[]})}catch(e){return json({error:"Orders table is not ready in this Preview database. Apply migrations/0001_initial.sql to shadi-mubarak-preview. Database says: "+String(e?.message||e).slice(0,180)},503)}}
  const m=url.pathname.match(/^\/api\/admin\/orders\/([A-Za-z0-9-]+)$/);
  if(req.method==="PATCH"&&m){
   let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}

@@ -15,5 +15,14 @@
       "database_id": "0f3f9b40-090a-472e-a415-4a0d4ed1a5f9",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "shadi-mubarak-preview",
+        "database_id": "e4c83de0-fc26-4247-a06b-95ed9e7e9631"
+      }
+    ]
+  }
 }

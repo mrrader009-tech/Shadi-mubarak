@@ -48,27 +48,47 @@ const festiveTemplates=[
 allTemplates.push(...festiveTemplates);
 let activeFilter="all";
 const grid=$(".template-grid");
+let galleryVisibleCount=20;
+let galleryFilteredTemplates=allTemplates;
 function renderGallery(){
  if(!grid)return;
- grid.innerHTML="";
- allTemplates.forEach(t=>{
-  const article=document.createElement("article");article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
-  article.innerHTML='<span class="card-tier-badge '+t.tier+'">'+(t.tier==="luxury"?"LUXURY · PREMIUM":"NORMAL COLLECTION")+'</span><button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+t.number+'</span></button><div class="template-info"><div><small>'+(categoryNames[t.category]||t.category||'CELEBRATION').toUpperCase()+' · LUXURY COLLECTION</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button></div>';
-  grid.appendChild(article);
-  const art=article.querySelector(".template-art");
-  const preview=article.querySelector(".preview-link");
-  const launch=e=>{if(e){e.preventDefault();e.stopPropagation()}try{openExperience(t)}catch(err){console.error("Invitation preview failed:",err);alert("Preview could not open. Please reload and try again.")}};
-  art?.addEventListener("click",launch);
-  preview?.addEventListener("click",launch);
-  article.addEventListener("click",e=>{if(e.target.closest(".favorite,.personalise-link"))return;launch(e)});
+ const items=galleryFilteredTemplates;
+ const visible=items.slice(0,galleryVisibleCount);
+ const fragment=document.createDocumentFragment();
+ visible.forEach(t=>{
+  const article=document.createElement("article");
+  article.className="template";article.dataset.type=t.tier;article.dataset.name=t.name.toLowerCase();
+  article.innerHTML='<span class="card-tier-badge '+t.tier+'">'+(t.tier==="luxury"?"LUXURY · PREMIUM":"NORMAL COLLECTION")+'</span><button class="favorite" aria-label="Save design">♡</button><button class="template-art generated-art" data-id="'+t.id+'" style="--art-bg:'+t.bg+';--art-ink:'+t.ink+';--art-text:'+t.text+'"><span class="art-kicker">'+safe(t.kicker)+'</span><span class="art-flower">'+t.motif+'</span><strong>'+safe(t.name)+'</strong><span class="art-date">18 · 04 · 2027</span><span class="art-city">KARACHI · PAKISTAN</span><span class="art-number">'+(t.number||String(t.id).padStart(2,"0"))+'</span></button><div class="template-info"><div><small>'+(categoryNames[t.category]||t.category||"CELEBRATION").toUpperCase()+' · '+(t.tier==="luxury"?"LUXURY":"NORMAL")+'</small><h3>'+safe(t.name)+'</h3></div><button class="preview-link" data-id="'+t.id+'">OPEN INVITE ↗</button><button class="personalise-link">PERSONALISE ✦</button></div>';
+  fragment.appendChild(article);
  });
- grid.querySelectorAll(".favorite").forEach((b,i)=>{const key="sm-fav-100-"+i;b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";b.classList.toggle("saved",b.textContent==="♥");b.addEventListener("click",()=>{const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")})});
-
- grid.querySelectorAll(".template-info").forEach((info,i)=>{const t=allTemplates[i];const btn=document.createElement("button");btn.className="personalise-link";btn.textContent="PERSONALISE THIS CARD ✦";btn.addEventListener("click",()=>{openEditor(t)});info.appendChild(btn)});
- $(".filters [data-filter=all] small").textContent="100";
+ grid.replaceChildren(fragment);
+ grid.querySelectorAll(".favorite").forEach((b,i)=>{
+  const t=visible[i],key="sm-fav-100-"+t.id;
+  b.textContent=localStorage.getItem(key)==="1"?"♥":"♡";
+  b.classList.toggle("saved",b.textContent==="♥");
+  b.addEventListener("click",e=>{e.stopPropagation();const v=b.classList.toggle("saved");b.textContent=v?"♥":"♡";localStorage.setItem(key,v?"1":"0")});
+ });
+ if(!galleryLoadMore){
+  galleryLoadMore=document.createElement("button");
+  galleryLoadMore.id="gallery-load-more";galleryLoadMore.className="btn btn-dark";
+  galleryLoadMore.type="button";galleryLoadMore.textContent="LOAD MORE DESIGNS";
+  galleryLoadMore.style.cssText="display:block;margin:32px auto 0";
+  galleryLoadMore.addEventListener("click",()=>{galleryVisibleCount+=20;renderGallery()});
+  grid.insertAdjacentElement("afterend",galleryLoadMore);
+ }
+ galleryLoadMore.hidden=visible.length>=items.length;
+ const allCount=$( ".filters [data-filter=all] small" );if(allCount)allCount.textContent=String(allTemplates.length);
 }
-function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";let count=0;$$(".template").forEach(c=>{const ok=(activeFilter==="all"||c.dataset.type===activeFilter)&&c.dataset.name.includes(q);c.hidden=!ok;if(ok)count++});$(".no-results").hidden=count>0}
+let galleryLoadMore=null;
+
+function filterGallery(){const q=$("#template-search")?.value.trim().toLowerCase()||"";galleryFilteredTemplates=allTemplates.filter(t=>(activeFilter==="all"||t.tier===activeFilter)&&t.name.toLowerCase().includes(q));galleryVisibleCount=20;renderGallery();$(".no-results").hidden=galleryFilteredTemplates.length>0}
 renderGallery();
+grid?.addEventListener("click",e=>{
+ const card=e.target.closest(".template");if(!card||e.target.closest(".favorite"))return;
+ const id=Number(card.querySelector("[data-id]")?.dataset.id),t=allTemplates.find(x=>x.id===id);if(!t)return;
+ if(e.target.closest(".personalise-link"))openEditor(t);
+ else if(e.target.closest(".template-art,.preview-link,.template"))openExperience(t);
+});
 
 $(".filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});filterGallery()});
 $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
@@ -109,6 +129,30 @@ $$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog")
 /* Package buttons are handled by the hybrid order form below. */
 function ensureExperience(){
  let layer=$("#invite-experience");if(layer)return layer;
+ if(!$("#shadi-keyhole-demo-css")){
+  const st=document.createElement("style");st.id="shadi-keyhole-demo-css";st.textContent=`
+  .entrance-keyhole-chandelier .curtain-scene{background:radial-gradient(ellipse at 50% 42%,#dcecff 0%,#a9c9ef 48%,#789ac8 100%)!important;overflow:hidden}
+  .entrance-keyhole-chandelier .curtain-left,.entrance-keyhole-chandelier .curtain-right{opacity:0!important}
+  .entrance-keyhole-chandelier .curtain-centre{position:relative;z-index:3;background:transparent!important}
+  .entrance-keyhole-chandelier .curtain-emblem{width:116px;height:154px;margin:0 auto 28px;border:2px solid #d8b46b;border-radius:58px 58px 48px 48px;background:linear-gradient(145deg,#fff9e9,#d6b56e);color:#9b7135;display:grid;place-items:center;font-size:0;box-shadow:0 0 0 8px #ffffff55,0 16px 35px #253e6555;position:relative;animation:keyholeGlow 3s ease-in-out infinite}
+  .entrance-keyhole-chandelier .curtain-emblem:before{content:"";width:26px;height:26px;border-radius:50%;background:#233b60;position:absolute;top:43px;box-shadow:0 0 0 5px #e8d39f}
+  .entrance-keyhole-chandelier .curtain-emblem:after{content:"";position:absolute;top:67px;width:17px;height:40px;background:#233b60;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+  .entrance-keyhole-chandelier .curtain-centre:after{content:"🗝";position:absolute;left:calc(50% + 60px);top:90px;font-size:50px;filter:drop-shadow(0 8px 5px #31415c66);transform:rotate(-28deg);animation:goldKeyTurn 2.6s ease-in-out infinite}
+  .entrance-keyhole-chandelier.curtains-open .curtain-emblem{animation:lockReveal 1.3s forwards}
+  .entrance-keyhole-chandelier .curtain-centre h2{color:#233b60!important;font-family:Georgia,serif}
+  .entrance-keyhole-chandelier .curtain-centre p{color:#536b8c!important;letter-spacing:3px}
+  .entrance-keyhole-chandelier #curtain-open{background:#233b60!important;color:#fff!important;border:1px solid #e3c57f!important;border-radius:2px;padding:15px 24px;box-shadow:0 8px 24px #233b6040}
+  .entrance-keyhole-chandelier .welcome-scene{background:radial-gradient(ellipse at top,#d9e9fb,#829fca)!important;color:#263d62}
+  .entrance-keyhole-chandelier .welcome-seal{color:#d8b46b;font-size:72px;text-shadow:0 4px 12px #435b7d55}
+  .entrance-keyhole-chandelier .final-invite{background:linear-gradient(145deg,#e8f1fb,#a9c4e7)!important}
+  .entrance-keyhole-chandelier .final-card{background:linear-gradient(160deg,#fffdf6,#e5d7bb)!important;color:#263d62!important;border:1px solid #d8b46b;box-shadow:0 24px 80px #233b6055}
+  @keyframes keyholeGlow{50%{box-shadow:0 0 0 12px #ffffff66,0 18px 42px #253e6577}}
+  @keyframes goldKeyTurn{0%,100%{transform:translateY(0) rotate(-28deg)}50%{transform:translateY(-8px) rotate(8deg)}}
+  @keyframes lockReveal{to{transform:scale(1.25);opacity:0;filter:blur(8px)}}
+  @media(prefers-reduced-motion:reduce){.entrance-keyhole-chandelier *{animation:none!important;transition:none!important}}
+  `;document.head.appendChild(st);
+ }
+
  layer=document.createElement("div");layer.id="invite-experience";layer.className="invite-experience";layer.innerHTML='<button class="experience-close" aria-label="Close">×</button><section class="curtain-scene"><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div><div class="curtain-centre"><div class="curtain-emblem">✦</div><p>AN INVITATION FROM THE HEART</p><h2>You are cordially invited</h2><button id="curtain-open">OPEN THE CURTAINS ↗</button></div></section><section class="welcome-scene" hidden><p class="experience-kicker">A BEAUTIFUL MOMENT AWAITS</p><div class="welcome-seal">✧</div><h2>We have been<br><em>waiting for you.</em></h2><p>Come, be a part of our happiness.</p><button id="proceed-invite">PLEASE PROCEED ↗</button></section><section class="final-invite" hidden><div class="final-card"><p class="final-kicker">TOGETHER WITH THEIR FAMILIES</p><div class="final-flower">❀</div><p class="final-sub">REQUEST THE PLEASURE OF YOUR COMPANY</p><h2 id="final-couple">Bride & Groom</h2><div class="final-divider">✦</div><p id="final-occasion">WEDDING CELEBRATION</p><p id="final-date">DATE</p><p id="final-time">TIME</p><p id="final-venue">VENUE</p><a id="final-map" target="_blank" rel="noopener" hidden>⌖ OPEN VENUE PIN IN MAPS</a><p id="final-message"></p><p id="final-contact"></p><div class="final-actions"><button id="final-share">SHARE ON WHATSAPP ↗</button><button id="final-print">SAVE / PRINT CARD</button></div><small>MADE WITH LOVE · SHADI MUBARAK</small></div></section>';
  document.body.appendChild(layer);
  layer.querySelector(".experience-close").addEventListener("click",()=>{layer.classList.remove("show");setTimeout(()=>layer.remove(),500)});
@@ -122,9 +166,9 @@ function openExperience(template){
  const layer=ensureExperience();layer.classList.remove("curtains-open");layer.querySelector(".curtain-scene").hidden=false;layer.querySelector(".welcome-scene").hidden=true;layer.querySelector(".final-invite").hidden=true;
  const t=activeInvite.template;
  const modes=["curtain","door","window","wardrobe","phone"];
- const mode=t.entrance||modes[(t.id-1)%modes.length];
+ const mode=t.entrance||(t.id===1?"keyhole-chandelier":modes[(t.id-1)%modes.length]);
  layer.dataset.entrance=mode;
- layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone","entrance-star","entrance-moon","entrance-star-curtain","entrance-moon-stars","entrance-madinah","entrance-diya");
+ layer.classList.remove("entrance-open","entrance-curtain","entrance-door","entrance-window","entrance-wardrobe","entrance-phone","entrance-star","entrance-moon","entrance-star-curtain","entrance-moon-stars","entrance-madinah","entrance-diya","entrance-keyhole-chandelier");
  layer.classList.add("entrance-"+mode);
  const scene=layer.querySelector(".curtain-scene");
  /* Set the palette on the parent overlay so all three reveal stages inherit it */
@@ -148,7 +192,7 @@ function openExperience(template){
  layer.querySelector(".final-flower").textContent=t.motif;
  layer.querySelector(".final-kicker").textContent=t.kicker.toUpperCase();
  layer.querySelector(".final-sub").textContent=t.name.toUpperCase()+" · A PERSONAL INVITATION";
- layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration",phone:"A special invitation for you"})[mode]||t.greeting||"A special celebration awaits";
+ layer.querySelector(".curtain-centre h2").textContent=({curtain:"A celebration awaits",door:"A beautiful day is behind these doors",window:"A lovely moment is waiting",wardrobe:"Open the doors to our celebration","phone":"A special invitation for you","keyhole-chandelier":"A little key to a beautiful celebration"})[mode]||t.greeting||"A special celebration awaits";
  layer.querySelector("#curtain-open").textContent=({curtain:"OPEN THE CURTAINS ↗",door:"OPEN THE DOORS ↗",window:"OPEN THE WINDOW ↗",wardrobe:"OPEN THE ROYAL DOORS ↗",phone:"UNLOCK INVITATION ↗",star:"OPEN THE STAR ✦",moon:"OPEN THE CRESCENT ☾","star-curtain":"OPEN THE STAR CURTAINS ✧","moon-stars":"OPEN THE MOON GATE ☾",madinah:"OPEN THE MADINAH GATE ☪",diya:"LIGHT THE DIYA 🪔"})[mode]||"OPEN THE INVITATION ↗";
  layer.querySelector(".final-card").style.background=t.bg;
  layer.querySelector(".final-card").style.color=t.text;
@@ -170,6 +214,7 @@ function openExperience(template){
  window.scrollTo({top:0,behavior:"instant"});
 }
 $("#share-whatsapp")?.addEventListener("click",()=>{const d=currentData();openOrder(undefined,d.template);});
+$("#open-premium-demo")?.addEventListener("click",()=>openExperience(allTemplates[0]));
 function printInvitation(){
  const layer=$("#invite-experience");
  if(!layer) return;
@@ -244,7 +289,7 @@ $("#order-form")?.addEventListener("submit",async e=>{
     const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Could not submit your order.");
-    orderMessage.textContent="Order received! Your order number is "+result.orderNumber+". Your receipt has been submitted for manual review. We will send your invitation link on WhatsApp after payment is verified and the invitation is published.";
+    orderMessage.innerHTML="Order received! <strong>"+safe(result.orderNumber)+"</strong><br>Your receipt is submitted for manual review. <a href=\"/track\" class=\"order-track-now\">TRACK THIS ORDER ↗</a><br><small>Use your order number and checkout WhatsApp number to check progress.</small>";
     orderForm.reset();
     updatePaymentInstructions();
     orderForm.elements.country.value="Pakistan";

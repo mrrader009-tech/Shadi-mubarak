@@ -210,6 +210,32 @@
  .package p{font-size:8px!important;line-height:1.35!important;margin:6px 0!important}
  .package button{font-size:8px!important;padding:8px 4px!important;margin-top:5px!important}
 }
+
+/* Premium tactile 3D controls and clearer event-location affordance */
+.actions a,.actions button,.controls button,.x,.map-pick,.editor-actions button{
+ border:1px solid #f4dba8!important;
+ border-radius:7px!important;
+ background:linear-gradient(155deg,#f7e6c3 0%,#d5b477 42%,#9c713e 100%)!important;
+ color:#24131b!important;
+ text-shadow:0 1px 0 #fff5!important;
+ box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 0 #6d482b66,0 5px 0 #694729,0 9px 18px #0009!important;
+ transform:translateY(0);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+ font-weight:700!important;
+}
+.actions a:active,.actions button:active,.controls button:active,.map-pick:active,.editor-actions button:active{
+ transform:translateY(4px);
+ box-shadow:inset 0 2px 2px #fff7,0 1px 0 #694729,0 3px 8px #0008!important;
+}
+.actions a:hover,.actions button:hover,.controls button:hover,.editor-actions button:hover{filter:brightness(1.09)}
+.actions a[hidden]{display:none!important}
+.actions #mapLink:not([hidden]){background:linear-gradient(145deg,#fff0ce,#e0c18a 55%,#a67a45)!important}
+@media(max-width:560px){
+ .actions{gap:11px;margin-top:23px}
+ .actions a,.actions button{padding:11px 10px!important;font-size:9px!important;letter-spacing:.08em!important;min-height:42px}
+ .controls button{padding:10px 9px!important;font-size:9px!important}
+ .copy{box-shadow:0 22px 70px #000c,inset 0 1px 0 #fff2!important}
+}
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div><nav class="purchase-nav"><a href="#packages">PACKAGES & PRICES</a><a href="/track">TRACK ORDER ↗</a><button class="primary" type="button" id="top-order">ORDER NOW</button></nav></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>
@@ -308,7 +334,7 @@ function render(){const ev=events[index],theme=chosen;const sceneKey=ev.name.toL
 if(ev.party&&index===0){$("meta").innerHTML='<span><b>BRIDE</b>'+(data.brideName||"Bride")+'</span><span><b>GROOM</b>'+(data.groomName||"Groom")+'</span>';$("party").innerHTML='<strong>BRIDE FAMILY</strong><br>'+(data.brideFamily||"Family details")+' · '+(data.brideAddress||"")+'<br><strong>GROOM FAMILY</strong><br>'+(data.groomFamily||"Family details")+' · '+(data.groomAddress||"")}
 else if(ev.name==="Final Invitation"){$("party").innerHTML='<div class="contact-side"><strong>BRIDE CONTACTS</strong><br>'+(data.brideContactName1||"Bride Contact 1")+' · '+(data.bridePhone||"Not provided")+'<br>'+(data.brideContactName2||"Bride Contact 2")+' · '+(data.bridePhone2||"Not provided")+'</div><div class="contact-side"><strong>GROOM CONTACTS</strong><br>'+(data.groomContactName1||"Groom Contact 1")+' · '+(data.groomPhone||"Not provided")+'<br>'+(data.groomContactName2||"Groom Contact 2")+' · '+(data.groomPhone2||"Not provided")+'</div>'}
 else{const key=ev.name.toLowerCase();const d={date:data[key+"Date"],venue:data[key+"Venue"],map:data[key+"Map"]};$("meta").innerHTML='<span><b>DATE & TIME</b>'+(d.date||"To be announced")+'</span><span><b>VENUE</b>'+(d.venue||"To be announced")+'</span>';$("party").textContent=ev.name+" celebration · "+(data[key+"Venue"]||"Venue details to follow")}
-const key=ev.name.toLowerCase();const map=(data[key+"Map"]||"").trim();const mapA=$("mapLink");if(["mehndi","nikkah","baraat","walima"].includes(key)&&/^https?:\/\//i.test(map)){mapA.href=map;mapA.hidden=false}else mapA.hidden=true;
+const key=ev.name.toLowerCase();const map=(data[key+"Map"]||"").trim();const mapA=$("mapLink");if(["mehndi","nikkah","baraat","walima"].includes(key)){if(/^https?:\/\//i.test(map)){mapA.href=map;mapA.textContent="⌖ OPEN "+ev.name.toUpperCase()+" LOCATION ↗";mapA.hidden=false}else{mapA.removeAttribute("href");mapA.textContent="⌖ "+ev.name.toUpperCase()+" LOCATION PIN NOT ADDED";mapA.hidden=false;mapA.setAttribute("aria-disabled","true")}}else{mapA.hidden=true;mapA.removeAttribute("aria-disabled")}
 const bw=phoneLink("bridePhone"),gw=phoneLink("groomPhone");$("brideWhats").hidden=!bw;$("groomWhats").hidden=!gw;if(bw)$("brideWhats").href=bw;if(gw)$("groomWhats").href=gw;
 $("progress").innerHTML=events.map((_,i)=>'<i class="'+(i<=index?"on":"")+'"></i>').join("");$("prev").style.visibility=index===0?"hidden":"visible";$("next").textContent=index===events.length-1?"REPLAY ↻":"NEXT EVENT →";
 }

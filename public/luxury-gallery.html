@@ -195,6 +195,21 @@
  .purchase-nav a,.purchase-nav button{font-size:14px!important;letter-spacing:.08em!important}
  .purchase-nav button.primary{padding:11px 9px!important}
 }
+
+/* Final compact package tiles: keep the gallery visually dominant on phones */
+@media(max-width:560px){
+ .packages{padding:16px 5% 22px!important}
+ .packages h2{font-size:25px!important;margin:5px 0!important}
+ .packages>p{font-size:10px!important;line-height:1.5!important}
+ .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:12px auto!important}
+ .package{padding:10px 9px!important;min-height:0!important}
+ .package:before{inset:3px!important}
+ .package small{font-size:7px!important;letter-spacing:.1em!important}
+ .package h3{font-size:15px!important;line-height:1.2!important;margin:5px 0!important}
+ .package .price{font-size:17px!important;padding:2px 6px!important}
+ .package p{font-size:8px!important;line-height:1.35!important;margin:6px 0!important}
+ .package button{font-size:8px!important;padding:8px 4px!important;margin-top:5px!important}
+}
 </style></head><body>
 <header class="head"><div class="logo">✦ Shadi Mubarak<small>THE ART OF INVITING</small></div><nav class="purchase-nav"><a href="#packages">PACKAGES & PRICES</a><a href="/track">TRACK ORDER ↗</a><button class="primary" type="button" id="top-order">ORDER NOW</button></nav></header>
 <section class="intro"><div class="eyebrow">THE SIGNATURE WEDDING FILM COLLECTION</div><h1>Choose your <em>forever.</em></h1><p>One complete wedding invitation film. Four celebrations, individual stages, family details, location links and your own music.</p></section>

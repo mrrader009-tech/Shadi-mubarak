@@ -125,6 +125,10 @@ load();
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
 }
 
+async function ensureReviews(env){await env.DB.prepare("CREATE TABLE IF NOT EXISTS customer_reviews (id TEXT PRIMARY KEY, order_number TEXT NOT NULL UNIQUE, customer_name TEXT NOT NULL, rating INTEGER NOT NULL, review_text TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))").run()}
+async function getReviews(env){if(!env.DB)return json({reviews:[]});try{await ensureReviews(env);const out=await env.DB.prepare("SELECT customer_name,rating,review_text,created_at FROM customer_reviews ORDER BY created_at DESC LIMIT 30").all();return json({reviews:out.results||[]})}catch{return json({reviews:[]})}}
+async function submitReview(req,env){if(!env.DB)return json({error:"Reviews are temporarily unavailable."},503);let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}const orderNumber=clean(d.orderNumber,50).toUpperCase(),phone=String(d.whatsapp||"").replace(/\\D/g,""),rating=Number(d.rating),review=clean(d.review,600);if(!orderNumber||phone.length<8||!Number.isInteger(rating)||rating<1||rating>5||review.length<8)return json({error:"Please enter a valid order number, WhatsApp number, 1–5 star rating and a short review."},400);const normalize=v=>{let n=String(v||"").replace(/\\D/g,"");if(n.startsWith("0"))n="92"+n.slice(1);return n};try{await ensureReviews(env);const order=await env.DB.prepare("SELECT order_number,customer_name,whatsapp,order_status FROM orders WHERE order_number=?").bind(orderNumber).first();if(!order)return json({error:"Order number not found."},404);if(normalize(order.whatsapp)!==normalize(phone))return json({error:"WhatsApp number does not match this order."},403);if(!["approved","in_progress","delivered"].includes(order.order_status))return json({error:"Reviews can be submitted after your invitation is approved."},409);await env.DB.prepare("INSERT INTO customer_reviews(id,order_number,customer_name,rating,review_text) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),orderNumber,clean(order.customer_name,100),rating,review).run();return json({ok:true,message:"Thank you! Your verified review is now published."},201)}catch(e){if(String(e?.message||e).includes("UNIQUE"))return json({error:"A review has already been submitted for this order."},409);return json({error:"Could not save your review. Please try again."},503)}}
+
 async function trackOrder(req,env){
  if(!env.DB)return json({error:"Order tracking is temporarily unavailable."},503);
  let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}
@@ -169,6 +173,8 @@ export default {async fetch(req,env){
  const url=new URL(req.url);
  if(url.pathname==="/"||url.pathname===""){return Response.redirect(new URL("/luxury-gallery",url),302)}
  if(url.pathname==="/api/health"&&req.method==="GET")return json({ok:true,service:"shadi-mubarak-api"});
+ if(url.pathname==="/api/reviews"&&req.method==="GET")return getReviews(env);
+ if(url.pathname==="/api/reviews"&&req.method==="POST")return submitReview(req,env);
  if(url.pathname==="/admin"&&req.method==="GET")return adminPage();
  if((url.pathname==="/luxury-gallery"||url.pathname==="/luxury-gallery/")&&env.ASSETS){const assetUrl=new URL("/luxury-gallery.html",url);return env.ASSETS.fetch(new Request(assetUrl,req));}
  if(url.pathname==="/track"&&req.method==="GET")return trackingPage();

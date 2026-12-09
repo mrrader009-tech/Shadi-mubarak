@@ -1,131 +1,33 @@
-/* Shadi Mubarak — tactile gold scratch reveal, live wedding countdown and closing dua */
+/* Shadi Mubarak — scratch reveal, live wedding countdown, Urdu/Arabic closing dua */
 (() => {
   "use strict";
-  const film = document.getElementById("film");
-  const party = document.getElementById("party");
-  if (!film || !party) return;
-
-  const style = document.createElement("style");
-  style.textContent = `
-    .royal-reveal{width:min(520px,100%);margin:18px auto 4px;padding:15px 14px 16px;border:1px solid #d8b879;background:linear-gradient(145deg,#241522eF,#120b12f2);box-shadow:0 12px 35px #0008,inset 0 0 0 4px #d8b87918;text-align:center}
-    .royal-reveal .rr-kicker{font:9px "DM Sans",sans-serif;letter-spacing:.28em;color:#e7c991}
-    .royal-reveal h3{font:clamp(21px,4vw,29px) "Cormorant Garamond",serif;color:#f7e8c9;font-weight:600;margin:7px 0}
-    .royal-reveal .rr-date{font:17px "Cormorant Garamond",serif;color:#e9cb91;margin:4px 0 10px}
-    .royal-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px auto 0;max-width:410px}
-    .royal-count span{display:block;padding:9px 3px 7px;border:1px solid #b88c52;background:linear-gradient(145deg,#18201c,#0d1110);box-shadow:inset 0 0 14px #d3b07818}
-    .royal-count b{display:block;font:clamp(21px,5vw,31px) "Cormorant Garamond",serif;color:#f1d49b;font-variant-numeric:tabular-nums}
-    .royal-count small{display:block;font:8px "DM Sans",sans-serif;letter-spacing:.12em;color:#c9b18b;margin-top:2px}
-    .royal-scratch{position:relative;width:min(390px,100%);height:66px;margin:12px auto 0;border:1px solid #f2d9a2;overflow:hidden;touch-action:none;border-radius:3px}
-    .royal-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-    .royal-reveal:not(.is-revealed) #royalRevealDate,.royal-reveal:not(.is-revealed) #royalCountdown{filter:blur(7px);opacity:.12;user-select:none}\n    .royal-reveal .rr-hint{font:9px "DM Sans",sans-serif;letter-spacing:.12em;color:#d4c2a6;margin:7px 0 0}
-    .royal-reveal.is-revealed .royal-scratch{display:none}
-    .royal-dua{margin:20px auto 5px;padding:17px 15px;max-width:560px;border:1px solid #d7b879;background:linear-gradient(145deg,#241522d9,#100910eF);box-shadow:inset 0 0 0 4px #d8b87918,0 10px 28px #0007;text-align:center}
-    .royal-dua .dua-ornament{color:#e6c58b;font-size:22px;letter-spacing:.4em}
-    .royal-dua h3{font:italic 25px "Cormorant Garamond",serif;color:#f3d9a6;margin:5px 0 8px}
-    .royal-dua p{font:clamp(17px,2.6vw,21px)/1.6 "Cormorant Garamond",serif;color:#fff0d8;margin:0 auto;max-width:490px}
-    .royal-dua small{display:block;color:#d9bd8c;font:9px "DM Sans",sans-serif;letter-spacing:.2em;margin-top:9px}
-    @media(max-width:560px){.royal-reveal{padding:12px 9px}.royal-count{gap:5px}.royal-count span{padding:8px 2px}.royal-count small{font-size:7px}.royal-dua{padding:14px 10px}}
-  `;
+  const film=document.getElementById("film"), party=document.getElementById("party");
+  if(!film||!party)return;
+  const style=document.createElement("style");
+  style.textContent=".royal-reveal{width:min(520px,100%);margin:18px auto;padding:18px 14px;border:1px solid #d8b879;background:linear-gradient(145deg,#241522f2,#120b12f7);box-shadow:0 12px 35px #0008,inset 0 0 0 4px #d8b87918;text-align:center;position:relative;z-index:2}.royal-reveal .rr-kicker{font:9px 'DM Sans',sans-serif;letter-spacing:.25em;color:#e7c991}.royal-reveal h3{font:clamp(22px,4vw,30px) 'Cormorant Garamond',serif;color:#f7e8c9;margin:8px 0}.royal-scratch{position:relative;width:min(390px,100%);height:72px;margin:12px auto 8px;border:1px solid #f2d9a2;overflow:hidden;touch-action:none;border-radius:4px}.royal-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.royal-reveal .rr-hint{font:10px 'DM Sans',sans-serif;color:#e4d1ad;margin:8px 0 12px}.royal-reveal .rr-date{font:clamp(19px,4vw,24px) 'Cormorant Garamond',serif;color:#f3d49b;margin:12px 0 5px}.royal-reveal .rr-time{font:15px 'DM Sans',sans-serif;color:#fff0d8;margin:0 0 12px}.royal-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px auto 0;max-width:410px}.royal-count span{display:block;padding:10px 3px 8px;border:1px solid #b88c52;background:linear-gradient(145deg,#18201c,#0d1110)}.royal-count b{display:block;font:clamp(22px,5vw,32px) 'Cormorant Garamond',serif;color:#f1d49b;font-variant-numeric:tabular-nums}.royal-count small{display:block;font:8px 'DM Sans',sans-serif;letter-spacing:.12em;color:#c9b18b;margin-top:3px}.royal-reveal:not(.is-revealed) .rr-result{display:none}.royal-reveal.is-revealed .royal-scratch,.royal-reveal.is-revealed .rr-hint{display:none}.royal-dua{margin:20px auto 8px;padding:19px 15px;max-width:560px;border:1px solid #d7b879;background:linear-gradient(145deg,#241522ed,#100910f5);box-shadow:inset 0 0 0 4px #d8b87918,0 10px 28px #0007;text-align:center}.royal-dua .dua-ornament{color:#e6c58b;font-size:22px;letter-spacing:.4em}.royal-dua h3{font:italic 25px 'Cormorant Garamond',serif;color:#f3d9a6;margin:7px 0 12px}.royal-dua .dua-ar{font:clamp(22px,5vw,29px)/1.9 serif;color:#ffe9bd;direction:rtl;margin:8px auto}.royal-dua p{font:clamp(17px,2.7vw,21px)/1.8 'Cormorant Garamond',serif;color:#fff0d8;margin:8px auto;max-width:490px}.royal-dua small{display:block;color:#d9bd8c;font:9px 'DM Sans',sans-serif;letter-spacing:.16em;margin-top:12px}@media(max-width:560px){.royal-reveal{padding:14px 9px}.royal-count{gap:5px}.royal-count span{padding:8px 2px}.royal-count small{font-size:7px}.royal-dua{padding:15px 10px}}";
   document.head.appendChild(style);
-
-  let countdownTimer = null;
-  const parseWeddingDate = () => {
-    const keys = ["mehndiDate","nikkahDate","baraatDate","walimaDate"];
-    const dates = keys.map(id => {
-      const el = document.getElementById(id);
-      const raw = (el && el.value || "").trim();
-      if (!raw) return null;
-      // datetime-local values are local-time ISO strings; support them explicitly.
-      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) {
-        const d = new Date(raw);
-        return Number.isNaN(d.getTime()) ? null : d;
-      }
-      // Backward compatibility for older human-readable date values.
-      const normalized = raw.replace(/[·•]/g, " ").replace(/\s+/g, " ").trim();
-      const d = new Date(normalized);
-      return Number.isNaN(d.getTime()) ? null : d;
-    }).filter(Boolean).sort((a,b) => a-b);
-    return dates.find(d => d.getTime() > Date.now()) || dates[0] || null;
-  };
-  const formatDate = d => d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
-
-  function buildScratchCard() {
-    const target = parseWeddingDate();
-    const card = document.createElement("section");
-    card.className = "royal-reveal";
-    card.id = "royalRevealCard";
-    const dateText = target ? formatDate(target) : "Your special day";
-    card.innerHTML = `
-      <div class="rr-kicker">A LITTLE GOLDEN SURPRISE</div>
-      <h3>Our Forever Begins</h3>
-      <div class="rr-date" id="royalRevealDate">${dateText}</div>
-      <div class="royal-count" id="royalCountdown" aria-live="polite">
-        <span><b>--</b><small>DAYS</small></span><span><b>--</b><small>HOURS</small></span><span><b>--</b><small>MINUTES</small></span><span><b>--</b><small>SECONDS</small></span>
-      </div>
-      <div class="royal-scratch" id="royalScratch"><canvas id="royalScratchCanvas" width="780" height="132" aria-label="Scratch the gold card to reveal the wedding countdown"></canvas></div>
-      <p class="rr-hint" id="royalScratchHint">Gently scratch the gold card with your finger to reveal the countdown</p>`;
-    party.insertAdjacentElement("afterend", card);
-    const canvas = card.querySelector("canvas");
-    const ctx = canvas.getContext("2d", {willReadFrequently:true});
-    const grad = ctx.createLinearGradient(0,0,780,132);
-    grad.addColorStop(0,"#8c642e"); grad.addColorStop(.22,"#f5dfa8"); grad.addColorStop(.48,"#bd914e"); grad.addColorStop(.72,"#f8e8bd"); grad.addColorStop(1,"#8a602c");
-    ctx.fillStyle = grad; ctx.fillRect(0,0,780,132);
-    ctx.strokeStyle = "#fff0c9"; ctx.lineWidth = 3; ctx.strokeRect(9,9,762,114);
-    ctx.fillStyle = "#392719"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "600 29px Georgia"; ctx.fillText("✦  SCRATCH TO REVEAL  ✦",390,65);
-    let drawing = false, scratched = false;
-    const scratch = e => {
-      if (!drawing || scratched) return;
-      const r = canvas.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width*canvas.width;
-      const y = (e.clientY-r.top)/r.height*canvas.height;
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath(); ctx.arc(x,y,34,0,Math.PI*2); ctx.fill();
-    };
-    const reveal = () => {
-      if (scratched) return;
-      const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
-      let clear = 0, samples = 0;
-      for(let i=3;i<pixels.length;i+=32){samples++;if(pixels[i]<30)clear++;}
-      if(clear/samples > .34){
-        scratched = true; card.classList.add("is-revealed");
-        const hint = card.querySelector("#royalScratchHint");
-        if(hint) hint.textContent = "With love, we cannot wait to celebrate with you ✦";
-      }
-    };
-    canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture?.(e.pointerId);scratch(e)});
-    canvas.addEventListener("pointermove",e=>{scratch(e);if(drawing)reveal()});
-    ["pointerup","pointercancel","pointerleave"].forEach(type=>canvas.addEventListener(type,()=>{drawing=false;reveal()}));
-
-    const boxes = [...card.querySelectorAll(".royal-count b")];
-    const update = () => {
-      const d = parseWeddingDate();
-      if(!d){boxes.forEach(b=>b.textContent="--");return}
-      const ms = d.getTime()-Date.now();
-      if(ms<=0){boxes[0].textContent="00";boxes[1].textContent="00";boxes[2].textContent="00";boxes[3].textContent="00";return}
-      const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),minutes=Math.floor(ms%3600000/60000),seconds=Math.floor(ms%60000/1000);
-      [days,hours,minutes,seconds].forEach((v,i)=>boxes[i].textContent=String(v).padStart(2,"0"));
-    };
-    update(); if(countdownTimer)clearInterval(countdownTimer); countdownTimer=setInterval(update,1000);
+  let timer=null;
+  const ids=["mehndiDate","nikkahDate","baraatDate","walimaDate"];
+  const names={mehndiDate:"MEHNDI",nikkahDate:"NIKKAH",baraatDate:"BARAAT",walimaDate:"WALIMA"};
+  function getEvents(){return ids.map(id=>{const el=document.getElementById(id),raw=(el&&el.value||"").trim();if(!raw)return null;const date=new Date(raw);return Number.isNaN(date.getTime())?null:{id,date};}).filter(Boolean).sort((a,b)=>a.date-b.date);}
+  function getTarget(){const events=getEvents();return events.find(e=>e.date>Date.now())||events[events.length-1]||null;}
+  const dateFmt=d=>d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const timeFmt=d=>d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  function buildCard(){
+    const card=document.createElement("section");card.id="royalRevealCard";card.className="royal-reveal";
+    card.innerHTML='<div class="rr-kicker">A LITTLE GOLDEN SURPRISE</div><h3>Scratch to Reveal Your Wedding Day</h3><div class="royal-scratch"><canvas width="780" height="144" aria-label="Scratch to reveal wedding date and countdown"></canvas></div><p class="rr-hint">✦ Scratch here to reveal the wedding date & time ✦</p><div class="rr-result"><div class="rr-kicker" id="royalEventName">YOUR SPECIAL DAY</div><div class="rr-date" id="royalRevealDate">Wedding date</div><div class="rr-time" id="royalRevealTime">Wedding time</div><div class="rr-kicker">COUNTDOWN TO FOREVER</div><div class="royal-count"><span><b>--</b><small>DAYS</small></span><span><b>--</b><small>HOURS</small></span><span><b>--</b><small>MINUTES</small></span><span><b>--</b><small>SECONDS</small></span></div></div>';
+    party.insertAdjacentElement("beforebegin",card);
+    const canvas=card.querySelector("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true}),g=ctx.createLinearGradient(0,0,780,144);
+    g.addColorStop(0,"#8c642e");g.addColorStop(.22,"#f5dfa8");g.addColorStop(.48,"#bd914e");g.addColorStop(.72,"#f8e8bd");g.addColorStop(1,"#8a602c");
+    ctx.fillStyle=g;ctx.fillRect(0,0,780,144);ctx.strokeStyle="#fff0c9";ctx.lineWidth=3;ctx.strokeRect(9,9,762,126);ctx.fillStyle="#392719";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="600 29px Georgia";ctx.fillText("✦  SCRATCH TO REVEAL  ✦",390,72);
+    let drawing=false,revealed=false;
+    const erase=e=>{if(!drawing||revealed)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*canvas.width,y=(e.clientY-r.top)/r.height*canvas.height;ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(x,y,36,0,Math.PI*2);ctx.fill();};
+    const check=()=>{if(revealed)return;const px=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,n=0;for(let i=3;i<px.length;i+=32){n++;if(px[i]<30)clear++;}if(clear/n>.28){revealed=true;card.classList.add("is-revealed");}};
+    canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture?.(e.pointerId);erase(e);});canvas.addEventListener("pointermove",e=>{erase(e);if(drawing)check();});["pointerup","pointercancel","pointerleave"].forEach(t=>canvas.addEventListener(t,()=>{drawing=false;check();}));
+    const boxes=[...card.querySelectorAll(".royal-count b")];
+    function update(){const target=getTarget();if(!target){card.querySelector("#royalEventName").textContent="WEDDING DATE NOT ADDED";card.querySelector("#royalRevealDate").textContent="Please add wedding date";card.querySelector("#royalRevealTime").textContent="";boxes.forEach(b=>b.textContent="--");return;}card.querySelector("#royalEventName").textContent=names[target.id]||"YOUR SPECIAL DAY";card.querySelector("#royalRevealDate").textContent=dateFmt(target.date);card.querySelector("#royalRevealTime").textContent=timeFmt(target.date);const ms=target.date.getTime()-Date.now();if(ms<=0){boxes.forEach(b=>b.textContent="00");return;}const v=[Math.floor(ms/86400000),Math.floor(ms%86400000/3600000),Math.floor(ms%3600000/60000),Math.floor(ms%60000/1000)];v.forEach((n,i)=>boxes[i].textContent=String(n).padStart(2,"0"));}
+    update();if(timer)clearInterval(timer);timer=setInterval(update,1000);ids.forEach(id=>document.getElementById(id)?.addEventListener("change",update));
   }
-
-  function syncRoyalDetails() {
-    const scene = film.dataset.scene || "";
-    if (scene === "welcome" && !document.getElementById("royalRevealCard")) buildScratchCard();
-    if (scene !== "welcome") {
-      document.getElementById("royalRevealCard")?.remove();
-      if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
-    }
-    if (scene === "final-invitation" && !document.getElementById("royalClosingDua")) {
-      const dua = document.createElement("section");
-      dua.className = "royal-dua"; dua.id = "royalClosingDua";
-      dua.innerHTML = '<div class="dua-ornament">✦ ❧ ✦</div><h3>A Beautiful Dua for the Couple</h3><p>May Allah bless this new journey with endless love, mercy, peace and barakah. May He keep your hearts united in goodness and fill your home with happiness. Ameen.</p><small>WITH PRAYERS &amp; LOVE · آمین</small>';
-      party.appendChild(dua);
-    } else if (scene !== "final-invitation") document.getElementById("royalClosingDua")?.remove();
-  }
-
-  const observer = new MutationObserver(syncRoyalDetails);
-  observer.observe(film,{attributes:true,attributeFilter:["data-scene"]});
-  observer.observe(party,{childList:true,subtree:true});
-  syncRoyalDetails();
+  function sync(){const scene=film.dataset.scene||"";if(scene==="welcome"&&!document.getElementById("royalRevealCard"))buildCard();if(scene!=="welcome"){document.getElementById("royalRevealCard")?.remove();if(timer){clearInterval(timer);timer=null;}}if(scene==="final-invitation"&&!document.getElementById("royalClosingDua")){const dua=document.createElement("section");dua.id="royalClosingDua";dua.className="royal-dua";dua.innerHTML='<div class="dua-ornament">✦ ❧ ✦</div><h3>A Beautiful Dua for the Couple</h3><div class="dua-ar" lang="ar">اللَّهُمَّ بَارِكْ لَهُمَا وَبَارِكْ عَلَيْهِمَا وَاجْمَعْ بَيْنَهُمَا فِي خَيْرٍ</div><p dir="rtl" lang="ur">اللہ تعالیٰ اس نئے سفر کو محبت، رحمت، سکون اور برکت سے بھر دے۔ دونوں کے دلوں میں ہمیشہ محبت قائم رکھے۔ آمین۔</p><p>Allah Ta’ala in dono ki zindagi ko mohabbat, rehmat aur barkat se bhar de. Ameen.</p><small>WITH PRAYERS &amp; LOVE · آمین</small>';party.appendChild(dua);}else if(scene!=="final-invitation")document.getElementById("royalClosingDua")?.remove();}
+  const observer=new MutationObserver(sync);observer.observe(film,{attributes:true,attributeFilter:["data-scene"]});observer.observe(party,{childList:true,subtree:true});sync();
 })();

@@ -84,7 +84,7 @@ async function adminApi(req,env,url){
   if(!statuses.has(status)||!["unverified","verified","refunded"].includes(pay))return json({error:"Invalid status."},400);
   if(status==="approved"&&pay!=="verified")return json({error:"Verify payment before publishing."},409);
   try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN email_sent_at TEXT").run()}catch{}
-  const row=await env.DB.prepare("SELECT id,invite_slug,email,whatsapp,customer_name,order_number,email_sent_at,payment_status,order_status FROM orders WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Order not found."},404);
+  const row=await env.DB.prepare("SELECT id,invite_slug,edit_token_hash,email,whatsapp,customer_name,order_number,email_sent_at,payment_status,order_status FROM orders WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Order not found."},404);
   if(pay==="refunded"||status==="rejected"){
    await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=?,invite_slug=NULL,admin_notes=?,updated_at=datetime('now') WHERE id=?").bind(status,pay,clean(d.adminNotes,1000)||null,m[1]).run();
    const event=pay==="refunded"?"refunded":"rejected";

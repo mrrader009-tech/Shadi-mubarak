@@ -35,7 +35,13 @@
       const el = document.getElementById(id);
       const raw = (el && el.value || "").trim();
       if (!raw) return null;
-      const normalized = raw.replace(/[·•]/g, " ").replace(/\s+/g, " ");
+      // datetime-local values are local-time ISO strings; support them explicitly.
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) {
+        const d = new Date(raw);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      // Backward compatibility for older human-readable date values.
+      const normalized = raw.replace(/[·•]/g, " ").replace(/\s+/g, " ").trim();
       const d = new Date(normalized);
       return Number.isNaN(d.getTime()) ? null : d;
     }).filter(Boolean).sort((a,b) => a-b);

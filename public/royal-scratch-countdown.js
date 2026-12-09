@@ -19,14 +19,37 @@
     .royal-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
     .royal-reveal:not(.is-revealed) #royalRevealDate,.royal-reveal:not(.is-revealed) #royalCountdown{filter:blur(7px);opacity:.12;user-select:none}\n    .royal-reveal .rr-hint{font:9px "DM Sans",sans-serif;letter-spacing:.12em;color:#d4c2a6;margin:7px 0 0}
     .royal-reveal.is-revealed .royal-scratch{display:none}
-    .royal-dua{margin:20px auto 5px;padding:17px 15px;max-width:560px;border:1px solid #d7b879;background:linear-gradient(145deg,#241522d9,#100910eF);box-shadow:inset 0 0 0 4px #d8b87918,0 10px 28px #0007;text-align:center}
+    .royal-dua{position:relative;z-index:8;display:block;clear:both;width:calc(100% - 28px);max-width:560px;box-sizing:border-box;margin:18px auto 82px;padding:18px 14px 22px;border:1px solid #d7b879;background:linear-gradient(145deg,#241522f5,#100910f7);box-shadow:inset 0 0 0 4px #d8b87918,0 10px 28px #0007;text-align:center;overflow:visible}
     .royal-dua .dua-ornament{color:#e6c58b;font-size:22px;letter-spacing:.4em}
-    .royal-dua h3{font:italic 25px "Cormorant Garamond",serif;color:#f3d9a6;margin:5px 0 8px}
-    .royal-dua p{font:clamp(17px,2.6vw,21px)/1.6 "Cormorant Garamond",serif;color:#fff0d8;margin:0 auto;max-width:490px}
-    .royal-dua small{display:block;color:#d9bd8c;font:9px "DM Sans",sans-serif;letter-spacing:.2em;margin-top:9px}
-    @media(max-width:560px){.royal-reveal{padding:12px 9px}.royal-count{gap:5px}.royal-count span{padding:8px 2px}.royal-count small{font-size:7px}.royal-dua{padding:14px 10px}}
+    .royal-dua h3{font:italic 23px/1.25 "Cormorant Garamond",serif;color:#f3d9a6;margin:7px 0 12px}
+    .royal-dua .dua-ar{display:block;direction:rtl;unicode-bidi:plaintext;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(23px,6vw,30px);line-height:2.05;color:#ffe9bd;margin:8px auto 14px;overflow-wrap:anywhere}
+    .royal-dua .dua-ur{display:block;direction:rtl;unicode-bidi:plaintext;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(19px,5vw,23px);line-height:2.15;color:#fff0d8;margin:10px auto;overflow-wrap:anywhere}
+    .royal-dua p{font:clamp(16px,4.3vw,19px)/1.65 "Cormorant Garamond",serif;color:#fff0d8;margin:10px auto;max-width:490px}
+    .royal-dua small{display:block;color:#d9bd8c;font:9px "DM Sans",sans-serif;letter-spacing:.16em;margin-top:12px}
+    @media(max-width:560px){.royal-reveal{padding:12px 9px}.royal-count{gap:5px}.royal-count span{padding:8px 2px}.royal-count small{font-size:7px}.royal-dua{width:calc(100% - 24px);margin:14px auto 92px;padding:16px 12px 24px}.royal-dua h3{font-size:22px}.royal-dua .dua-ar{font-size:24px;line-height:2.15}.royal-dua .dua-ur{font-size:21px;line-height:2.2}}
   `;
   document.head.appendChild(style);
+
+  // Keep long invitation scenes scrollable on small phones; bottom scene controls
+  // must not cover the scratch card, family details, or the closing dua.
+  const mobileLayout = document.createElement("style");
+  mobileLayout.textContent = `
+    .film.show .filmback{display:block;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;height:100%;min-height:100%;padding:68px 12px calc(118px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .film.show .copy{box-sizing:border-box;width:min(760px,100%);margin:0 auto;padding:clamp(14px,3vw,28px);min-height:0}
+    .film.show .controls{position:fixed;bottom:env(safe-area-inset-bottom);z-index:30;padding:10px 4%;background:linear-gradient(transparent,#090509f5 35%)}
+    .film.show .royal-reveal{margin-top:12px;margin-bottom:16px}
+    .film.show .royal-dua{margin-top:14px;margin-bottom:26px;scroll-margin-bottom:24px}
+    @media(max-width:560px){
+      .film.show .filmback{padding-top:62px;padding-bottom:calc(135px + env(safe-area-inset-bottom))}
+      .film.show .copy{padding:14px 12px}
+      .film.show .copy h2{font-size:clamp(40px,11vw,64px);margin:13px 0}
+      .film.show .copy p{font-size:18px;line-height:1.5}
+      .film.show .meta{margin:12px auto}
+      .film.show .royal-reveal{margin:10px auto 14px;padding:14px 9px}
+      .film.show .royal-dua{width:100%;margin:12px auto 24px;padding:16px 12px 22px}
+    }
+  `;
+  document.head.appendChild(mobileLayout);
 
   let countdownTimer = null;
   const parseWeddingDate = () => {
@@ -119,8 +142,9 @@
     if (scene === "final-invitation" && !document.getElementById("royalClosingDua")) {
       const dua = document.createElement("section");
       dua.className = "royal-dua"; dua.id = "royalClosingDua";
-      dua.innerHTML = '<div class="dua-ornament">✦ ❧ ✦</div><h3>A Beautiful Dua for the Couple</h3><p>May Allah bless this new journey with endless love, mercy, peace and barakah. May He keep your hearts united in goodness and fill your home with happiness. Ameen.</p><small>WITH PRAYERS &amp; LOVE · آمین</small>';
-      party.appendChild(dua);
+      dua.innerHTML = '<div class="dua-ornament">✦ ❧ ✦</div><h3>A Beautiful Dua for the Couple</h3><div class="dua-ar" lang="ar">اللَّهُمَّ بَارِكْ لَهُمَا وَبَارِكْ عَلَيْهِمَا وَاجْمَعْ بَيْنَهُمَا فِي خَيْرٍ</div><div class="dua-ur" lang="ur" dir="rtl">اللہ تعالیٰ اس نئے سفر کو محبت، رحمت، سکون اور برکت سے بھر دے۔ دونوں کے دلوں میں ہمیشہ محبت قائم رکھے۔ آمین۔</div><p>Allah Ta’ala in dono ki zindagi ko mohabbat, rehmat aur barkat se bhar de. Ameen.</p><small>WITH PRAYERS &amp; LOVE · آمین</small>';
+      const replay=party.querySelector("#replay, .replay, button[onclick*=" + "'replay'" + "]");
+      if(replay && replay.parentElement===party) party.insertBefore(dua,replay); else party.appendChild(dua);
     } else if (scene !== "final-invitation") document.getElementById("royalClosingDua")?.remove();
   }
 

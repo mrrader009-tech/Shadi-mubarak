@@ -17,7 +17,7 @@
     .royal-count small{display:block;font:8px "DM Sans",sans-serif;letter-spacing:.12em;color:#c9b18b;margin-top:2px}
     .royal-scratch{position:relative;width:min(390px,100%);height:66px;margin:12px auto 0;border:1px solid #f2d9a2;overflow:hidden;touch-action:none;border-radius:3px}
     .royal-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-    .royal-reveal .rr-hint{font:9px "DM Sans",sans-serif;letter-spacing:.12em;color:#d4c2a6;margin:7px 0 0}
+    .royal-reveal:not(.is-revealed) #royalRevealDate,.royal-reveal:not(.is-revealed) #royalCountdown{filter:blur(7px);opacity:.12;user-select:none}\n    .royal-reveal .rr-hint{font:9px "DM Sans",sans-serif;letter-spacing:.12em;color:#d4c2a6;margin:7px 0 0}
     .royal-reveal.is-revealed .royal-scratch{display:none}
     .royal-dua{margin:20px auto 5px;padding:17px 15px;max-width:560px;border:1px solid #d7b879;background:linear-gradient(145deg,#241522d9,#100910eF);box-shadow:inset 0 0 0 4px #d8b87918,0 10px 28px #0007;text-align:center}
     .royal-dua .dua-ornament{color:#e6c58b;font-size:22px;letter-spacing:.4em}

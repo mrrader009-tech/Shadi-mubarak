@@ -5,6 +5,10 @@ const statuses=new Set(["payment_review","approved","in_progress","delivered","r
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function authorized(req,env){const h=req.headers.get("authorization")||"",expected=env.ADMIN_TOKEN||"";if(!expected||!h.startsWith("Bearer "))return false;const a=h.slice(7);if(a.length!==expected.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^expected.charCodeAt(i);return d===0;}
 function validMapUrl(v){if(!v)return null;try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)&&["maps.app.goo.gl","google.com","www.google.com"].some(h=>u.hostname===h||u.hostname.endsWith("."+h))?u.href:null}catch{return null}}
+
+async function hashEditToken(token){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(token)));return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function validClientEdit(env,slug,token){if(!env.DB||!slug||!token||token.length<40)return null;try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN edit_token_hash TEXT").run()}catch{}const row=await env.DB.prepare("SELECT id,invite_slug,payment_status,order_status,edit_token_hash FROM orders WHERE invite_slug=?").bind(slug).first();if(!row||row.payment_status!=="verified"||row.order_status!=="approved"||!row.edit_token_hash)return null;return await hashEditToken(token)===row.edit_token_hash?row:null}
+async function saveClientMusic(req,env,slug){const token=new URL(req.url).searchParams.get("token")||"";const row=await validClientEdit(env,slug,token);if(!row)return json({error:"Private edit link invalid or expired."},403);let d;try{d=await req.json()}catch{return json({error:"Invalid request."},400)}const music=d.music;if(!music||typeof music.data!=="string"||music.data.length>1200000||!/^[A-Za-z0-9+/=]+$/.test(music.data)||!/^audio\/[a-z0-9.+-]+$/i.test(music.type||""))return json({error:"Choose a valid audio file under 900 KB."},400);const current=await inviteData(env,slug);if(!current)return json({error:"Invitation not found."},404);const saved=current.invitation_data||{};saved.music={name:clean(music.name,120),type:clean(music.type,80),data:music.data};await env.DB.prepare("UPDATE orders SET invitation_data=?,updated_at=datetime('now') WHERE id=?").bind(JSON.stringify(saved),row.id).run();return json({ok:true})}
 async function ensureNotificationLog(env){
  try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS notification_log (order_number TEXT NOT NULL,event_key TEXT NOT NULL,channel TEXT NOT NULL,sent_at TEXT DEFAULT (datetime('now')),PRIMARY KEY(order_number,event_key,channel))").run()}catch{}
 }
@@ -89,7 +93,9 @@ async function adminApi(req,env,url){
    return json({ok:true,locked:true,notifications});
   }
   const slug=status==="approved"?(row.invite_slug||crypto.randomUUID().replace(/-/g,"").slice(0,20)):null;
-  await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=?,invite_slug=?,admin_notes=?,updated_at=datetime('now') WHERE id=?").bind(status,pay,slug,clean(d.adminNotes,1000)||null,m[1]).run();
+  let editToken=null,editHash=row.edit_token_hash||null;if(status==="approved"&&!editHash){editToken=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");editHash=await hashEditToken(editToken)}
+  try{await env.DB.prepare("ALTER TABLE orders ADD COLUMN edit_token_hash TEXT").run()}catch{}
+  await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=?,invite_slug=?,edit_token_hash=COALESCE(edit_token_hash,?),admin_notes=?,updated_at=datetime('now') WHERE id=?").bind(status,pay,slug,editHash,clean(d.adminNotes,1000)||null,m[1]).run();
   const inviteUrl=slug?"https://hybrid-luxury-template-gallery-shadi-mubarak.mrrader009.workers.dev/invite/"+encodeURIComponent(slug):null;
   let event=null,detail="";
   if(pay==="verified"&&row.payment_status!=="verified"){event="payment_verified";detail="Your payment has been verified. We can now proceed with your invitation."}
@@ -100,7 +106,7 @@ async function adminApi(req,env,url){
   else if(status==="delivered"&&row.order_status!=="delivered"){event="delivered";detail="Your order has been marked complete."}
   const notifications=event?await notifyCustomer(env,{...row},""+event,detail,inviteUrl):null;
   if(event==="approved"&&row.email&&env.RESEND_API_KEY&&env.RESEND_FROM){try{await env.DB.prepare("UPDATE orders SET email_sent_at=datetime('now') WHERE id=?").bind(m[1]).run()}catch{}}
-  return json({ok:true,inviteUrl,notifications});
+  const editUrl=slug&&editToken?"https://hybrid-luxury-template-gallery-shadi-mubarak.mrrader009.workers.dev/luxury-gallery?order="+encodeURIComponent(slug)+"&edit="+encodeURIComponent(editToken):null;return json({ok:true,inviteUrl,editUrl,notifications});
  }
  return json({error:"Not found."},404);
 }
@@ -182,9 +188,10 @@ export default {async fetch(req,env){
  if(url.pathname==="/track"&&req.method==="GET")return trackingPage();
  if(url.pathname==="/api/track"&&req.method==="POST")return trackOrder(req,env);
  if(url.pathname==="/api/orders"&&req.method==="POST")return createOrder(req,env);
+ const musicEdit=url.pathname.match(/^\/api\/client\/invites\/([A-Za-z0-9]+)\/music$/);if(musicEdit&&req.method==="POST")return saveClientMusic(req,env,musicEdit[1]);
  if(url.pathname.startsWith("/api/admin/"))return adminApi(req,env,url);
  const im=url.pathname.match(/^\/api\/invites\/([A-Za-z0-9]+)$/);
- if(im&&req.method==="GET"){const row=await inviteData(env,im[1]);if(!row||row.payment_status!=="verified"||row.order_status!=="approved")return json({locked:true,message:"This invitation is not published yet."},423);return json({ok:true,invitation:row})}
+ if(im&&req.method==="GET"){const row=await inviteData(env,im[1]);if(!row||row.payment_status!=="verified"||row.order_status!=="approved")return json({locked:true,message:"This invitation is not published yet."},423);const token=url.searchParams.get("edit")||"";const owner=token?await validClientEdit(env,im[1],token):null;return json({ok:true,invitation:row,owner:!!owner})}
  const pm=url.pathname.match(/^\/invite\/([A-Za-z0-9]+)$/);
  if(pm&&req.method==="GET"){const row=await inviteData(env,pm[1]);if(!row||row.payment_status!=="verified"||row.order_status!=="approved")return new Response("<!doctype html><title>Invitation locked</title><meta name='viewport' content='width=device-width,initial-scale=1'><body style='font:16px Arial;background:#f5eadb;color:#321426;display:grid;place-items:center;min-height:90vh;text-align:center'><main><h1>Invitation not published yet</h1><p>Please contact the host for details.</p></main></body>",{status:404,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});return Response.redirect(new URL("/luxury-gallery?order="+encodeURIComponent(pm[1]),req.url),302)}
  if(env.ASSETS)return env.ASSETS.fetch(req);

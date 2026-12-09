@@ -30,6 +30,27 @@
   `;
   document.head.appendChild(style);
 
+  // Keep long invitation scenes scrollable on small phones; bottom scene controls
+  // must not cover the scratch card, family details, or the closing dua.
+  const mobileLayout = document.createElement("style");
+  mobileLayout.textContent = `
+    .film.show .filmback{display:block;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;height:100%;min-height:100%;padding:68px 12px calc(118px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .film.show .copy{box-sizing:border-box;width:min(760px,100%);margin:0 auto;padding:clamp(14px,3vw,28px);min-height:0}
+    .film.show .controls{position:fixed;bottom:env(safe-area-inset-bottom);z-index:30;padding:10px 4%;background:linear-gradient(transparent,#090509f5 35%)}
+    .film.show .royal-reveal{margin-top:12px;margin-bottom:16px}
+    .film.show .royal-dua{margin-top:14px;margin-bottom:26px;scroll-margin-bottom:24px}
+    @media(max-width:560px){
+      .film.show .filmback{padding-top:62px;padding-bottom:calc(135px + env(safe-area-inset-bottom))}
+      .film.show .copy{padding:14px 12px}
+      .film.show .copy h2{font-size:clamp(40px,11vw,64px);margin:13px 0}
+      .film.show .copy p{font-size:18px;line-height:1.5}
+      .film.show .meta{margin:12px auto}
+      .film.show .royal-reveal{margin:10px auto 14px;padding:14px 9px}
+      .film.show .royal-dua{width:100%;margin:12px auto 24px;padding:16px 12px 22px}
+    }
+  `;
+  document.head.appendChild(mobileLayout);
+
   let countdownTimer = null;
   const parseWeddingDate = () => {
     const keys = ["mehndiDate","nikkahDate","baraatDate","walimaDate"];

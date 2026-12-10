@@ -54,9 +54,10 @@
   let countdownTimer = null;
   const parseWeddingDate = () => {
     const keys = ["mehndiDate","nikkahDate","baraatDate","walimaDate"];
+    const sharedDates = window.smInvitationDates || {};
     const dates = keys.map(id => {
       const el = document.getElementById(id);
-      const raw = (el && el.value || "").trim();
+      const raw = String(sharedDates[id] || (el && el.value) || "").trim();
       if (!raw) return null;
       // datetime-local values are local-time ISO strings; support them explicitly.
       if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) {

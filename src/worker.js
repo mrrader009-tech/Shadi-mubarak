@@ -85,7 +85,7 @@ async function adminApi(req,env,url){
   if(!row.invite_slug||row.payment_status!=="verified"||row.order_status!=="approved")return json({error:"Approve and verify this invitation before creating a client edit link."},409);
   const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
   await env.DB.prepare("UPDATE orders SET edit_token_hash=?,updated_at=datetime('now') WHERE id=?").bind(await hashEditToken(token),linkMatch[1]).run();
-  const editUrl="https://hybrid-luxury-template-gallery-shadi-mubarak.mrrader009.workers.dev/luxury-gallery?order="+encodeURIComponent(row.invite_slug)+"&edit="+encodeURIComponent(token);
+  const editUrl="https://shadi-mubarak.mrrader009.workers.dev/luxury-gallery?order="+encodeURIComponent(row.invite_slug)+"&edit="+encodeURIComponent(token);
   return json({ok:true,editUrl});
  }
  const m=url.pathname.match(/^\/api\/admin\/orders\/([A-Za-z0-9-]+)$/);

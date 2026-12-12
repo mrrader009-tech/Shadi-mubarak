@@ -194,7 +194,7 @@
   }
 
   const observer = new MutationObserver(syncRoyalDetails);
-  observer.observe(film,{attributes:true,attributeFilter:["data-scene"]});
+  observer.observe(film,{attributes:true,attributeFilter:["data-scene","data-skin"]});
   observer.observe(party,{childList:true,subtree:true});
   syncRoyalDetails();
 })();

@@ -190,7 +190,7 @@ function invitePage(row){
 }
 export default {async fetch(req,env){
  const url=new URL(req.url);
- if(url.pathname==="/"||url.pathname===""){return Response.redirect(new URL("/luxury-gallery",url),302)}
+ if(url.pathname==="/"||url.pathname===""){if(env.ASSETS){const assetUrl=new URL("/luxury-gallery.html",url);return env.ASSETS.fetch(new Request(assetUrl,req));}return new Response("Gallery is unavailable.",{status:503});}
  if(url.pathname==="/api/health"&&req.method==="GET")return json({ok:true,service:"shadi-mubarak-api"});
  if(url.pathname==="/api/reviews"&&req.method==="GET")return getReviews(env);
  if(url.pathname==="/api/reviews"&&req.method==="POST")return submitReview(req,env);

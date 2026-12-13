@@ -51,6 +51,39 @@
   `;
   document.head.appendChild(mobileLayout);
 
+  const themeStyle = document.createElement("style");
+  themeStyle.textContent = `
+    .film[data-skin="royal"]{--scene-ink:#f7e9d3;--scene-accent:#e5c18b;--scene-trim:#cda66a;--scene-panel:linear-gradient(145deg,#321522e8,#160b12ed);--scene-overlay:linear-gradient(135deg,#4a172b88,#12091066);--scene-radius:48% 48% 8px 8px;--scene-font:"Cormorant Garamond",serif}
+    .film[data-skin="ivory"]{--scene-ink:#493b32;--scene-accent:#a9854c;--scene-trim:#d2b985;--scene-panel:linear-gradient(145deg,#fff8e9f2,#e8d8baf2);--scene-overlay:linear-gradient(135deg,#fff0d6aa,#9b815155);--scene-radius:8px;--scene-font:"Playfair Display",serif}
+    .film[data-skin="emerald"]{--scene-ink:#eff7e9;--scene-accent:#c9d99a;--scene-trim:#b4c77c;--scene-panel:linear-gradient(145deg,#123d31eF,#081d19f2);--scene-overlay:linear-gradient(135deg,#0b563e99,#071b18aa);--scene-radius:22px 4px 22px 4px;--scene-font:"Cormorant Garamond",serif}
+    .film[data-skin="noir"]{--scene-ink:#f0edf6;--scene-accent:#c8b9e7;--scene-trim:#9384b7;--scene-panel:linear-gradient(145deg,#171526f2,#080812f5);--scene-overlay:linear-gradient(135deg,#16122fbb,#03030a99);--scene-radius:2px;--scene-font:"Playfair Display",serif}
+    .film[data-skin="blush"]{--scene-ink:#5b263a;--scene-accent:#bd6f8b;--scene-trim:#d99caf;--scene-panel:linear-gradient(145deg,#fff0f3f2,#f4dce5f2);--scene-overlay:linear-gradient(135deg,#f7c8d8aa,#8b3e5b55);--scene-radius:42px 42px 8px 8px;--scene-font:"Cormorant Garamond",serif}
+    .film[data-skin="mughal"]{--scene-ink:#fff1d2;--scene-accent:#f2cf78;--scene-trim:#d29b43;--scene-panel:linear-gradient(145deg,#54202ceF,#1d1019f5);--scene-overlay:linear-gradient(135deg,#9a5b1e88,#43152999);--scene-radius:48% 48% 4px 4px;--scene-font:"Playfair Display",serif}
+    .film[data-skin="coastal"]{--scene-ink:#173b47;--scene-accent:#4c9aab;--scene-trim:#b9d6d4;--scene-panel:linear-gradient(145deg,#e9f8f4f2,#c4e1e4f2);--scene-overlay:linear-gradient(135deg,#b8e8e5aa,#2f718055);--scene-radius:28px 28px 4px 4px;--scene-font:"Cormorant Garamond",serif}
+    .film[data-skin="garden"]{--scene-ink:#30452d;--scene-accent:#8ba66b;--scene-trim:#c6d0a2;--scene-panel:linear-gradient(145deg,#f3f5e6f2,#dce6c9f2);--scene-overlay:linear-gradient(135deg,#a7c58a99,#34583f66);--scene-radius:50% 50% 8px 8px;--scene-font:"Cormorant Garamond",serif}
+    .film[data-skin="modern"]{--scene-ink:#e9edf7;--scene-accent:#c5a77a;--scene-trim:#9daecb;--scene-panel:linear-gradient(145deg,#182a43f2,#0b1425f5);--scene-overlay:linear-gradient(135deg,#294c7188,#101b32aa);--scene-radius:3px 24px 3px 24px;--scene-font:"Playfair Display",serif}
+    .film[data-skin] .filmback{background-image:var(--scene-overlay),var(--stage-image)!important;background-blend-mode:multiply,normal!important}
+    .film[data-skin] .copy{color:var(--scene-ink)!important;background:var(--scene-panel)!important;border:1px solid var(--scene-trim)!important;border-radius:var(--scene-radius)!important;box-shadow:0 22px 65px #0007,inset 0 0 0 5px color-mix(in srgb,var(--scene-trim) 13%,transparent)!important}
+    .film[data-skin] .copy .kicker,.film[data-skin] .copy .party strong,.film[data-skin] .meta b{color:var(--scene-accent)!important}
+    .film[data-skin] .copy h2{font-family:var(--scene-font)!important;color:var(--scene-ink)!important;text-shadow:0 2px 18px #0004}
+    .film[data-skin] .copy h2 em{color:var(--scene-accent)!important}
+    .film[data-skin] .copy p,.film[data-skin] .party{color:var(--scene-ink)!important}
+    .film[data-skin] .meta span{border-top:1px solid var(--scene-trim)!important;background:color-mix(in srgb,var(--scene-panel) 70%,transparent);border-radius:8px;padding:12px 9px}
+    .film[data-skin] .doors .leaf{border-color:var(--scene-trim)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--scene-accent) 25%,#171016),color-mix(in srgb,var(--scene-ink) 10%,#08070c))!important}
+    .film[data-skin] .doors .leaf:before,.film[data-skin] .doors .leaf .arch{border-color:var(--scene-trim)!important}
+    .film[data-skin] .doors .leaf:after{color:var(--scene-accent)!important}
+    .film[data-skin] .doors .entry-title{background:linear-gradient(120deg,var(--scene-ink),var(--scene-accent))!important;color:#21131a!important;border-color:var(--scene-trim)!important}
+    .film[data-skin] .royal-reveal{background:var(--scene-panel)!important;border-color:var(--scene-trim)!important;color:var(--scene-ink)!important}
+    .film[data-skin] .royal-reveal h3,.film[data-skin] .royal-reveal .rr-date{color:var(--scene-accent)!important}
+    .film[data-skin] .royal-dua{background:var(--scene-panel)!important;border-color:var(--scene-trim)!important;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--scene-trim) 13%,transparent),0 10px 28px #0007!important}
+    .film[data-skin] .royal-dua h3,.film[data-skin] .royal-dua .dua-ornament,.film[data-skin] .royal-dua .dua-ar{color:var(--scene-accent)!important}
+    .film[data-skin] .royal-dua .dua-ur,.film[data-skin] .royal-dua p{color:var(--scene-ink)!important}
+    .film[data-skin] .royal-dua small{color:var(--scene-accent)!important}
+    .film[data-skin="ivory"] .royal-dua .dua-ar,.film[data-skin="blush"] .royal-dua .dua-ar,.film[data-skin="coastal"] .royal-dua .dua-ar,.film[data-skin="garden"] .royal-dua .dua-ar{color:#6c4c37!important}
+  `;
+  document.head.appendChild(themeStyle);
+
+
   let countdownTimer = null;
   const parseWeddingDate = () => {
     const keys = ["mehndiDate","nikkahDate","baraatDate","walimaDate"];
@@ -141,16 +174,27 @@
       if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
     }
     if (scene === "final-invitation" && !document.getElementById("royalClosingDua")) {
+      const closingDuas = {
+        royal:{title:"A Royal Blessing for Your New Beginning",ar:"اللَّهُمَّ بَارِكْ لَهُمَا وَبَارِكْ عَلَيْهِمَا وَاجْمَعْ بَيْنَهُمَا فِي خَيْرٍ",ur:"اللہ تعالیٰ اس جوڑے کے رشتے میں محبت، وفا اور برکت عطا فرمائے، اور ہر قدم پر ایک دوسرے کا سہارا بنائے۔ آمین۔",en:"May Allah bless their marriage with lasting love, loyalty and goodness.",small:"A PRAYER FOR A BEAUTIFUL FOREVER · آمین",ornament:"♛ ✦ ♛"},
+        ivory:{title:"A Gentle Prayer for a Peaceful Home",ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",ur:"یا اللہ، ان کے گھر کو سکون، خوشی، باہمی احترام اور نیک نسل کی خوشیوں سے آباد فرما۔ آمین۔",en:"May their home always be a place of peace, kindness and comfort.",small:"WITH PRAYERS FOR A PEACEFUL HOME · آمین",ornament:"❧ ✧ ❧"},
+        emerald:{title:"A Prayer for Ever-Growing Love",ar:"وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",ur:"اے اللہ، ان دونوں کے درمیان محبت اور رحمت ہمیشہ قائم رکھ، اور ان کے رشتے کو ہر آزمائش میں مضبوط فرما۔ آمین۔",en:"May affection and mercy grow between them through every season of life.",small:"MAY LOVE GROW WITH EVERY SEASON · آمین",ornament:"❧ ❀ ❧"},
+        noir:{title:"A Prayer for Strength Through Every Season",ar:"اللَّهُمَّ أَدِمْ بَيْنَهُمَا الْمَوَدَّةَ وَالرَّحْمَةَ",ur:"یا رب، زندگی کے ہر اندھیرے میں ان کے لیے امید کی روشنی، صبر کی طاقت اور ایک دوسرے کا ساتھ قائم رکھ۔ آمین۔",en:"May they find patience in hardship, gratitude in ease and light in every new day.",small:"A PRAYER FOR STRENGTH & LIGHT · آمین",ornament:"✦ ☾ ✦"},
+        blush:{title:"A Sweet Prayer for Tender Hearts",ar:"اللَّهُمَّ اجْعَلْ بَيْنَهُمَا مَحَبَّةً وَسَكِينَةً",ur:"اے اللہ، ان کے دلوں میں نرمی، باتوں میں مٹھاس، ایک دوسرے کے لیے احترام اور زندگی میں بے شمار خوشیاں رکھ۔ آمین۔",en:"May their hearts stay gentle, their words stay kind and their days be filled with joy.",small:"A PRAYER FOR TENDER HEARTS · آمین",ornament:"❀ ♡ ❀"},
+        mughal:{title:"A Prayer for a Blessed Union",ar:"اللَّهُمَّ اجْمَعْ بَيْنَهُمَا عَلَى الْخَيْرِ وَالطَّاعَةِ",ur:"یا اللہ، اس رشتے کو خیر، نیکی، ایمان اور اپنی رضا کا ذریعہ بنا، اور دونوں کو ایک دوسرے کے حق ادا کرنے کی توفیق دے۔ آمین۔",en:"May this union be a source of goodness, faith and blessings for both families.",small:"A BLESSING FOR TWO FAMILIES · آمین",ornament:"۞ ✦ ۞"},
+        coastal:{title:"A Calm Prayer for the Journey Ahead",ar:"اللَّهُمَّ اجْعَلْ حَيَاتَهُمَا سَكِينَةً وَمَوَدَّةً وَرَحْمَةً",ur:"اے رب، ان کے سفر کو آسانیوں، عافیت اور دل کے اطمینان سے بھر دے، اور ہر موڑ پر اپنی حفاظت میں رکھ۔ آمین۔",en:"May their journey together be calm, safe and full of mercy.",small:"A PRAYER FOR A PEACEFUL JOURNEY · آمین",ornament:"☾ ❧ ☾"},
+        garden:{title:"A Prayer for a Home Full of Barakah",ar:"اللَّهُمَّ أَنْبِتْ بَيْنَهُمَا مَحَبَّةً وَبَرَكَةً",ur:"یا اللہ، ان کی محبت کو درخت کی طرح مضبوط اور ان کے گھر کو خوشیوں، رحمتوں اور برکتوں سے سرسبز رکھ۔ آمین۔",en:"May their love take root, grow stronger and bring goodness to everyone around them.",small:"MAY THEIR LOVE BLOOM WITH BARAKAH · آمین",ornament:"❀ ❧ ❀"},
+        modern:{title:"A Prayer for a Bright Future Together",ar:"اللَّهُمَّ وَفِّقْهُمَا لِكُلِّ خَيْرٍ وَاصْرِفْ عَنْهُمَا كُلَّ شَرٍّ",ur:"یا اللہ، ہر نئے دن میں ان کے لیے کامیابی، حفاظت اور ایک دوسرے کا مضبوط سہارا مقدر فرما۔ آمین۔",en:"May every new chapter bring them wisdom, success, protection and shared happiness.",small:"A PRAYER FOR ALL THE CHAPTERS AHEAD · آمین",ornament:"✦ ◇ ✦"}
+      };
+      const prayer = closingDuas[film.dataset.skin] || closingDuas.royal;
       const dua = document.createElement("section");
       dua.className = "royal-dua"; dua.id = "royalClosingDua";
-      dua.innerHTML = '<div class="dua-ornament">✦ ❧ ✦</div><h3>A Beautiful Dua for the Couple</h3><div class="dua-ar" lang="ar">اللَّهُمَّ بَارِكْ لَهُمَا وَبَارِكْ عَلَيْهِمَا وَاجْمَعْ بَيْنَهُمَا فِي خَيْرٍ</div><div class="dua-ur" lang="ur" dir="rtl">اللہ تعالیٰ اس نئے سفر کو محبت، رحمت، سکون اور برکت سے بھر دے۔ دونوں کے دلوں میں ہمیشہ محبت قائم رکھے۔ آمین۔</div><p>Allah Ta’ala in dono ki zindagi ko mohabbat, rehmat aur barkat se bhar de. Ameen.</p><small>WITH PRAYERS &amp; LOVE · آمین</small>';
-      const replay=party.querySelector("#replay, .replay, button[onclick*=" + "'replay'" + "]");
-      if(replay && replay.parentElement===party) party.insertBefore(dua,replay); else party.appendChild(dua);
+      dua.innerHTML = '<div class="dua-ornament">'+prayer.ornament+'</div><h3>'+prayer.title+'</h3><div class="dua-ar" lang="ar">'+prayer.ar+'</div><div class="dua-ur" lang="ur" dir="rtl">'+prayer.ur+'</div><p>'+prayer.en+'</p><small>'+prayer.small+'</small>';
+      party.appendChild(dua);
     } else if (scene !== "final-invitation") document.getElementById("royalClosingDua")?.remove();
   }
 
   const observer = new MutationObserver(syncRoyalDetails);
-  observer.observe(film,{attributes:true,attributeFilter:["data-scene"]});
+  observer.observe(film,{attributes:true,attributeFilter:["data-scene","data-skin"]});
   observer.observe(party,{childList:true,subtree:true});
   syncRoyalDetails();
 })();

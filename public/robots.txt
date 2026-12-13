@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /track
+Disallow: /invite/
+Sitemap: https://www.shadimubaraak.com/sitemap.xml
